@@ -1,0 +1,20 @@
+/-
+Copyright (c) 2026 Changlong Du. All rights reserved.
+Released under the MIT license as described in the file LICENSE.
+Depends on upstream `Char2Chowla` (`CappuChira/fq-char2-full-chowla-collapse`, MIT license).
+-/
+import SuperPolyChar2.Part32aAxisFrobeniusAndXC
+import SuperPolyChar2.Part32b1GenLamLocalFactors
+import SuperPolyChar2.Part32b2GenLamVdCEngine
+import SuperPolyChar2.Part32bGeneralAxisVdC
+import SuperPolyChar2.Part32c1DirSelectionAndMertens
+import SuperPolyChar2.Part32c2TwoVarSelbergSieve
+import SuperPolyChar2.Part32c3CofactorSumClosure
+import SuperPolyChar2.Part32d1aAxisSubgroupsAndCrossColl
+import SuperPolyChar2.Part32d1bAxisVdCMaster
+import SuperPolyChar2.Part32d2SuperPolyChowlaClosure
+import SuperPolyChar2.FrobRankNullityObstruction
+import SuperPolyChar2.Part33aSelberg1DApModQ
+import SuperPolyChar2.Part33bRankinGcdAndDegDrop
+import SuperPolyChar2.Part33c1OffDiagParamsAndSteps
+import SuperPolyChar2.Part33cSemiprimeChowlaAndGoldbach

@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "Elementary Super-Polynomial Chowla Cancellation and Fixed-q=2 Binary-Goldbach Mobius Cancellation over F_{2^r}[T] (Lean 4.36 Formalization)"
+message: "If you use this Lean 4 formalization or verification suite, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: Du
+    given-names: Changlong
+    affiliation: Independent Researcher
+    orcid: "https://orcid.org/0000-0002-2506-2270"
+license: MIT
+keywords:
+  - Lean 4
+  - characteristic 2
+  - finite fields
+  - Chowla conjecture
+  - Mobius function
+  - binary Goldbach
+  - formal mathematics
+  - function fields

@@ -1,0 +1,27 @@
+name = "SuperPolyChar2"
+version = "1.0.0"
+defaultTargets = ["SuperPolyChar2", "AxiomsCheck"]
+allowNonModules = true
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[require]]
+name = "Char2Chowla"
+git = "https://github.com/CappuChira/fq-char2-full-chowla-collapse.git"
+rev = "14025b636c5397ba9719350473e1b0e2361b17de"
+subDir = "lean"
+
+[[lean_lib]]
+name = "SuperPolyChar2"
+
+[[lean_lib]]
+name = "AxiomsCheck"
+roots = ["SuperPolyChar2.AxiomsCheck"]
