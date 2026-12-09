@@ -1,5 +1,7 @@
 # `fq-char2-superpoly-chowla`
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25012626.svg)](https://doi.org/10.5281/zenodo.25012626)
+
 **Elementary Super-Polynomial Chowla Cancellation and Fixed $q=2$ Binary-Goldbach Möbius Cancellation over $\mathbb{F}_{2^r}[T]$ (Lean 4.36 Formalization & Python Verification)**
 
 **特征 2 有限域 $\mathbb{F}_{2^r}[T]$ 上初等超多项式 Chowla 抵消与固定 $q=2$ 二元哥德巴赫莫比乌斯抵消（Lean 4.36 形式化与 Python 验证）**
