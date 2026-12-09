@@ -1089,5 +1089,361 @@ theorem genLam_vdc_avg_le_of_params_pow {t_max M_cnt A E_A m K_gap : ℕ}
       _ ≤ _ := add_le_add le_rfl h3
   refine hcomb.trans_eq ?_; unfold vdcPowConst; ring
 
+/-! ### Frontier 5A-2: Additive Walsh-Twisted General-Λ Multi-Fibre VdC Wrapper -/
+
+/-- Additive Walsh-twisted subBox sum for `GenLamFibreSplitDataK`, inserting `(-1)^{χ(x)}`
+inside the `fB * fQ` factor (leaving `fR` periodicity completely untouched). -/
+noncomputable def subBoxSumK_genLam_walsh (data : GenLamFibreSplitDataK K)
+    (χ : (K[X] × K[X]) →+ ZMod 2) : ℤ :=
+  ∑ x ∈ subBoxK data.α data.β data.x₀,
+    Char2Chowla.Part1.signZ2 (χ x) * data.fR x *
+      (∏ r : Fin data.t,
+        chiProdK_genLam data.compLam data.compCaff data.compM data.compU (data.B r) x) *
+      chiProdK_genLam data.compLam data.compCaff data.compM data.compU data.Qstar x
+
+private theorem deltaList_const_sign_eq {α : Type*} [AddCommMonoid α]
+    (l : List α) {c : ℤ} (hc : |c| = 1) :
+    ∃ c' : ℤ, |c'| = 1 ∧ ∀ x : α, deltaList l (fun _ => c) x = c' := by
+  induction l generalizing c with
+  | nil => exact ⟨c, hc, fun _ => rfl⟩
+  | cons d l ih =>
+    have hc2 : |c * c| = 1 := by rw [abs_mul, hc, mul_one]
+    obtain ⟨c', hc', hconst⟩ := ih hc2
+    refine ⟨c', hc', fun x => ?_⟩
+    rw [deltaList_cons]
+    have hstep : deltaOne d (fun _ => c) = fun _ => c * c := rfl
+    rw [hstep]
+    exact hconst x
+
+private theorem deltaList_walsh_const {α : Type*} [AddCommGroup α]
+    (χ : α →+ ZMod 2) {l : List α} (hl : l ≠ []) :
+    ∃ c : ℤ, |c| = 1 ∧ ∀ x : α, deltaList l (fun y => Char2Chowla.Part1.signZ2 (χ y)) x = c := by
+  cases l with
+  | nil => exact absurd rfl hl
+  | cons d l =>
+    have hstep : deltaOne d (fun y => Char2Chowla.Part1.signZ2 (χ y)) =
+        fun _ => Char2Chowla.Part1.signZ2 (χ d) := by
+      ext y
+      unfold deltaOne
+      rw [← Char2Chowla.Part1.signZ2_add, map_add]
+      have hadd : χ y + (χ y + χ d) = χ d := by
+        rw [← add_assoc, CharTwo.add_self_eq_zero, zero_add]
+      rw [hadd]
+    obtain ⟨c, hc, hconst⟩ := deltaList_const_sign_eq l (abs_signZ2_K (χ d))
+    refine ⟨c, hc, fun x => ?_⟩
+    rw [deltaList_cons, hstep]
+    exact hconst x
+
+private theorem vdc_phase_vaporization_genLam_walsh_K (data : GenLamFibreSplitDataK K)
+    (χ : (K[X] × K[X]) →+ ZMod 2) [Fintype (GBoxK K data.α data.β)] :
+    let Ys := subgroupRK data.α data.β data.R :: binSubgroupListK_genLam data
+    (|(subBoxSumK_genLam_walsh data χ : ℝ)| / (qK K : ℝ) ^ data.mBox) ^ (2 ^ data.kSteps) ≤
+      data.E_ind +
+        (Ys.map (fun Y => (1 : ℝ) / (subgroupCard Y : ℝ))).prod *
+          ∑ ds ∈ listProd Ys,
+            |(∑ x ∈ subBoxK data.α data.β data.x₀,
+                (deltaList (ds.map gboxValK)
+                  (chiProdK_genLam data.compLam data.compCaff data.compM data.compU data.Qstar) x : ℝ)) /
+              (qK K : ℝ) ^ data.mBox| := by
+  intro Ys
+  have hqpos : (0 : ℝ) < (qK K : ℝ) := qK_cast_pos (K := K)
+  have hGcard : (Fintype.card (GBoxK K data.α data.β) : ℝ) = (qK K : ℝ) ^ data.mBox := by
+    cases Subsingleton.elim (fintypeGBoxK K data.α data.β) ‹Fintype (GBoxK K data.α data.β)›
+    unfold fintypeGBoxK GenLamFibreSplitDataK.mBox
+    rw [Fintype.card_prod, card_degreeLTK, card_degreeLTK, ← pow_add]; exact_mod_cast rfl
+  have hk_eq : (binSubgroupListK_genLam data).length + 1 = data.kSteps := by
+    rw [binSubgroupListK_genLam_length]; rfl
+  let fB : (K[X] × K[X]) → ℤ := fun x =>
+    ∏ r : Fin data.t, chiProdK_genLam data.compLam data.compCaff data.compM data.compU (data.B r) x
+  let fQ : (K[X] × K[X]) → ℤ :=
+    chiProdK_genLam data.compLam data.compCaff data.compM data.compU data.Qstar
+  let gR : GBoxK K data.α data.β → ℝ := fun g => (data.fR (data.x₀ + gboxValK g) : ℝ)
+  let fBQw : GBoxK K data.α data.β → ℝ := fun g =>
+    ((Char2Chowla.Part1.signZ2 (χ (data.x₀ + gboxValK g)) *
+      (fB (data.x₀ + gboxValK g) * fQ (data.x₀ + gboxValK g)) : ℤ) : ℝ)
+  have hsum_box : ∀ h : (K[X] × K[X]) → ℝ,
+      (∑ g : GBoxK K data.α data.β, h (data.x₀ + gboxValK g)) = ∑ x ∈ subBoxK data.α data.β data.x₀, h x := by
+    intro h; unfold subBoxK
+    cases Subsingleton.elim (fintypeGBoxK K data.α data.β) ‹Fintype (GBoxK K data.α data.β)›
+    rw [Finset.sum_image]
+    · exact Finset.sum_congr rfl (fun _ _ => rfl)
+    · intro _ _ _ _ hpq
+      exact Prod.ext (Subtype.ext (add_left_cancel (congrArg Prod.fst hpq)))
+        (Subtype.ext (add_left_cancel (congrArg Prod.snd hpq)))
+  have hsum_eq : (subBoxSumK_genLam_walsh data χ : ℝ) = ∑ g : GBoxK K data.α data.β, gR g * fBQw g := by
+    rw [hsum_box (fun x => (data.fR x : ℝ) * ((Char2Chowla.Part1.signZ2 (χ x) * (fB x * fQ x) : ℤ) : ℝ))]
+    unfold subBoxSumK_genLam_walsh; push_cast
+    refine Finset.sum_congr rfl (fun x _ => ?_)
+    dsimp only [fB, fQ]; push_cast; ring
+  have hgR_inv : ∀ g y, y ∈ subgroupRK data.α data.β data.R → gR (g + y) = gR g := by
+    intro g y ⟨⟨t₁, ht₁⟩, ⟨t₂, ht₂⟩⟩; dsimp only [gR]; congr 1
+    have hxy : data.x₀ + gboxValK (g + y) =
+        ((data.x₀ + gboxValK g).1 + data.R * t₁, (data.x₀ + gboxValK g).2 + data.R * t₂) := by
+      ext <;> simp [gboxValK, ht₁, ht₂, add_assoc]
+    rw [hxy, data.hfR_inv]
+  have hCS := weightedIteratedSubgroupCS (subgroupRK data.α data.β data.R) (binSubgroupListK_genLam data)
+    gR fBQw (fun g => by dsimp only [gR]; exact_mod_cast data.hfR_abs _) hgR_inv
+  rw [← hsum_eq, hGcard, hk_eq, abs_div, abs_of_pos (by positivity : (0 : ℝ) < (qK K : ℝ) ^ data.mBox)] at hCS
+  have hdl_shift : ∀ (l : List (GBoxK K data.α data.β)) (h : (K[X] × K[X]) → ℤ) (g : GBoxK K data.α data.β),
+      deltaListR l (fun u => (h (data.x₀ + gboxValK u) : ℝ)) g =
+        (deltaList (l.map gboxValK) h (data.x₀ + gboxValK g) : ℝ) := by
+    intro l; induction l with
+    | nil => intro _ _; rfl
+    | cons d l ih =>
+      intro h g; simp only [List.map_cons, deltaListR, deltaList_cons]
+      have h1 : deltaOneR d (fun u => (h (data.x₀ + gboxValK u) : ℝ)) =
+          fun u => (deltaOne (gboxValK d) h (data.x₀ + gboxValK u) : ℝ) := by
+        ext u; dsimp only [deltaOneR, deltaOne]; rw [gboxValK_add, ← add_assoc]; push_cast; rfl
+      rw [h1]; exact ih (deltaOne (gboxValK d) h) g
+  have hpt : ∀ ds ∈ listProd Ys,
+      |(∑ g : GBoxK K data.α data.β, deltaListR ds fBQw g) / (qK K : ℝ) ^ data.mBox| ≤
+        data.E_ind + |(∑ x ∈ subBoxK data.α data.β data.x₀,
+          (deltaList (ds.map gboxValK) fQ x : ℝ)) / (qK K : ℝ) ^ data.mBox| := by
+    intro ds hds
+    have hlen_ds : ds.length = data.kSteps := by
+      rw [mem_listProd_length hds]; simp [Ys, binSubgroupListK_genLam_length, GenLamFibreSplitDataK.kSteps]
+    have hne_map : ds.map gboxValK ≠ [] := by
+      intro h0
+      have := congrArg List.length h0
+      simp only [List.length_map, List.length_nil, hlen_ds, GenLamFibreSplitDataK.kSteps] at this
+      omega
+    obtain ⟨c_ds, hc_abs, hc_eq⟩ := deltaList_walsh_const χ hne_map
+    have hfBQw_eq : |(∑ g : GBoxK K data.α data.β, deltaListR ds fBQw g) / (qK K : ℝ) ^ data.mBox| =
+        |(∑ x ∈ subBoxK data.α data.β data.x₀,
+          (deltaList (ds.map gboxValK) fB x : ℝ) * (deltaList (ds.map gboxValK) fQ x : ℝ)) /
+          (qK K : ℝ) ^ data.mBox| := by
+      have h1 : ∀ g, deltaListR ds fBQw g =
+          (c_ds : ℝ) * ((deltaList (ds.map gboxValK) fB (data.x₀ + gboxValK g) : ℝ) *
+            (deltaList (ds.map gboxValK) fQ (data.x₀ + gboxValK g) : ℝ)) := fun g => by
+        change deltaListR ds (fun u => ((Char2Chowla.Part1.signZ2 (χ (data.x₀ + gboxValK u)) *
+          (fB (data.x₀ + gboxValK u) * fQ (data.x₀ + gboxValK u)) : ℤ) : ℝ)) g = _
+        rw [hdl_shift ds (fun x => Char2Chowla.Part1.signZ2 (χ x) * (fB x * fQ x)) g,
+          deltaList_mul, deltaList_mul, hc_eq]
+        push_cast; rfl
+      simp_rw [h1, ← Finset.mul_sum]
+      rw [hsum_box (fun x => (deltaList (ds.map gboxValK) fB x : ℝ) * (deltaList (ds.map gboxValK) fQ x : ℝ)),
+        mul_div_assoc, abs_mul]
+      have hcR : |(c_ds : ℝ)| = 1 := by exact_mod_cast hc_abs
+      rw [hcR, one_mul]
+    rw [hfBQw_eq]
+    have h3 : ∀ r : Fin data.t, ∃ (ds_other : List (K[X] × K[X])) (δ₁ δ₂ δ₃ : K[X] × K[X]),
+        (ds.map gboxValK).Perm (ds_other ++ [δ₁, δ₂, δ₃]) ∧
+        δ₁ ∈ frobNormSubspaceK data.α data.β (data.B r) ∧
+        δ₂ ∈ frobNormSubspaceK data.α data.β (data.B r) ∧
+        δ₃ ∈ frobNormSubspaceK data.α data.β (data.B r) := by
+      intro r
+      have hlen_Ys : Ys.length = 3 * data.t + 1 := by simp [Ys, binSubgroupListK_genLam_length]
+      have hlen_ds' : ds.length = 3 * data.t + 1 := hlen_ds
+      have hmem_fn : ∀ q : Fin 3, gboxValK (ds[1 + (3 * r.1 + q.1)]'(by omega)) ∈
+          frobNormSubspaceK data.α data.β (data.B r) := fun q => by
+        have hg := mem_listProd_getElem hds (1 + (3 * r.1 + q.1)) (by omega)
+        have hYg : Ys[1 + (3 * r.1 + q.1)]'(by omega) = subgroupFNK data.α data.β (data.B r) := by
+          simpa [Ys, show 1 + (3 * r.1 + q.1) = (3 * r.1 + q.1) + 1 by omega] using
+            binSubgroupListK_genLam_getElem data r q
+        rw [hYg] at hg
+        exact (mem_frobNormSubspaceK_iff data.hbal (data.hBm r) (by have := data.hBdeg r; omega) _).mpr
+          ⟨mem_subBoxK_iff.mpr ⟨by simp [gboxValK], by simp [gboxValK]⟩, hg⟩
+      set L := ds.map gboxValK
+      have hLlen : L.length = 3 * data.t + 1 := by simp [L, hlen_ds, GenLamFibreSplitDataK.kSteps]
+      set i0 := 1 + 3 * r.1; set pre := L.take i0; set suf := L.drop (i0 + 3)
+      have hsplit : L = pre ++ [L[i0]'(by omega), L[i0 + 1]'(by omega), L[i0 + 2]'(by omega)] ++ suf := by
+        have h0 := (List.take_append_drop i0 L).symm
+        have h1 := List.drop_eq_getElem_cons (i := i0) (l := L) (by omega)
+        have h2 := List.drop_eq_getElem_cons (i := i0 + 1) (l := L) (by omega)
+        have h3' := List.drop_eq_getElem_cons (i := i0 + 2) (l := L) (by omega)
+        rw [h3'] at h2; rw [h2] at h1; rw [h1] at h0
+        simp only [pre, suf, List.append_assoc] at h0 ⊢; exact h0
+      refine ⟨pre ++ suf, L[i0]'(by omega), L[i0 + 1]'(by omega), L[i0 + 2]'(by omega), ?_,
+        by simpa [L, i0] using hmem_fn ⟨0, by omega⟩,
+        by simpa [L, i0, add_assoc] using hmem_fn ⟨1, by omega⟩,
+        by simpa [L, i0, add_assoc] using hmem_fn ⟨2, by omega⟩⟩
+      conv_lhs => rw [hsplit, List.append_assoc]
+      rw [List.append_assoc]; exact List.Perm.append_left pre List.perm_append_comm
+    have hl1 := lem_3step_cubic_annihilation_genLam_l1_multi_Fq data.hbal data.x₀
+      data.compLam data.compCaff data.compM data.compU data.B data.hBm
+      (fun r => by have := data.hBdeg r; omega) data.hB_lam data.hB_U (ds.map gboxValK) h3
+    rw [List.length_map, hlen_ds] at hl1
+    have hqm_pos : (0 : ℝ) < (qK K : ℝ) ^ data.mBox := by positivity
+    have hdiff_le : |(∑ x ∈ subBoxK data.α data.β data.x₀,
+          (deltaList (ds.map gboxValK) fB x : ℝ) * (deltaList (ds.map gboxValK) fQ x : ℝ)) -
+        (∑ x ∈ subBoxK data.α data.β data.x₀, (deltaList (ds.map gboxValK) fQ x : ℝ))| ≤
+        (qK K : ℝ) ^ data.mBox * data.E_ind := by
+      rw [← Finset.sum_sub_distrib]
+      have htri : |∑ x ∈ subBoxK data.α data.β data.x₀,
+          ((deltaList (ds.map gboxValK) fB x : ℝ) * (deltaList (ds.map gboxValK) fQ x : ℝ) -
+            (deltaList (ds.map gboxValK) fQ x : ℝ))| ≤
+          ∑ x ∈ subBoxK data.α data.β data.x₀,
+            |(1 : ℝ) - ∏ r : Fin data.t,
+              (deltaList (ds.map gboxValK)
+                (chiProdK_genLam data.compLam data.compCaff data.compM data.compU (data.B r)) x : ℝ)| := by
+        refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum (fun x _ => ?_))
+        have hQ1 : |(deltaList (ds.map gboxValK) fQ x : ℝ)| ≤ 1 := by
+          exact_mod_cast deltaList_abs_le_one (ds.map gboxValK)
+            (abs_chiProdK_genLam_le_one data.compLam data.compCaff data.compM data.compU data.Qstar) x
+        have hfB_prod : (deltaList (ds.map gboxValK) fB x : ℝ) =
+            ∏ r : Fin data.t, (deltaList (ds.map gboxValK)
+              (chiProdK_genLam data.compLam data.compCaff data.compM data.compU (data.B r)) x : ℝ) := by
+          unfold fB; rw [deltaList_finset_prod]; push_cast; rfl
+        rw [hfB_prod, show (∏ r : Fin data.t, (deltaList (ds.map gboxValK)
+            (chiProdK_genLam data.compLam data.compCaff data.compM data.compU (data.B r)) x : ℝ)) *
+            (deltaList (ds.map gboxValK) fQ x : ℝ) - (deltaList (ds.map gboxValK) fQ x : ℝ) =
+            -((1 : ℝ) - ∏ r : Fin data.t, (deltaList (ds.map gboxValK)
+              (chiProdK_genLam data.compLam data.compCaff data.compM data.compU (data.B r)) x : ℝ)) *
+              (deltaList (ds.map gboxValK) fQ x : ℝ) by ring, abs_mul, abs_neg]
+        exact (mul_le_mul_of_nonneg_left hQ1 (abs_nonneg _)).trans_eq (mul_one _)
+      refine htri.trans ?_
+      have := mul_le_mul_of_nonneg_left hl1 hqm_pos.le
+      have hcancel : (qK K : ℝ) ^ data.mBox * (1 / (qK K : ℝ) ^ (data.α + data.β)) = 1 := by
+        unfold GenLamFibreSplitDataK.mBox; field_simp [hqpos.ne']
+      rw [← mul_assoc, hcancel, one_mul] at this; exact this
+    have htri2 : |∑ x ∈ subBoxK data.α data.β data.x₀,
+          (deltaList (ds.map gboxValK) fB x : ℝ) * (deltaList (ds.map gboxValK) fQ x : ℝ)| ≤
+        |(∑ x ∈ subBoxK data.α data.β data.x₀,
+            (deltaList (ds.map gboxValK) fB x : ℝ) * (deltaList (ds.map gboxValK) fQ x : ℝ)) -
+          (∑ x ∈ subBoxK data.α data.β data.x₀, (deltaList (ds.map gboxValK) fQ x : ℝ))| +
+        |∑ x ∈ subBoxK data.α data.β data.x₀, (deltaList (ds.map gboxValK) fQ x : ℝ)| := by
+      simpa using abs_add_le
+        ((∑ x ∈ subBoxK data.α data.β data.x₀,
+            (deltaList (ds.map gboxValK) fB x : ℝ) * (deltaList (ds.map gboxValK) fQ x : ℝ)) -
+          ∑ x ∈ subBoxK data.α data.β data.x₀, (deltaList (ds.map gboxValK) fQ x : ℝ))
+        (∑ x ∈ subBoxK data.α data.β data.x₀, (deltaList (ds.map gboxValK) fQ x : ℝ))
+    calc _ ≤ |(∑ x ∈ subBoxK data.α data.β data.x₀,
+              (deltaList (ds.map gboxValK) fB x : ℝ) * (deltaList (ds.map gboxValK) fQ x : ℝ)) -
+            (∑ x ∈ subBoxK data.α data.β data.x₀, (deltaList (ds.map gboxValK) fQ x : ℝ))| / (qK K : ℝ) ^ data.mBox +
+          |(∑ x ∈ subBoxK data.α data.β data.x₀, (deltaList (ds.map gboxValK) fQ x : ℝ)) / (qK K : ℝ) ^ data.mBox| := by
+          rw [abs_div, abs_div, abs_of_pos hqm_pos, ← add_div]
+          exact div_le_div_of_nonneg_right htri2 hqm_pos.le
+      _ ≤ _ := add_le_add (by rw [div_le_iff₀ hqm_pos, mul_comm]; exact hdiff_le) (le_refl _)
+  have hprod_one := listProd_weight_mul_card_genLam Ys
+  have hprod_nn : 0 ≤ (Ys.map (fun Y => (1 : ℝ) / (subgroupCard Y : ℝ))).prod :=
+    List.prod_nonneg (fun _ hx => by obtain ⟨_, _, rfl⟩ := List.mem_map.mp hx; positivity)
+  calc (|(subBoxSumK_genLam_walsh data χ : ℝ)| / (qK K : ℝ) ^ data.mBox) ^ (2 ^ data.kSteps)
+      ≤ (Ys.map (fun Y => (1 : ℝ) / (subgroupCard Y : ℝ))).prod *
+          ∑ ds ∈ listProd Ys, (data.E_ind + |(∑ x ∈ subBoxK data.α data.β data.x₀,
+            (deltaList (ds.map gboxValK) fQ x : ℝ)) / (qK K : ℝ) ^ data.mBox|) :=
+        hCS.trans (mul_le_mul_of_nonneg_left (Finset.sum_le_sum hpt) hprod_nn)
+    _ = _ := by
+        rw [Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul, mul_add]
+        congr 1; rw [← mul_assoc, hprod_one, one_mul]
+
+/-- **Walsh-Twisted General-Λ Multi-Fibre VdC Theorem**:
+Exact same quantitative bound as `prop_multifibre_vdc_genLam_Fq` for any additive character `χ`. -/
+theorem prop_multifibre_vdc_genLam_walsh_Fq (data : GenLamFibreSplitDataK K)
+    (χ : (K[X] × K[X]) →+ ZMod 2) :
+    (|(subBoxSumK_genLam_walsh data χ : ℝ)| / (qK K : ℝ) ^ data.mBox) ^ (2 ^ data.kSteps) ≤
+      data.E_ind + Real.sqrt (data.diagTerm + data.divTerm + data.stabTerm + data.walshTerm) := by
+  let _ : Fintype (GBoxK K data.α data.β) := fintypeGBoxK K data.α data.β
+  exact (vdc_phase_vaporization_genLam_walsh_K data χ).trans
+    (add_le_add (le_refl _) (Real.le_sqrt_of_sq_le (vdc_final_Qstar_genLam_K data)))
+
+theorem subBoxSumK_genLam_walsh_avg_le (data : GenLamFibreSplitDataK K)
+    (χ : (K[X] × K[X]) →+ ZMod 2) :
+    |(subBoxSumK_genLam_walsh data χ : ℝ)| / (qK K : ℝ) ^ data.mBox ≤
+      (data.E_ind + Real.sqrt (data.diagTerm + data.divTerm + data.stabTerm + data.walshTerm)) ^
+        (1 / ((2 ^ data.kSteps : ℕ) : ℝ)) := by
+  have hvdc := prop_multifibre_vdc_genLam_walsh_Fq data χ
+  have hle := Real.rpow_le_rpow (by positivity) hvdc
+    (by positivity : (0 : ℝ) ≤ 1 / ((2 ^ data.kSteps : ℕ) : ℝ))
+  rw [← Real.rpow_natCast, ← Real.rpow_mul (by positivity),
+    mul_one_div_cancel (by positivity : ((2 ^ data.kSteps : ℕ) : ℝ) ≠ 0), Real.rpow_one] at hle
+  exact hle
+
+/-- **Walsh-Twisted Single-Axis Good-Fibre Power-Saving Bound `O(m^{-A})`**:
+Identical hypotheses and bound as `genLam_vdc_avg_le_of_params_pow`, valid uniformly for every
+additive character `χ : (K[X] × K[X]) →+ ZMod 2`. -/
+theorem genLam_vdc_walsh_avg_le_of_params_pow {t_max M_cnt A E_A m K_gap : ℕ}
+    (data : GenLamFibreSplitDataK K) (χ : (K[X] × K[X]) →+ ZMod 2)
+    (hL : 1 ≤ data.L) (hM : 1 ≤ M_cnt) (hm1 : 1 ≤ m)
+    (ht : data.t ≤ t_max) (hE : vdcExpThreshold t_max A ≤ E_A)
+    (hB_cnt : (∑ r : Fin data.t, (irredSuppK (data.B r)).card) ≤ M_cnt * m)
+    (hB_gt : ∀ r : Fin data.t, ∀ P ∈ irredSuppK (data.B r), data.j₀ < P.natDegree)
+    (hωm : data.omegaStar ≤ M_cnt * m)
+    (h2R : 2 * data.R.natDegree ≤ data.mBox)
+    (hj0 : (qK K : ℝ) ^ (-(data.j₀ : ℤ)) ≤ (m : ℝ) ^ (-(E_A : ℤ)))
+    (hRterm : (qK K : ℝ) ^ (-((data.mBox - 2 * data.R.natDegree : ℕ) : ℤ)) ≤ (m : ℝ) ^ (-(E_A : ℤ)))
+    (hbranch :
+      (data.omegaStar ≤ 2 ∧ K_gap ≤ data.mBox - data.Qstar.natDegree ∧
+        (qK K : ℝ) ^ (-(K_gap : ℤ)) ≤ (m : ℝ) ^ (-(E_A : ℤ))) ∨
+      (data.omegaStar * data.j₀ ≤ data.mBox ∧ 48 ≤ data.mBox ∧
+        data.mBox / 6 - 1 ≤ data.mBox - data.Qstar.natDegree ∧
+        ((2 : ℝ) ^ (3 * t_max + 2) * (data.L : ℝ)) ^ 16 ≤ (qK K : ℝ) ^ data.j₀ ∧
+        (qK K : ℝ) ^ (-((data.mBox / 16 : ℕ) : ℤ)) ≤ (m : ℝ) ^ (-(E_A : ℤ)))) :
+    |(subBoxSumK_genLam_walsh data χ : ℝ)| / (qK K : ℝ) ^ data.mBox ≤
+      vdcPowConst t_max data.L M_cnt / (m : ℝ) ^ A := by
+  have hqpos : (0 : ℝ) < (qK K : ℝ) := qK_cast_pos (K := K)
+  have hqge1 : (1 : ℝ) ≤ (qK K : ℝ) := by exact_mod_cast le_trans (by decide : 1 ≤ 2) (two_le_qK (K := K))
+  have hE1 : 2 * A * 2 ^ (3 * t_max + 1) + 1 ≤ E_A := by unfold vdcExpThreshold at hE; omega
+  have hE2 : A * 2 ^ (3 * t_max + 2) ≤ E_A := by
+    have : A * 2 ^ (3 * t_max + 2) = 2 * A * 2 ^ (3 * t_max + 1) := by rw [pow_succ]; ring
+    unfold vdcExpThreshold at hE; omega
+  have hE_le : data.E_ind ≤ (2 : ℝ) ^ (3 * t_max + 1) * (data.L : ℝ) * (M_cnt : ℝ) * (m : ℝ) *
+      (m : ℝ) ^ (-(E_A : ℤ)) := by
+    unfold GenLamFibreSplitDataK.E_ind
+    have hpow : (2 : ℝ) ^ (data.kSteps - 3) ≤ (2 : ℝ) ^ (3 * t_max + 1) :=
+      pow_le_pow_right₀ (by norm_num) (by unfold GenLamFibreSplitDataK.kSteps; omega)
+    have hsum_le : (∑ r : Fin data.t, ∑ P ∈ irredSuppK (data.B r), (qK K : ℝ) ^ (-(P.natDegree : ℤ))) ≤
+        ((M_cnt : ℝ) * (m : ℝ)) * (m : ℝ) ^ (-(E_A : ℤ)) := by
+      calc _ ≤ ∑ r : Fin data.t, ∑ _P ∈ irredSuppK (data.B r), (qK K : ℝ) ^ (-(data.j₀ : ℤ)) :=
+            Finset.sum_le_sum (fun r _ => Finset.sum_le_sum (fun P hP => by
+              rw [zpow_neg, zpow_neg, zpow_natCast, zpow_natCast]
+              exact inv_anti₀ (by positivity) (pow_le_pow_right₀ hqge1 (le_of_lt (hB_gt r P hP)))))
+        _ = ((∑ r : Fin data.t, (irredSuppK (data.B r)).card : ℕ) : ℝ) * (qK K : ℝ) ^ (-(data.j₀ : ℤ)) := by
+            simp only [Finset.sum_const, nsmul_eq_mul, ← Finset.sum_mul, Nat.cast_sum]
+        _ ≤ ((M_cnt : ℝ) * (m : ℝ)) * (m : ℝ) ^ (-(E_A : ℤ)) :=
+            mul_le_mul (by exact_mod_cast hB_cnt) hj0 (by positivity) (by positivity)
+    calc _ ≤ (2 : ℝ) ^ (3 * t_max + 1) * (data.L : ℝ) * (((M_cnt : ℝ) * (m : ℝ)) * (m : ℝ) ^ (-(E_A : ℤ))) :=
+          mul_le_mul (mul_le_mul_of_nonneg_right hpow (Nat.cast_nonneg _)) hsum_le
+            (Finset.sum_nonneg (fun _ _ => Finset.sum_nonneg (fun _ _ => by positivity))) (by positivity)
+      _ = _ := by ring
+  have hmaxB_le : data.maxBinInv ≤ (m : ℝ) ^ (-(E_A : ℤ)) := by
+    unfold GenLamFibreSplitDataK.maxBinInv
+    have hfold : ∀ s : Finset (Fin data.t),
+        s.fold max (0 : ℝ) (fun r => (qK K : ℝ) ^ (-(data.mBox - (data.B r).natDegree : ℤ))) ≤
+          (m : ℝ) ^ (-(E_A : ℤ)) := by
+      intro s; induction s using Finset.induction_on with
+      | empty => simp
+      | insert a s ha ih =>
+        rw [Finset.fold_insert ha]; refine max_le ?_ ih
+        have hBd := data.hBdeg a
+        have hsub : (-(↑data.mBox - ↑(data.B a).natDegree : ℤ)) = -((data.mBox - (data.B a).natDegree : ℕ) : ℤ) := by
+          unfold GenLamFibreSplitDataK.mBox; omega
+        rw [hsub]
+        have hjle : data.j₀ ≤ data.mBox - (data.B a).natDegree := by unfold GenLamFibreSplitDataK.mBox; omega
+        have h1 : (qK K : ℝ) ^ (-((data.mBox - (data.B a).natDegree : ℕ) : ℤ)) ≤ (qK K : ℝ) ^ (-(data.j₀ : ℤ)) := by
+          rw [zpow_neg, zpow_neg, zpow_natCast, zpow_natCast]
+          exact inv_anti₀ (by positivity) (pow_le_pow_right₀ hqge1 hjle)
+        exact h1.trans hj0
+    exact hfold Finset.univ
+  have hEnn : 0 ≤ data.E_ind := by
+    unfold GenLamFibreSplitDataK.E_ind
+    exact mul_nonneg (by positivity)
+      (Finset.sum_nonneg (fun _ _ => Finset.sum_nonneg (fun _ _ => by positivity)))
+  have h1 := subBoxSumK_genLam_walsh_avg_le data χ
+  have h2 := vdc_rhs_split_le_pow (K := K) (r := data.mBox - data.Qstar.natDegree)
+    hL hM hm1 ht hE1 hωm h2R hEnn
+    data.maxBinInv_nonneg hE_le hmaxB_le hj0 hRterm
+  have h3 := vdc_walsh_root_le_const_div_pow (K := K) (r := data.mBox - data.Qstar.natDegree)
+    hL hm1 ht hE2 hbranch
+  have hsubQ : (-(↑data.mBox - ↑data.Qstar.natDegree : ℤ)) = -((data.mBox - data.Qstar.natDegree : ℕ) : ℤ) := by
+    have := data.hQdeg_lt; unfold GenLamFibreSplitDataK.mBox at *; omega
+  have hEq : (data.E_ind + Real.sqrt (data.diagTerm + data.divTerm + data.stabTerm + data.walshTerm)) ^
+      (1 / ((2 ^ data.kSteps : ℕ) : ℝ)) =
+      (data.E_ind + Real.sqrt ((qK K : ℝ) ^ (-((data.mBox - data.Qstar.natDegree : ℕ) : ℤ)) +
+        (data.omegaStar : ℝ) * (qK K : ℝ) ^ (-(data.j₀ : ℤ)) +
+        (data.omegaStar : ℝ) * (2 : ℝ) ^ (3 * data.t + 1) * (data.L : ℝ) *
+          ((qK K : ℝ) ^ (-(data.j₀ : ℤ)) + (qK K : ℝ) ^ (-(data.mBox - 2 * data.R.natDegree : ℤ)) + data.maxBinInv) +
+        ((2 : ℝ) ^ (3 * data.t + 1 + 1) * (data.L : ℝ)) ^ data.omegaStar *
+          (qK K : ℝ) ^ (-((data.mBox - data.Qstar.natDegree : ℕ) : ℤ)))) ^
+      (1 / ((2 ^ (3 * data.t + 1) : ℕ) : ℝ)) := by
+    unfold GenLamFibreSplitDataK.diagTerm GenLamFibreSplitDataK.divTerm
+      GenLamFibreSplitDataK.stabTerm GenLamFibreSplitDataK.walshTerm GenLamFibreSplitDataK.kSteps
+    rw [hsubQ]
+  have hcomb : |(subBoxSumK_genLam_walsh data χ : ℝ)| / (qK K : ℝ) ^ data.mBox ≤
+      vdcTailConst t_max data.L M_cnt / (m : ℝ) ^ A + vdcWalshConst t_max data.L / (m : ℝ) ^ A := by
+    calc _ ≤ _ := h1
+      _ = _ := hEq
+      _ ≤ _ := h2
+      _ ≤ _ := add_le_add le_rfl h3
+  refine hcomb.trans_eq ?_; unfold vdcPowConst; ring
 
 end SuperPolyChar2.Part32b
