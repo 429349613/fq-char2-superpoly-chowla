@@ -4,9 +4,24 @@
 
 This Lean 4.36 library studies correlations on monic polynomials and bilinear sums over $K[T]$, where $K$ is a fixed finite field of characteristic two. It depends on the Part I library, `Char2Chowla`. The Python scripts check finite examples.
 
-本库用 Lean 4.36 形式化特征二有限域上多项式的莫比乌斯与刘维尔函数估计。v0.5.0 把复权双线性 Type II 估计推进到 $B\le(1/3-\varepsilon)n$，并给出固定非零移位的单素数结果。双线性估计和莫比乌斯变号比例均无需 Weil 界；莫比乌斯与刘维尔单素数均值以 $O_{q,h}(\log\log n/\log n)$ 趋于零的 Lean 定理则显式传入经典 Weil 倒根界，库内完成从倒根界到 Type I 与筛法抵消的全部推导。
+本库研究固定特征二有限域上的莫比乌斯与刘维尔函数。v0.6.0 对每个固定非零移位 $h$，在次数恰为 $n$ 的全部首一不可约多项式 $P$ 上，证明两个移位均值均以 $O_{q,h}((\log n)^2/(n\log\log n))$ 趋于零。证明复用三分之一带宽的 Type II 估计和两步 Buchstab 恒等式，无需 Weil 倒根界。
 
-## Results in v0.5.0 / 本版结果
+## Results in v0.6.0 / 本版结果
+
+Fix a finite field $K$ of characteristic two, write $q=|K|$, and fix a nonzero $h\in K[T]$. Let $\mathcal I_n$ consist of all monic irreducibles of degree $n$ and let $I_q(n)$ denote its cardinality. For $f=\mu$ and $f=\lambda$, v0.6.0 proves
+
+```math
+\left|\frac{1}{I_q(n)}\sum_{P\in\mathcal I_n} f(P+h)\right|
+\le C_{q,h}\frac{(\log n)^2}{n\log\log n}
+```
+
+for all sufficiently large $n$. Both means tend to zero with $q$ and $h$ fixed, including $q=2$. The Lean theorems require only the finite field of characteristic two and $h\ne0$. [Möbius and Liouville prime-shift theorems](lean/SuperPolyChar2/Part49eElementaryPrimeShifts.lean)
+
+**Averaged Type I.** Put $\Delta=\lceil12\log_q n\rceil$. For sufficiently large $n$, take $D,l$ with $D+l+\Delta+\deg h\le\lfloor n/2\rfloor$ and $200l\le n$. Let $S$ be any set of monic polynomials of degree $l$ and $w$ a real weight with $|w(d)|\le1$. For either arithmetic function, the sum over $P\in\mathcal I_D$ and $d\in S$ of $w(d)$ times the sum of $f(G)$ over monic $G$ of degree $n$ satisfying $G\equiv h\bmod Pd$ has absolute value at most $28n^3q^{n-\Delta}$. The large-prime estimate fixes the cofactor before applying Vaughan's identities and the multiplicative large sieve. Finite character inversion uses explicit complex roots of unity. The small-modulus estimate uses the additive Walsh bounds. The Liouville argument retains the square term in Vaughan's identity and uses the squaring permutation on the local characters. [Weighted progression bound](lean/SuperPolyChar2/Part49d2WeightedTypeI.lean) · [Vaughan estimate at a prime mark](lean/SuperPolyChar2/Part48a4LargePrimeVaughan.lean) · [Character squaring](lean/SuperPolyChar2/Part48c2SquareCharacters.lean)
+
+**Reuse of the one-third band.** The prime sieve uses the Part 45 estimate with $n-3B\ge\lfloor\sqrt n\rfloor$. At this cutoff the normalized three-prime remainder is $O(1/n)$. Fractional weights for repeated minimal degrees separate the long and short variables. Only a repeated minimal prime contributes to their error. [Type II window](lean/SuperPolyChar2/Part49bTypeIIWindow.lean) · [Ties with an outer prime mark](lean/SuperPolyChar2/Part49a2SieveSeparation.lean)
+
+## Earlier results (v0.5.0) / v0.5.0 结果
 
 Write $q$ for the size of a fixed finite field of characteristic two. Each average below uses monic inputs.
 
@@ -14,7 +29,7 @@ Write $q$ for the size of a fixed finite field of characteristic two. Each avera
 
 **Signs at a fixed prime shift.** Fix $h\ne0$ and let $P$ range over the monic irreducibles of degree $n$. Write $I_q(n)$ for their number and $c(h)$ for the limiting proportion for which $P+h$ is squarefree. The limsup of the absolute mean of $\mu(P+h)$ is at most $c(h)\log 2$. Among the primes $P$ for which $P+h$ is squarefree, the lower relative density of each sign is at least $(1-\log 2)/2$. The proof includes fixed-modulus prime equidistribution and uses no Weil input. For $q=2$ and $h=1$, the squarefree Euler product is approximately $0.21607925088200704846$. [Sign proportions](lean/SuperPolyChar2/Part46qElementarySignBound.lean) · [Fixed-modulus prime distribution](lean/SuperPolyChar2/Part46l4FourierAP.lean) · [Squarefree density](lean/SuperPolyChar2/Part46kSquarefreePrimeDensity.lean)
 
-**Single-prime cancellation.** For every fixed nonzero $h$, the means of $\mu(P+h)$ and $\lambda(P+h)$ over all monic irreducibles of degree $n$ are each $O_{q,h}(\log\log n/\log n)$ and tend to zero. The Lean theorems take one explicit analytic input, `Weil1948Inputs K`, which states the classical Weil reciprocal-root bound for the $L$ polynomials of nonprincipal Dirichlet characters. It allows reciprocal roots of absolute value at most $\sqrt q$, including trivial factors. The library derives the single-progression Type I estimate from this input and proves the sieve estimates and the cancellation. [Prime-shift theorems from Weil](lean/SuperPolyChar2/Part47oWeilEndpoint.lean) · [Reciprocal-root hypothesis](lean/SuperPolyChar2/Part47cDirichletInput.lean) · [Sieve transfer](lean/SuperPolyChar2/Part47hSinglePrime.lean)
+**Single-prime cancellation.** For every fixed nonzero $h$, the means of $\mu(P+h)$ and $\lambda(P+h)$ over all monic irreducibles of degree $n$ are each $O_{q,h}(\log\log n/\log n)$ and tend to zero. These v0.5.0 theorems take one explicit analytic input, `Weil1948Inputs K`, which states the classical Weil reciprocal-root bound for the $L$ polynomials of nonprincipal Dirichlet characters. It allows reciprocal roots of absolute value at most $\sqrt q$, including trivial factors. The library derives the single-progression Type I estimate from this input and proves the sieve estimates and the cancellation. [Prime-shift theorems from Weil](lean/SuperPolyChar2/Part47oWeilEndpoint.lean) · [Reciprocal-root hypothesis](lean/SuperPolyChar2/Part47cDirichletInput.lean) · [Sieve transfer](lean/SuperPolyChar2/Part47hSinglePrime.lean)
 
 ## Earlier results (v0.4.0) / v0.4.0 结果
 
@@ -62,9 +77,9 @@ Here $P,Q$ range over monic irreducibles of degrees $A,B$. The sums are divided 
 
 ## Module index and axiom checks / 模块与公理检查
 
-[`AxiomsCheck.lean`](lean/SuperPolyChar2/AxiomsCheck.lean) audits 673 declarations across the 382 proof modules in v0.5.0 (`Part32`–`Part47` and `FrobRankNullityObstruction`, 93,975 lines of Lean 4 across 384 `.lean` files, 2,663 theorems, and 60 Python verification scripts), preserving all 314 declarations from v0.4.0. Each `#print axioms` command reports the dependencies of its declaration. The expected axioms are `propext`, `Classical.choice`, and `Quot.sound`.
+[`AxiomsCheck.lean`](lean/SuperPolyChar2/AxiomsCheck.lean) audits 814 declarations across the 417 proof modules in v0.6.0 (`Part32`–`Part49` and `FrobRankNullityObstruction`, 99,671 lines of Lean 4 across 419 `.lean` files, 2,875 theorems, and 63 Python verification scripts), preserving all 673 declarations from v0.5.0. Each `#print axioms` command reports the dependencies of its declaration. The expected axioms are `propext`, `Classical.choice`, and `Quot.sound`.
 
-| Suite in v0.5.0 | Modules | Declarations checked | Summary |
+| Suite in v0.6.0 | Modules | Declarations checked | Summary |
 |---|---|---:|---|
 | **Part32** (`Part32a`–`Part32d2`) | 10 | 4 | Arbitrary-poly $O((\ln n)^d/n^d)$ & super-poly $\exp(-c(\ln n)(\ln\ln n))$ ($c < 1/\ln 2$) Möbius Chowla over $\mathbb{F}_2[T]$ & $\mathbb{F}_{2^r}[T]$ |
 | **FrobObstruction** (`FrobRankNullityObstruction`) | 1 | 3 | Exact Frobenius rank–nullity degree-gap obstruction & pointwise Chen–Möbius identity over $\mathbb{F}_2[T]$ & $\mathbb{F}_{2^r}[T]$ |
@@ -83,10 +98,12 @@ Here $P,Q$ range over monic irreducibles of degrees $A,B$. The sums are divided 
 | **Part45** (`Part45a`–`Part45ah`) | 33 | 159 | Zero-Weil-input codimension $r$ decoupling, zero-collision witness Gram, incomplete cubic Weyl bound, and third-band $B \le (1/3-\varepsilon)n$ complex Type II & prime-pair decay for $\mu,\lambda$ over every $\mathbb{F}_{2^r}[T]$ (low nonzero shifts and arbitrary-leading degree $A+B+1$ targets) |
 | **Part46** (`Part46a`–`Part46q`) | 28 | 110 | Zero-Weil-input finite Buchstab identities, elementary Kornblum fixed-modulus prime equidistribution, squarefree density $c(h)$, and fixed-shift single-prime Möbius sign proportions $\ge (1-\log 2)/2$ over every $\mathbb{F}_{2^r}[T]$ |
 | **Part47** (`Part47a`–`Part47o`) | 20 | 89 | Explicit textbook `Weil1948Inputs K` reciprocal-root hypothesis, in-library derivation of inverse $L$-polynomial and single-progression Type I bounds, and $O_{q,h}(\log\log n/\log n)$ single-prime cancellation for $\mu(P+h)$ and $\lambda(P+h)$ over every $\mathbb{F}_{2^r}[T]$ |
+| **Part48** (`Part48a`–`Part48h3`) | 24 | 106 | Zero-Weil-RH Vaughan decomposition, ultrametric multiplicative large sieve, explicit roots-of-unity inversion, character squaring for $\lambda$, Walsh small-modulus engine, and non-coprime reduction |
+| **Part49** (`Part49a`–`Part49e`) | 11 | 35 | Weighted averaged Type I bound $28n^3 q^{n-\Delta}$ (`Part49d.averaged_typeI`), one-third Type II window separation, and elementary zero-Weil $O_{q,h}((\log n)^2/(n\log\log n))$ cancellation for $\mu(P+h)$ and $\lambda(P+h)$ over every $\mathbb{F}_{2^r}[T]$ |
 
 ---
 
-## Repository Layout in v0.5.0 / v0.5.0 仓库结构
+## Repository Layout in v0.6.0 / v0.6.0 仓库结构
 
 ```text
 .
@@ -97,7 +114,7 @@ Here $P,Q$ range over monic irreducibles of degrees $A,B$. The sums are divided 
 │   ├── lean-toolchain                          # leanprover/lean4:v4.36.0
 │   ├── lakefile.toml                           # depends on mathlib4 + Char2Chowla (subDir = "lean")
 │   ├── lake-manifest.json
-│   ├── SuperPolyChar2.lean                     # root aggregator (382 proof modules)
+│   ├── SuperPolyChar2.lean                     # root aggregator (417 proof modules)
 │   └── SuperPolyChar2/
 │       ├── Part32a..Part32d2 (10 files)        # d-axis super-polynomial Mobius Chowla
 │       ├── FrobRankNullityObstruction.lean     # Frobenius rank-nullity obstruction & Chen-Mobius
@@ -116,11 +133,13 @@ Here $P,Q$ range over monic irreducibles of degrees $A,B$. The sums are divided 
 │       ├── Part45a..Part45ah (33 files)        # third-band B <= (1/3 - eps)n complex Type II (mu, lambda, no Weil)
 │       ├── Part46a..Part46q (28 files)         # Buchstab sieve, fixed-modulus primes & sign proportions (no Weil)
 │       ├── Part47a..Part47o (20 files)         # explicit Weil reciprocal-root input & O(log log n / log n) prime shifts
-│       └── AxiomsCheck.lean                    # `#print axioms` audit on all 673 listed declarations
+│       ├── Part48a..Part48h3 (24 files)        # zero-Weil Vaughan, multiplicative large sieve & small-modulus engine
+│       ├── Part49a..Part49e (11 files)         # averaged Type I & O((log n)^2/(n log log n)) prime-shift cancellation
+│       └── AxiomsCheck.lean                    # `#print axioms` audit on all 814 listed declarations
 ├── python/
 │   └── verify_*.py (43 files)                  # finite-field verification suites across Part32–Part44
 └── scripts/
-    └── verify_*.py (17 files)                  # finite-field verification suites across Part45–Part47
+    └── verify_*.py (20 files)                  # finite-field verification suites across Part45–Part49
 ```
 
 ---
