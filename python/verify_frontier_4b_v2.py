@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Frontier 4B v2 Independent Verification Suite (verify_frontier_4b_v2.py)
+Finite checks for Frontier 4B v2
 
-Verifies EVERY theorem, patch, edge case, and exact numerical claim in FRONTIER_4B_V2_RIGOROUS.md:
+The suites compare formulas and counts on the inputs indicated below.
   Suite 1: Patched Theorem 1 (Frobenius Rank-Nullity Degree-Gap Obstruction)
            - Explicit reproduction of both v1 literal counterexamples (A < deg S_b; deg h = A+B).
            - Exhaustive verification of Patched Theorem 1 (A >= 1, deg h < A+B,
@@ -12,7 +12,7 @@ Verifies EVERY theorem, patch, edge case, and exact numerical claim in FRONTIER_
            - True Dickman-rho bad-fibre density 1 - rho((1+beta)/(1-beta)) vs broken ln(1+2b/(1-b))
              and empirical bad-fibre fractions at n = 13 (B = 1..6).
 
-  Suite 2: True mu(f) Fixed-F_1 Fibre Audit & Exact Chen + Mobius Identity (ZERO buggy Eq. (2.1)!)
+  Suite 2: True mu(f) Fixed-F_1 Fibre Audit & Exact Chen + Mobius Identity
            - Explicit documentation of Tinuviel Eq. (2.1) failure over F_2 (154/340 mismatches for l=1..4)
              vs 0/0 mismatches for verified simple-root Eq. (2.3) on true mu(f).
            - Local Berlekamp invariance of TRUE mu(f) under E -> E + Q^2 (V = Q*R, 0 violations).
@@ -37,7 +37,7 @@ Verifies EVERY theorem, patch, edge case, and exact numerical claim in FRONTIER_
                     leading-term cancellation / degree-drop probability <= 2^{-rho}.
                   * Exact uniform max_N |avg mu(N + P*Q)| up to n = 13.
 
-  Suite 4: Honest Breakthrough B (Kl_2 Generic Characteristic Cycle & Conditional Thresholds)
+  Suite 4: Kl_2 generic characteristic cycle and conditional thresholds
            - Exact integer-power certificates (ap_passes, bet_passes) for conditional q = 2^12 scalar,
              q = 2^13 affine, k = 2..5 affine Chowla (2^9..2^12), and certified q = 2^11 obstruction.
            - Exact max allowable Betti base c_max: 2.013299 at q = 2^12 scalar (zero margin!) and
@@ -329,7 +329,7 @@ print(f"  At beta=1/2 (u=3): true 1-rho(3) = {1.0 - rho_fn(3.0):.6f} in (0,1), w
 # SUITE 2: TRUE mu(f) LOCAL BERLEKAMP INVARIANCE & EXACT CHEN + MOBIUS IDENTITY
 # ==============================================================================
 print("\n" + "=" * 78)
-print("SUITE 2: TRUE mu(f) FIBRE AUDIT (ZERO BUGGY EQ. 2.1!) & CHEN + MOBIUS")
+print("SUITE 2: TRUE mu(f) FIBRE AUDIT & CHEN + MOBIUS")
 print("=" * 78)
 
 def sum_res_F2(num: int, Vpow: int, Epart: int) -> int:
@@ -342,7 +342,7 @@ def sum_res_F2(num: int, Vpow: int, Epart: int) -> int:
     return (A >> (degV - 1)) & 1
 
 def tinuviel_buggy_eq21_sum_res(E: int, V: int) -> int:
-    """Tinuviel's buggy Eq. (2.1) — reproduced ONLY to document its 154/340 F_2 failure."""
+    """Tinuviel's Eq. (2.1) — reproduced ONLY to document its 154/340 F_2 failure."""
     u, u2, u3 = 2, 4, 8
     Ep, Vp = p_deriv(E), p_deriv(V)
     Ep2 = p_mul(Ep, Ep)
@@ -381,7 +381,7 @@ def verified_eq23_local_bit(E: int, V: int, pi: int) -> int:
     rB = sum_res_F2(p_mul(p_mul(u, Ep4) ^ p_mul(u3, Vp4), pip), pi, p_mul(Vp2, E2))
     return rA ^ rB
 
-# 2A. Audit Tinuviel buggy Eq. (2.1) vs Verified Eq. (2.3) against TRUE mu(f) on F_2 (l = 1..4)
+# 2A. Audit Tinuviel Eq. (2.1) vs Verified Eq. (2.3) against TRUE mu(f) on F_2 (l = 1..4)
 buggy_total = 0
 buggy_mismatches = 0
 eq23_sqf_total = 0
@@ -415,7 +415,7 @@ for l in range(1, 5):
 assert buggy_total == 340 and buggy_mismatches == 154
 assert eq23_sqf_mismatches == 0 and eq23_sqf_total > 0
 print(f"[2A Audit of Eq.(2.1) vs Verified Eq.(2.3) on F_2, l=1..4]:")
-print(f"    Tinuviel buggy Eq.(2.1): {buggy_mismatches}/{buggy_total} MISMATCHES (CONFIRMED BROKEN!)")
+print(f"    Tinuviel Eq.(2.1): {buggy_mismatches}/{buggy_total} mismatches")
 print(f"    Verified simple-root Eq.(2.3) vs TRUE mu(f): {eq23_sqf_mismatches}/{eq23_sqf_total} mismatches (EXACT 0!)")
 
 # 2B. Local Berlekamp Invariance using TRUE mu(f) + verified Eq.(2.3) on R (V = Q * R, E -> E + Q^2)
@@ -708,10 +708,10 @@ assert gcd_div_checked > 0
 print(f"[3B-gcd] Verified gcd(V1, V2) | G_D and coprime to Q1, Q2 across {gcd_div_checked} fibres (0 violations!)")
 
 # ==============================================================================
-# SUITE 4: HONEST BREAKTHROUGH B (Kl_2 GENERIC CC & CONDITIONAL THRESHOLDS)
+# SUITE 4: Kl_2 GENERIC CC & CONDITIONAL THRESHOLDS
 # ==============================================================================
 print("\n" + "=" * 78)
-print("SUITE 4: BREAKTHROUGH B (EXACT Kl_2 CC, L-POLYNOMIALS, CONDITIONAL THRESHOLDS)")
+print("SUITE 4: Kl_2 CC, L-POLYNOMIALS AND CONDITIONAL THRESHOLDS")
 print("=" * 78)
 
 def ap_passes(q: int, s: Fraction, mangoldt: bool) -> bool:

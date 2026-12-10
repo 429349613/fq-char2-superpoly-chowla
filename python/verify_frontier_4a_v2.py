@@ -1,6 +1,6 @@
 """
-Independent Verification Suite for Frontier 4A v2 (FRONTIER_4A_V2_RIGOROUS.md).
-Verifies EVERY referee-patched identity, inequality, edge case, and asymptotic rate:
+Finite checks for Frontier 4A v2.
+Checks finite instances of the identities and inequalities listed below.
   Suite 1 (Patch B3 & B4): Exact X_C char-2 equivalence, zero-remainder CRT independence,
                            multi-prime CRT factorization, and tightened Lemma 2.4(2) M_C bound.
   Suite 2 (Patch B1):      R-periodicity of I_R, 3-step subgroupFNK(R) annihilation of

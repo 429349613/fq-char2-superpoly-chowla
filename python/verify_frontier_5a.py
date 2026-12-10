@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Frontier 5A Rigorous Verification Script (py -3.14)
+Frontier 5A finite checks (py -3.14)
 ===================================================
-Exhaustively verifies ALL algebraic identities, combinatorial bounds,
-Walsh/Weyl/BDH identities, and asymptotic parameter inequalities for:
+Checks finite instances of algebraic identities, combinatorial bounds,
+Walsh/Weyl/BDH identities, and parameter inequalities for:
   - Target 5A-1: Arbitrary-Polynomial & Super-Polynomial Liouville lambda-Chowla
                  over every K = F_{2^r}[T] (tested on F_2[T] and F_4[T]).
   - Target 5A-2: Uniform Moving-Shift (deg h_i < n) Walsh L^infty, All-Order

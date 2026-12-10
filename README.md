@@ -1,86 +1,63 @@
-# `fq-char2-superpoly-chowla`
+# Möbius and Liouville estimates in characteristic two
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25012626.svg)](https://doi.org/10.5281/zenodo.25012626)
 
-**Elementary Sub-Exponential ($\exp(-c\sqrt{n})$) Chowla–Walsh–Gowers–BDH Cancellation and Fixed $q=2$ / $\mathbb{F}_{2^r}[T]$ Positive Linear-Bandwidth Complex Type II & Binary-Goldbach Semiprime Cancellation (Lean 4.36 Formalization & Python Verification)**
+This Lean 4.36 library studies correlations on monic polynomials and bilinear sums over $K[T]$, where $K$ is a fixed finite field of characteristic two. It depends on the Part I library, `Char2Chowla`. The Python scripts check finite examples.
 
-**特征 2 有限域 $\mathbb{F}_{2^r}[T]$ 上初等亚指数（$\exp(-c\sqrt{n})$）Chowla–Walsh–Gowers–BDH 抵消与固定 $q=2$ 正线性带宽复权 Type II / 二元哥德巴赫半素数抵消（Lean 4.36 形式化与 Python 验证）**
+本库用 Lean 4.36 形式化特征二有限域上多项式的莫比乌斯与刘维尔函数估计。v0.3.0 的结果包括移动位移相关和、带复权的双线性和，以及在两个不可约多项式的乘积上取平均的估计。下文分别列出适用的域、次数范围和定理出处。
 
----
+## Results in v0.3.0 / 本版结果
 
-## Overview / 概述 (`v0.3.0`)
+### Correlations over monic polynomials
 
-This standalone repository provides a kernel-verified **Lean 4.36.0** formalization (`SuperPolyChar2`, **96 proof modules**, **52,809 lines**, **1,088 theorems/lemmas**, **106 headline theorems audited via `#print axioms`**, 0 `sorry`/0 `admit`/0 custom axioms) together with five independent **Python** verification suites, proving unconditional (zero Weil Riemann Hypothesis) theorems over every finite field $K = \mathbb{F}_{2^r}$ of characteristic $2$ — and explicitly at the fixed smallest modulus $q = 2$ ($\mathbb{F}_2[T]$).
+Fix $K=\mathbb F_q$ of characteristic two and $k\ge 1$. For sufficiently large $n$, the normalized average of $\prod_{i=1}^k\mu(F+h_i)$ over all degree-$n$ monic $F$ has absolute value at most $\exp(-c_{q,k}\sqrt n)$. The bound is uniform over pairwise distinct shifts of degree less than $n$. Over $\mathbb F_2[T]$ it also holds after multiplication by any additive Walsh character. The proof uses mixed second moments for pairs of prime-divisor counts. [Untwisted theorem](lean/SuperPolyChar2/Part39xOddLeadingRows.lean) · [Walsh theorem](lean/SuperPolyChar2/Part39nUniformWalshSqrt.lean)
 
-本独立仓库提供经过 Lean 4.36.0 内核验证的形式化证明库（`SuperPolyChar2`，共 **96 个证明模块**、**52,809 行**、**1,088 条定理/引理**、**106 条核心定理经 `#print axioms` 全检**，零 `sorry`/零 `admit`/零自定义公理）及五套独立 Python 验证脚本，针对任意特征 2 有限域 $K = \mathbb{F}_{2^r}$（特别是固定最小域 $q = 2$ 即 $\mathbb{F}_2[T]$）无条件（不依赖 Weil 黎曼猜想）建立以下核心结果：
+Over $\mathbb F_2[T]$, there are related bounds for fixed-order Gowers norms, for the error in the single-Möbius BDH variance formula, and for Walsh coefficients of the Liouville function. See `Part39k.sqrt_gowers`, `Part39k.sqrt_bdh_single`, and `Part38b.sqrt_liouville_walsh`.
 
----
+### Weighted bilinear sums (Type II)
 
-## Headline Breakthroughs (`v0.3.0`: `Part37`–`Part40`) / 核心新突破
+Let $a,b$ range over monic polynomials of degrees $A,B$, respectively. The weights $\alpha(a),\beta(b)$ may be complex and have absolute value at most one.
 
-1. **Positive Linear-Bandwidth Complex-Weighted Bilinear Type II Cancellation** (`Part39s`–`Part39t`, `Part39w`, `Part40d`, `Part40f`):
-   - **Fixed shifts over $\mathbb{F}_2[T]$** (`Part39t.complexBilinearMu_fixed_linear_bound`): for every fixed $h \neq 0$, all sufficiently large $A$, every $B \le \lfloor A/2000 \rfloor$ (giving a fixed positive proportion $B = \lfloor n/2001 \rfloor$ at total degree $n = A + B$), and arbitrary $1$-bounded complex weights $\alpha, \beta$,
-     ```math
-     \left|2^{-(A+B)} \sum_{a \in \mathcal{M}_A, b \in \mathcal{M}_B} \alpha(a)\beta(b) \mu(ab + h)\right|^2 \le 80 \exp(-c_h \sqrt{A}) + 16 \cdot 2^{-B}.
-     ```
-     For $h = 1$, `Part39s.complexBilinearMuOne_linear_F2` widens the bandwidth to $B \le A/1000$, and `Part39w.complex_bilinear_liouville_one_linear_F2` gives uniform complex-weighted Liouville $\lambda$ cancellation up to $B \le A/4000$.
-   - **Full moving-shift range over every fixed $\mathbb{F}_{2^r}[T]$** (`Part40f.full_mobius_typeII`, `Part40f.full_liouville_typeII`): for both $f \in \lbrace \mu_K, \lambda_K \rbrace$, every nonzero shift $h$ with $\deg h \le A + B + 1$ (including $\deg h = A + B$ leading-term cancellation and non-monic degree $(A+B+1)$ shifts), arbitrary $1$-bounded complex weights, and $B \le A / [80000 (3(q+1)+1)]$, the normalized sum is bounded by $C_q (q^{-B/2} + \exp(-c_q \sqrt{A}))$ (with zero $\varepsilon$ loss on the diagonal exponent $1/2$). In the monic $\deg N = A + B + 1$ specialization (`Part40d.moving_mobius_typeII`, `Part40d.moving_liouville_typeII`), the diagonal term carries bare coefficient $1$.
+- Over $\mathbb F_2[T]$, for each fixed nonzero $h$, sufficiently large $A$, and $B\le A/2000$, the normalized average of $\alpha(a)\beta(b)\mu(ab+h)$ satisfies
+  $$|\mathrm{avg}|^2 \le 80\exp(-c_h\sqrt A)+16\cdot 2^{-B}.$$
+  For $h=1$, the normalized averages tend to zero as $B$ tends to infinity in the ranges $B\le A/1000$ for Möbius and $B\le A/4000$ for Liouville (`Part39s`, `Part39w`). [Fixed-shift theorem](lean/SuperPolyChar2/Part39tFixedShiftTypeII.lean)
+- Over each fixed $\mathbb F_q[T]$ of characteristic two, take $f=\mu$ or $\lambda$. For sufficiently large $A$, $B\le A/[80000(3(q+1)+1)]$, and any nonzero $h$ of degree at most $A+B+1$, the absolute normalized average for $f(ab+h)$ is bounded by
+  $$C_q\big(q^{-B/2}+\exp(-c_q\sqrt A)\big).$$
+  For monic $h$ of degree exactly $A+B+1$, `Part40d` gives coefficient $1$ on $q^{-B/2}$. [General-shift theorems](lean/SuperPolyChar2/Part40fChangeVariable.lean)
 
-2. **Square-Root Exponential Decay $\exp(-c_k \sqrt{n})$ via Pairwise Witness Variance** (`Part39a`–`Part39n`, `Part39x`, `Part38b`):
-   - By counting medium-degree prime divisors on each axis and exploiting exact pairwise ($2$-axis) CRT mixed second moments without iterated outer Cauchy–Schwarz:
-     - **Over $\mathbb{F}_2[T]$** (`Part39h.chowla_sqrt_F2`, `Part39n.moving_walsh_sqrt_F2`): for every fixed $k \ge 1$, all sufficiently large $n$, all pairwise distinct shifts $h_1,\dots,h_k$ with $\deg h_i < n$, and all additive Walsh characters $\psi$,
-       ```math
-       \left|2^{-n} \sum_{F \in \mathcal{M}_n} \psi(F) \prod_{i=1}^k \mu(F + h_i)\right| \le \exp(-c_k \sqrt{n}),
-       ```
-       extending to $\exp(-c\sqrt{n})$ bounds over $\mathbb{F}_2[T]$ for Gowers $U^s$ (`Part39k.sqrt_gowers`), Level-1 BDH single $\mu$ variance (`Part39k.sqrt_bdh_single`), and single-Liouville Walsh (`Part38b.sqrt_liouville_walsh`).
-     - **Over every fixed characteristic-2 finite field $\mathbb{F}_{2^r}[T]$** (`Part39x.fullSpaceCorrK_uniform_moving_sqrt`): the untwisted uniform moving-shift $k$-point Möbius correlation obeys $|\mathcal{C}_{K,h}(n)| \le \exp(-c_{K,k} \sqrt{n})$ for all sufficiently large $n$.
+### Averages over products of irreducibles
 
-3. **Positive Linear-Bandwidth Shifted Semiprimes, Moving Binary-Goldbach Semiprimes & $r$-Almost Primes** (`Part37f`–`Part37m`, `Part39r`, `Part39v`, `Part39x`, `Part39y`):
-   - **Shifted semiprimes**: normalized by $I_q(A) I_q(B)$, $\mu(PQ+1)$ over $\mathbb{F}_2[T]$ achieves $\le \sqrt{6/A}$ on $A^3 \le 2^B, B \le A/1000$ and $\le \exp(-v\sqrt{A})$ on $\sqrt{A} \le B \le A/1000$ (`Part39r`); multi-point shifted semiprimes over every $\mathbb{F}_{2^r}[T]$ reach positive linear bandwidth for both $\mu$ and $\lambda$ (`Part37f`, `Part37i`).
-   - **Uniform moving-target binary Goldbach semiprimes** (`Part39v.movingPrimePair_sqrt_to_linear`, `Part39x.movingLiouvillePrimePair_sqrt_to_linear`): uniformly over every monic $N$ of degree $A + B + 1$, both $\mu(N + PQ)$ and $\lambda(N + PQ)$ achieve positive linear bandwidth ($B \le A/100000$ for $\mu$ and $B \le A/400000$ for $\lambda$ at $q = 2$) with $\exp(-v\sqrt{A})$ decay on $\sqrt{A} \le B \le \theta A$.
-   - **$r$-Almost primes** (`Part37j`, `Part37m`): fixed and moving-target linear-bandwidth cancellation for $\mu$ and $\lambda$ on products of $r$ primes.
-   - *(Honest boundary: the single-prime sum $\sum_{P \in \mathcal{I}_n} \mu(P + h)$ still requires balanced Type II control across $[n/3, n/2]$ and remains open.)*
+Here $P,Q$ range over monic irreducibles of degrees $A,B$. The sums are divided by the number of ordered pairs.
 
-4. **Critical Boundary $c = 1/\ln 2$ & Multi-Axis Obstructions** (`Part38a`–`Part38c`, `Part39k`):
-   - Attains the exact critical boundary $-\frac{1}{\ln 2}(\ln n)(\ln\ln n) + \frac{1}{\ln 2}(\ln n)(\ln\ln\ln n) + O(\ln n)$ across all `Part32`/`Part34`/`Part35` families (with exact root-extraction losses $2^{-(s-1)}$, $2^{-(D-1)}$, $2^{-s}$), paired with rigorous multi-axis obstruction theorems (`Part38c`).
+- Over $\mathbb F_2[T]$, the absolute mean of $\mu(PQ+1)$ is at most $\exp(-v\sqrt A)$ for sufficiently large $A$ and $\sqrt A\le B\le A/1000$ (`Part39r`).
+- For monic $N$ of degree $A+B+1$, the corresponding means of $\mu(N+PQ)$ and $\lambda(N+PQ)$ satisfy bounds of this form, uniformly in $N$. At $q=2$ the upper endpoints are $A/100000$ and $A/400000$, respectively (`Part39v`, `Part39x`). These are signed averages over $P,Q$. Counting representations of $N$ as a sum of two irreducibles is a separate problem.
+- `Part37f` and `Part37i` treat several shifts over fixed characteristic-two fields. `Part37j` and `Part37m` treat products of a fixed number of irreducible factors. The single-prime average of $\mu(P+h)$ for general fixed nonzero $h$ remains open in this project.
 
----
+### Bounds from logarithmic depth
 
-## Foundation Suite (`v0.1.0`–`v0.2.0`: `Part32`–`Part36` & `FrobRankNullityObstruction`) / 基础体系
+`Part38a` gives upper bounds for Möbius and Liouville correlations and for Walsh twists by choosing the number of differencing steps as a function of $n$. With $L=\log n$, the exponent in these bounds is $-L\log L/\log 2+L\log\log L/\log 2+O(L)$. `Part38c` proves obstructions for sequential axes and completion on a single fibre. [Logarithmic-depth estimates](lean/SuperPolyChar2/Part38aCriticalBoundary.lean) · [Obstruction statements](lean/SuperPolyChar2/Part38cAxisObstructions.lean)
 
-1. **Arbitrary-Polynomial & Super-Polynomial Möbius Chowla** (`Part32a`–`Part32d2`): $|\mathcal{C}_{K,h}(n)| \le C (\ln n)^d / n^d$ ($\forall d \ge 1$) and $\le C \exp(-c (\ln n)(\ln \ln n))$ ($\forall c < 1/\ln 2$) over every $\mathbb{F}_{2^r}[T]$.
-2. **Arbitrary-Polynomial & Super-Polynomial Liouville $\lambda$-Chowla, Single $\lambda$ Walsh $L^\infty$ & $U^2$** (`Part34a1`–`Part34c`): matching $O((\ln n)^d / n^d)$ and $\exp(-c (\ln n)(\ln \ln n))$ ($c < 1/\ln 2$) bounds for $\lambda$-Chowla, single $\lambda$ Walsh ($c < 1/\ln 2$), and $U^2$ ($c < 1/(2\ln 2)$).
-3. **Uniform Moving-Shift Super-Polynomial Walsh $L^\infty$, All-Order Gowers $U^s$, ANF Sarnak, GvN & Level-1 BDH** (`Part35a1`–`Part35c`): uniform over all injective $\deg h_i < n$ and all $\gamma : K[T] \to \mathbb{F}_2$, with exact single $\mu$ BDH relative asymptotic down to $n - D \le \frac{c_0}{\ln q}(\ln n)(\ln\ln n)$.
-4. **Exact Frobenius Obstructions & $K[T]/(P^2)$ Conductor-Squared Barrier** (`FrobRankNullityObstruction`, `Part36a`): sharp rank–nullity degree gap $\deg(\mathrm{split}_1(\Lambda(ab+h))) + 1 \ge \dim_K W + (\deg b - \deg R_b)$, pointwise Chen–Möbius identity, exact Frobenius-freezing identities for $\lambda$ and $\mu$, strict non-periodicity mod $P$ & exact 2D DFT RMS $\sqrt{1 - q^{-d}} q^d$ on $K[T]/(P^2)$, and the $[1/3, 1/2]$ subset-sum partition lemma.
-5. **Sublinear $B = o(n)$ General Type II & Semiprime / Binary-Goldbach Baseline** (`Part33a`–`Part33c`, `Part36b`–`Part36c`): zero-Weil-RH general Type II on all sublinear $B = o(n)$ and shifted-semiprime / uniform binary-Goldbach cancellation for $\mu$ and $\lambda$.
+## Related repositories / 相关仓库
 
----
+- [Part I](https://github.com/CappuChira/fq-char2-full-chowla-collapse) supplies the `Char2Chowla` dependency. Lake pins commit `14025b636c5397ba9719350473e1b0e2361b17de`.
+- [Part II](https://github.com/CappuChira/fq-char2-chowla-monodromy) studies monodromy and related estimates in characteristic two.
 
-## Upstream Ecosystem & Attribution / 上游生态与署名
+## Module index and axiom checks / 模块与公理检查
 
-This repository depends on the `Char2Chowla` Lean 4.36 library from Part I and sits alongside the companion characteristic-2 Chowla series:
+[`AxiomsCheck.lean`](lean/SuperPolyChar2/AxiomsCheck.lean) lists 106 declarations and uses `#print axioms` to report their dependencies. The expected axioms are `propext`, `Classical.choice`, and `Quot.sound`.
 
-- **Part I (Upstream dependency, MIT)**: [`CappuChira/fq-char2-full-chowla-collapse`](https://github.com/CappuChira/fq-char2-full-chowla-collapse) — elementary fixed $q$ Chowla collapse over $\mathbb{F}_{2^r}[T]$ ($O((\log n)^2 / n^2)$ all-order Chowla, Liouville, and $T$-dual quadrant infrastructure `Part1`–`Part30c`). Pinned via Lake at commit `14025b636c5397ba9719350473e1b0e2361b17de` (`subDir = "lean"`).
-- **Part II (Companion)**: [`CappuChira/fq-char2-chowla-monodromy`](https://github.com/CappuChira/fq-char2-chowla-monodromy) — monodromy, Cartan $\tau_4 \ge 2$ gap, 2-adic Walsh calculus, and base-4 automaton for characteristic-2 Chowla over $\mathbb{F}_{2^r}[T]$.
-
----
-
-## Verified Headline Theorems / 核心内核验证定理（106 条）
-
-All **106 headline theorems** are audited in `lean/SuperPolyChar2/AxiomsCheck.lean` via `#print axioms`, depending strictly on Lean's three standard axioms `[propext, Classical.choice, Quot.sound]`:
-
-| Suite | Modules | Audited Theorems | Summary |
+| Suite | Modules | Declarations checked | Summary |
 |---|---|---:|---|
 | **Part32** (`Part32a`–`Part32d2`) | 10 | 4 | Arbitrary-poly $O((\ln n)^d/n^d)$ & super-poly $\exp(-c(\ln n)(\ln\ln n))$ ($c < 1/\ln 2$) Möbius Chowla over $\mathbb{F}_2[T]$ & $\mathbb{F}_{2^r}[T]$ |
 | **FrobObstruction** (`FrobRankNullityObstruction`) | 1 | 3 | Exact Frobenius rank–nullity degree-gap obstruction & pointwise Chen–Möbius identity over $\mathbb{F}_2[T]$ & $\mathbb{F}_{2^r}[T]$ |
-| **Part33** (`Part33a`–`Part33c`) | 4 | 5 | Fixed $q=2$ & general $\mathbb{F}_{2^r}[T]$ shifted-semiprime $\mu$-Chowla, zero-shift stripping & uniform binary-Goldbach $\mu(N+PQ)$ |
+| **Part33** (`Part33a`–`Part33c`) | 4 | 5 | Fixed $q=2$ & general $\mathbb{F}_{2^r}[T]$ shifted-semiprime $\mu$-Chowla, zero-shift stripping & moving-target $\mu(N+PQ)$ |
 | **Part34** (`Part34a1`–`Part34c`) | 10 | 10 | Arbitrary-poly & super-poly Liouville $\lambda$-Chowla ($c < 1/\ln 2$), single $\lambda$ Walsh $L^\infty$ ($c < 1/\ln 2$) & $U^2$ ($c < 1/(2\ln 2)$) |
 | **Part35** (`Part35a1`–`Part35c`) | 5 | 22 | Uniform moving-shift Walsh $L^\infty$, all-order Gowers $U^s$, all-degree ANF Sarnak, GvN & Level-1 BDH variance/asymptotics |
-| **Part36** (`Part36a`–`Part36c`) | 8 | 16 | Frobenius-freezing identities, $K[T]/(P^2)$ conductor-squared barrier, $[1/3,1/2]$ subset-sum, sublinear $B=o(n)$ general Type II ($\mu,\lambda$, uniform $N$) & semiprime/Goldbach Liouville $\lambda$ |
+| **Part36** (`Part36a`–`Part36c`) | 8 | 16 | Frobenius-freezing identities, $K[T]/(P^2)$ conductor-squared barrier, $[1/3,1/2]$ subset-sum, sublinear $B=o(n)$ general Type II ($\mu,\lambda$, uniform $N$) & Liouville averages on shifted semiprimes |
 | **Part37** (`Part37a`–`Part37m`) | 13 | 9 | Zero-rare-pairs axes, linear-bandwidth multi-point shifted semiprimes ($\mu,\lambda$ over $\mathbb{F}_{2^r}[T]$) & fixed/moving $r$-almost primes |
-| **Part38** (`Part38a`–`Part38c`) | 3 | 9 | Exact critical boundary $c = 1/\ln 2$ across $\mu,\lambda$, Walsh families + $\exp(-c\sqrt{n})$ single $\lambda$ Walsh + multi-axis obstruction theorems |
-| **Part39** (`Part39a`–`Part39y`) | 34 | 23 | Pairwise witness variance $\exp(-c\sqrt{n})$ Chowla/Walsh/Gowers/BDH (over $\mathbb{F}_2[T]$ & untwisted $\mathbb{F}_{2^r}[T]$), linear-bandwidth fixed-shift complex Type II ($\mu,\lambda$), moving semiprimes & super-poly windows |
-| **Part40** (`Part40a`–`Part40f`) | 8 | 5 | Full-range ($\deg h \le A+B+1$, incl. degree-drop & non-monic) positive linear-bandwidth complex Type II ($\mu,\lambda$) over every $\mathbb{F}_{2^r}[T]$, with bare diagonal coefficient $1$ for monic $\deg N = A+B+1$ |
+| **Part38** (`Part38a`–`Part38c`) | 3 | 9 | Logarithmic-depth upper bounds at $c = 1/\ln 2$ across $\mu,\lambda$, Walsh families + $\exp(-c\sqrt{n})$ single $\lambda$ Walsh + multi-axis obstruction theorems |
+| **Part39** (`Part39a`–`Part39y`) | 34 | 23 | Moving-shift Möbius correlations over fixed characteristic-two fields. Walsh, Gowers and BDH error estimates at $q=2$. Fixed-shift bilinear sums and semiprime averages. |
+| **Part40** (`Part40a`–`Part40f`) | 8 | 5 | Moving shifts ($\deg h \le A+B+1$, incl. degree-drop & non-monic) positive linear-bandwidth complex Type II ($\mu,\lambda$) over every $\mathbb{F}_{2^r}[T]$, with diagonal coefficient $1$ for monic $\deg N = A+B+1$ |
 
 ---
 
@@ -99,20 +76,20 @@ All **106 headline theorems** are audited in `lean/SuperPolyChar2/AxiomsCheck.le
 │   └── SuperPolyChar2/
 │       ├── Part32a..Part32d2 (10 files)        # d-axis super-polynomial Mobius Chowla
 │       ├── FrobRankNullityObstruction.lean     # Frobenius rank-nullity obstruction & Chen-Mobius
-│       ├── Part33a..Part33c (4 files)          # shifted-semiprime Chowla & binary-Goldbach Mobius
+│       ├── Part33a..Part33c (4 files)          # shifted-semiprime Chowla & moving-target Mobius averages
 │       ├── Part34a1..Part34c (10 files)        # dilated square-reduction & super-poly Liouville lambda
 │       ├── Part35a1..Part35c (5 files)         # uniform moving-shift Walsh, Gowers U^s, ANF, GvN & BDH
 │       ├── Part36a..Part36c (8 files)          # K[T]/(P^2) barrier, sublinear Type II & semiprime Liouville
 │       ├── Part37a..Part37m (13 files)         # zero-rare-pairs, linear semiprimes & r-almost primes
-│       ├── Part38a..Part38c (3 files)          # exact c = 1/ln 2 critical boundary & multi-axis obstructions
+│       ├── Part38a..Part38c (3 files)          # logarithmic depth at c = 1/ln 2 & multi-axis obstructions
 │       ├── Part39a..Part39y (34 files)         # pairwise witness variance exp(-c sqrt(n)) & linear Type II
 │       ├── Part40a..Part40f (8 files)          # full moving-shift linear complex Type II over every F_{2^r}[T]
-│       └── AxiomsCheck.lean                    # `#print axioms` audit on all 106 headline theorems
+│       └── AxiomsCheck.lean                    # `#print axioms` audit on all 106 listed declarations
 └── python/
-    ├── verify_frontier_4a_v2.py                # 7 independent verification suites for super-poly Mobius Chowla
-    ├── verify_frontier_4b_v2.py                # 4 independent verification suites for obstruction & semiprime/Goldbach
+    ├── verify_frontier_4a_v2.py                # 7 groups of finite checks for super-poly Mobius Chowla
+    ├── verify_frontier_4b_v2.py                # 4 groups of finite checks for obstructions and semiprime averages
     ├── verify_frontier_5a.py                   # verification suite for Part34/Part35 (Liouville, moving-shift, Gowers, BDH)
-    ├── verify_frontier_5b_v2.py                # 6 independent verification suites for Part36 & patched Weil-1948 Type I notes
+    ├── verify_frontier_5b_v2.py                # 6 groups of finite checks for Part36 & patched Weil-1948 Type I notes
     └── verify_prime_factor_witnesses.py        # exact CRT rank & 2^20 mixed-moment checks for pairwise witness variance
 ```
 
@@ -131,7 +108,7 @@ lake --wfail build SuperPolyChar2 AxiomsCheck
 lake env lean SuperPolyChar2/AxiomsCheck.lean
 ```
 
-The `--wfail` flag enforces zero warnings across the entire 96-module build, and `AxiomsCheck.lean` prints the exact axiom list for each of the 106 headline theorems (verified to be strictly `[propext, Classical.choice, Quot.sound]`).
+Lake treats build warnings as errors with `--wfail`. The second Lean command prints the axiom dependencies for the declarations listed in the audit.
 
 ### 2. Python Verification Suites
 
@@ -145,7 +122,7 @@ python python/verify_frontier_5b_v2.py
 python python/verify_prime_factor_witnesses.py
 ```
 
-All five scripts exit with code `0` and `0` failures.
+The scripts test identities, counts, and inequalities on the inputs specified in each file.
 
 ---
 

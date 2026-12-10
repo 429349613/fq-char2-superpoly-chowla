@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """
-Frontier 5B v2 Verification Suite (All Adversarial Referee Patches Applied)
+Finite checks for Frontier 5B v2
 ===========================================================================
-Independently verifies every patched theorem, lemma, and numerical bound in
-Frontier 5B v2 over F_2[T] (and char-2 finite fields):
+Checks specified finite instances over F_2[T] and other characteristic-two fields.
 
   Suite 1: Exact Frobenius-freezing identities (Prop 1.1) & square-core identity
            B + deg(S_r') - deg(g_r) = 2 * deg(c_r).
@@ -977,7 +976,7 @@ def run_suite_6() -> int:
             if lhs != rhs:
                 fails += 1
             crt_checked += 1
-    print(f"  [6C] Fix (iii) coprime CRT expansion mod b'*g*: {crt_checked} pairs checked, {fails} fails (100% coprime!)")
+    print(f"  [6C] Fix (iii) coprime CRT expansion mod b'*g*: {crt_checked} pairs checked, {fails} fails")
     assert fails == 0
     return fails
 

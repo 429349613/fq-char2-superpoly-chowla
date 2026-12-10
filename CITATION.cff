@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Elementary Super-Polynomial Chowla Cancellation and Fixed-q=2 Binary-Goldbach Mobius Cancellation over F_{2^r}[T] (Lean 4.36 Formalization)"
+title: "Möbius and Liouville estimates in characteristic two (Lean 4)"
 message: "If you use this Lean 4 formalization or verification suite, please cite it using the metadata below."
 type: software
 authors:
@@ -14,6 +14,6 @@ keywords:
   - finite fields
   - Chowla conjecture
   - Mobius function
-  - binary Goldbach
+  - semiprimes
   - formal mathematics
   - function fields
