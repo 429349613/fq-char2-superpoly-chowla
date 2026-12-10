@@ -12,14 +12,14 @@ set_option relaxedAutoImplicit false
 /-!
 # Frontier 5A-1 — Part 34c1: Arbitrary-Polynomial & Super-Polynomial Liouville `λ`-Chowla Closure
 
-Proves the unconditional (zero Weil RH) Liouville `λ`-Chowla collapse theorems over every
+Proves the Liouville `λ`-Chowla bounds over every
 characteristic-2 finite field `K` (`q = 2^r ≥ 2`, down to fixed `𝔽₂[T]`):
 1. `thm_arbitrary_poly_liouville_chowla_Fq` & `thm_arbitrary_poly_liouville_chowla_F2`:
    `|liouvilleFullSpaceCorrK K h n| ≤ C * (Real.log n)^d / n^d` for all `d ≥ 1`, `n ≥ 2`
    (zero `(ln ln n)^d` loss via Region A weighted series `∑ (δ+1)^{L+2d} 2^{-δ} < ∞`!).
 2. `thm_superpoly_liouville_chowla_Fq` & `thm_superpoly_liouville_chowla_F2`:
    `|liouvilleFullSpaceCorrK K h n| ≤ C * Real.exp (-c * Real.log n * Real.log (Real.log n))`
-   for all `c < 1 / Real.log 2`, `n ≥ 3` (sharp exponent `1 / ln 2`, zero `q^δ` loss, MF-4!).
+   for all `c < 1 / Real.log 2`, `n ≥ 3` (MF-4).
 -/
 
 namespace SuperPolyChar2.Part34
@@ -138,8 +138,8 @@ theorem vdcExpThreshold_le_two_pow_34 {k d : ℕ} (hk : 1 ≤ k) (hd : 1 ≤ d) 
 /-! ## Section 2: Arbitrary-Polynomial Liouville `λ`-Chowla (`O((ln n)^d / n^d)`, Zero `(ln ln n)^d` Loss) -/
 
 set_option maxHeartbeats 800000 in
-/-- **HEADLINE THEOREM 5A-1a (Arbitrary-Polynomial Liouville `λ`-Chowla over Every Char-2 `K`)**:
-Unconditional (zero Weil RH), for every `L ≥ 1`, every injective `h : Fin L → K[X]`, and every
+/-- **Theorem 5A-1a (Arbitrary-Polynomial Liouville `λ`-Chowla over Every Char-2 `K`)**:
+For every `L ≥ 1`, every injective `h : Fin L → K[X]`, and every
 `d ≥ 1`, there exists `C > 0` such that for all `n ≥ 2`,
 `|liouvilleFullSpaceCorrK K h n| ≤ C * (Real.log n)^d / n^d` (with zero `(ln ln n)^d` loss!). -/
 theorem thm_arbitrary_poly_liouville_chowla_Fq {L : ℕ} (hL : 1 ≤ L)
@@ -530,8 +530,8 @@ theorem thm_arbitrary_poly_liouville_chowla_Fq {L : ℕ} (hL : 1 ≤ L)
       _ ≤ C * (Real.log (n : ℝ)) ^ d / (n : ℝ) ^ d :=
           div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right hCs_le (pow_nonneg hlogn_pos.le d)) (pow_nonneg hn_pos.le d)
 
-/-- **HEADLINE THEOREM 5A-1a over `𝔽₂[T]` (`ZMod 2`)**:
-Unconditional (zero Weil RH) arbitrary-polynomial Liouville `λ`-Chowla over `𝔽₂[T]`. -/
+/-- **Theorem 5A-1a over `𝔽₂[T]` (`ZMod 2`)**:
+Arbitrary-polynomial Liouville `λ`-Chowla over `𝔽₂[T]`. -/
 theorem thm_arbitrary_poly_liouville_chowla_F2 {L : ℕ} (hL : 1 ≤ L)
     (h : Fin L → (ZMod 2)[X]) (hinj : Function.Injective h)
     (d : ℕ) (hd : 1 ≤ d) :
@@ -539,7 +539,7 @@ theorem thm_arbitrary_poly_liouville_chowla_F2 {L : ℕ} (hL : 1 ≤ L)
       |liouvilleFullSpaceCorrK (ZMod 2) h n| ≤ C * (Real.log (n : ℝ)) ^ d / (n : ℝ) ^ d :=
   thm_arbitrary_poly_liouville_chowla_Fq (K := ZMod 2) hL h hinj d hd
 
-/-! ## Section 3: Super-Polynomial Liouville `λ`-Chowla (`exp(-c (ln n)(ln ln n))`, Sharp `c < 1 / ln 2`) -/
+/-! ## Section 3: Super-Polynomial Liouville `λ`-Chowla (`exp(-c (ln n)(ln ln n))`, `c < 1 / ln 2`) -/
 
 set_option maxHeartbeats 800000 in
 /-- Explicit three-region Liouville estimate at a prescribed depth and target
@@ -1067,8 +1067,8 @@ theorem liouville_at_depth {L d n : ℕ} (hL : 1 ≤ L) (hd1 : 1 ≤ d)
     _ = (C_regA + 2) * Real.exp t := by ring
 
 set_option maxHeartbeats 800000 in
-/-- **HEADLINE THEOREM 5A-1b (Super-Polynomial Liouville `λ`-Chowla over Every Char-2 `K`)**:
-Unconditional (zero Weil RH), for every `L ≥ 1`, every injective `h : Fin L → K[X]`, and every
+/-- **Theorem 5A-1b (Super-Polynomial Liouville `λ`-Chowla over Every Char-2 `K`)**:
+For every `L ≥ 1`, every injective `h : Fin L → K[X]`, and every
 `c < 1 / Real.log 2`, there exists `C > 0` such that for all `n ≥ 3`,
 `|liouvilleFullSpaceCorrK K h n| ≤ C * Real.exp (-c * Real.log n * Real.log (Real.log n))`. -/
 theorem thm_superpoly_liouville_chowla_Fq {L : ℕ} (hL : 1 ≤ L)
@@ -1234,9 +1234,8 @@ theorem thm_superpoly_liouville_chowla_Fq {L : ℕ} (hL : 1 ≤ L)
       _ ≤ C * Real.exp (-c * Real.log (n : ℝ) * Real.log (Real.log (n : ℝ))) :=
           mul_le_mul_of_nonneg_right hCs_le (Real.exp_pos _).le
 
-/-- **HEADLINE THEOREM 5A-1b over `𝔽₂[T]` (`ZMod 2`)**:
-Unconditional (zero Weil RH) super-polynomial Liouville `λ`-Chowla over `𝔽₂[T]` achieving the sharp
-exponent `exp(-c (ln n)(ln ln n))` for every `c < 1 / ln 2`. -/
+/-- **Theorem 5A-1b over `𝔽₂[T]` (`ZMod 2`)**:
+Super-polynomial Liouville `λ`-Chowla over `𝔽₂[T]` with a bound of order `exp(-c (ln n)(ln ln n))` for every `c < 1 / ln 2`. -/
 theorem thm_superpoly_liouville_chowla_F2 {L : ℕ} (hL : 1 ≤ L)
     (h : Fin L → (ZMod 2)[X]) (hinj : Function.Injective h)
     {c : ℝ} (hc : c < 1 / Real.log 2) :

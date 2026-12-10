@@ -19,9 +19,9 @@ Checks specified finite instances over F_2[T] and other characteristic-two field
            form 2D DFT, exact Parseval RMS = sqrt(1 - q^{-d}) * q^d, and 1D
            slice Weil bound <= 2 q^{d/2} for all c(x_1) != 0 + unique exception).
   Suite 5: Patched Lemma 5.1 (1-line fixed [1/3, 1/2] subset-sum proof including
-           referee counterexample (0.30, 0.22, 0.22, 0.22, 0.04) and exhaustive
+           counterexample (0.30, 0.22, 0.22, 0.22, 0.04) and exhaustive
            partitions n = 2..30) & Theorem 5B-4 energy threshold |W| > 2^{d/k}.
-  Suite 6: Patched Theorem 5B-2 (Weil-1948 Type I with all 3 referee minor fixes:
+  Suite 6: Patched Theorem 5B-2 (Weil-1948 Type I with three auxiliary checks:
            (i) bad-prime bound <= (B-1) q^{m/2} + B <= 2 B q^{m/2},
            (ii) split-at-floor(M/2) head sum preserving 1/M,
            (iii) coprime CRT expansion mod b' * g* for Titchmarsh-Mobius).
@@ -537,7 +537,7 @@ def run_suite_3() -> int:
             gt2 = pgcd(b_t2, h_t2)
             if gt1 > 1 or gt2 > 1:
                 nontriv_g += 1
-            # Check Referee Fix #2: deg(c_tilde_r) <= B + k0
+            # Check the degree bound: deg(c_tilde_r) <= B + k0
             S1t, R1t = psqf_core_root(pdivmod(b_t1, gt1)[0])
             S2t, R2t = psqf_core_root(pdivmod(b_t2, gt2)[0])
             if pdeg(pmul(S1t, R1t)) > B + k0 or pdeg(pmul(S2t, R2t)) > B + k0:
@@ -690,13 +690,13 @@ def gen_partitions(n: int, max_part: int):
 def run_suite_5() -> int:
     print("=== Suite 5: Patched Lemma 5.1 (1-Line Proof) & Thm 5B-4 ===")
     fails = 0
-    # Referee counterexample to old proof: (0.30, 0.22, 0.22, 0.22, 0.04)
+    # Counterexample to old proof: (0.30, 0.22, 0.22, 0.22, 0.04)
     ce = [0.30, 0.22, 0.22, 0.22, 0.04]
     w_ce = patched_lemma_5_1_witness(ce)
     s_ce = sum(ce[i] for i in w_ce)
     if not (1.0 / 3.0 - 1e-12 <= s_ce <= 0.5 + 1e-12):
         fails += 1
-    print(f"  [5A] Referee counterexample {ce} -> witness indices {w_ce}, sum = {s_ce:.4f} in [1/3, 1/2]")
+    print(f"  [5A] Counterexample {ce} -> witness indices {w_ce}, sum = {s_ce:.4f} in [1/3, 1/2]")
 
     # Exhaustive check across all integer partitions of n = 2..30 with max <= n // 2
     part_cnt = 0
@@ -728,7 +728,7 @@ def run_suite_5() -> int:
 
 
 # ==============================================================================
-# Suite 6: Patched Theorem 5B-2 (Weil 1948 Type I + 3 Referee Minor Fixes)
+# Suite 6: Patched Theorem 5B-2 (Weil 1948 Type I + three auxiliary checks)
 # ==============================================================================
 
 def build_dirichlet_chars(b: int) -> list[dict[int, complex]]:
@@ -872,7 +872,7 @@ def build_dirichlet_chars(b: int) -> list[dict[int, complex]]:
 
 
 def run_suite_6() -> int:
-    print("=== Suite 6: Patched Theorem 5B-2 (All 3 Referee Minor Fixes) ===")
+    print("=== Suite 6: Patched Theorem 5B-2 (three auxiliary checks) ===")
     fails = 0
 
     # --- Fix (i): Bad-prime Weil bound |c_m| <= (B - 1) q^{m/2} + B <= 2 B q^{m/2} ---
@@ -963,7 +963,7 @@ def run_suite_6() -> int:
                     else:
                         t = pmod(pmul(r ^ pmod(h_p, g_star), inv_bp), g_star)
                         c_r = pmod(h_p ^ pmul(b_p, t), M_mod)
-                    # CRITICAL REFEREE CHECK: gcd(M_mod, c_r) MUST equal 1!
+                    # The CRT step requires gcd(M_mod, c_r) = 1.
                     if M_mod > 1 and pgcd(M_mod, c_r) != 1:
                         fails += 1
                     # Sum mu(F) over F in M_{deg_F} with F == c_r (mod M_mod)

@@ -1,10 +1,10 @@
 import SuperPolyChar2.Part32d1bAxisVdCMaster
 
 /-!
-# Frontier 4A — Part 32d2: Final Closure of Theorems 4A-1 & 4A-2 (Arbitrary-Polynomial & Super-Polynomial Chowla Collapse over Char-2 Function Fields)
+# Part 32d2: Möbius correlation bounds over characteristic-two function fields
 
 This module closes both main theorems of Frontier 4A over any characteristic-2 finite field `K`
-and in particular over `𝔽₂[T]` (`ZMod 2`), with ZERO Weil RH and ZERO `sorry`/`admit`/`axiom`:
+and in particular over `𝔽₂[T]` (`ZMod 2`):
 
 1. **Theorem 4A-1 (`thm_arbitrary_poly_chowla_Fq` & `thm_arbitrary_poly_chowla_F2`)**:
    For every `k ≥ 1`, every injective `h : Fin k → (ZMod 2)[X]`, and every `d ≥ 1`, there exists
@@ -481,7 +481,7 @@ theorem abs_fullSpaceCorrK_le_clean {k d n j₀ : ℕ}
         hmaster.trans (add_le_add (add_le_add hterm1 hterm2) hterm3)
     _ = _ := by ring
 
-/-! ## Section 3: Theorem 4A-1 — Arbitrary-Polynomial Chowla Collapse `O((log n)^d / n^d)` -/
+/-! ## Section 3: Theorem 4A-1 — Arbitrary-Polynomial Chowla Bounds `O((log n)^d / n^d)` -/
 
 /-- **Theorem 4A-1 (General Characteristic-2 Finite Field `K`)**:
 For every `k ≥ 1`, every injective `h : Fin k → K[X]`, and every `d ≥ 1`, there exists `C > 0`
@@ -657,7 +657,7 @@ theorem thm_arbitrary_poly_chowla_Fq {k : ℕ} (hk : 1 ≤ k)
           div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right hCs_le (pow_nonneg hlogn_pos.le d)) (pow_nonneg hn_pos.le d)
 
 /-- **Theorem 4A-1 over `𝔽₂[T]` (`ZMod 2`)**:
-Unconditional (zero Weil RH) arbitrary-polynomial Chowla collapse over `𝔽₂[T]`. -/
+Arbitrary-polynomial Chowla bounds over `𝔽₂[T]`. -/
 theorem thm_arbitrary_poly_chowla_F2 {k : ℕ} (hk : 1 ≤ k)
     (h : Fin k → (ZMod 2)[X]) (hinj : Function.Injective h)
     (d : ℕ) (hd : 1 ≤ d) :
@@ -665,7 +665,7 @@ theorem thm_arbitrary_poly_chowla_F2 {k : ℕ} (hk : 1 ≤ k)
       |fullSpaceCorrK (ZMod 2) h n| ≤ C * (Real.log (n : ℝ)) ^ d / (n : ℝ) ^ d :=
   thm_arbitrary_poly_chowla_Fq (K := ZMod 2) hk h hinj d hd
 
-/-! ## Section 4: Theorem 4A-2 — Unconditional Super-Polynomial Chowla Collapse `exp(-c (ln n)(ln ln n))` -/
+/-! ## Section 4: Theorem 4A-2 — Unconditional Super-Polynomial Chowla Bounds `exp(-c (ln n)(ln ln n))` -/
 
 omit [Field K] [Fintype K] [CharP K 2] in
 private theorem vdcExpThreshold_le_two_pow {k d : ℕ} (hk : 1 ≤ k) (hd : 1 ≤ d) :
@@ -1226,8 +1226,7 @@ theorem thm_superpoly_chowla_Fq {k : ℕ} (hk : 1 ≤ k)
           mul_le_mul_of_nonneg_right hCs_le (Real.exp_pos _).le
 
 /-- **Theorem 4A-2 over `𝔽₂[T]` (`ZMod 2`)**:
-Unconditional (zero Weil RH) super-polynomial Chowla collapse over `𝔽₂[T]` achieving the sharp
-exponent `exp(-c (ln n)(ln ln n))` for every `c < 1 / ln 2`. -/
+Super-polynomial Chowla bounds over `𝔽₂[T]` with a bound of order `exp(-c (ln n)(ln ln n))` for every `c < 1 / ln 2`. -/
 theorem thm_superpoly_chowla_F2 {k : ℕ} (hk : 1 ≤ k)
     (h : Fin k → (ZMod 2)[X]) (hinj : Function.Injective h)
     {c : ℝ} (hc : c < 1 / Real.log 2) :

@@ -1,10 +1,10 @@
 import SuperPolyChar2.Part33c1OffDiagParamsAndSteps
 
 /-!
-# Frontier 4B — Part 33c: Unconditional Fixed-`q = 2` Shifted-Semiprime Chowla & Uniform Binary-Goldbach Möbius Cancellation
+# Frontier 4B — Part 33c: Unconditional Fixed-`q = 2` Shifted-Semiprime Chowla & Möbius Averages of `N + PQ`
 
 Connects `Part32b1GenLamLocalFactors` + `Part32b2GenLamVdCEngine` + `Part33aSelberg1DApModQ` +
-`Part33bRankinGcdAndDegDrop` + `Part29c1.quadrant_l1_le_of_good_and_l2` to prove BOTH unconditional
+`Part33bRankinGcdAndDegDrop` + `Part29c1.quadrant_l1_le_of_good_and_l2` to prove the two
 theorems of **Patched Theorem 4B-1** over any characteristic-2 finite field `K` (and specialized
 explicitly to `K = ZMod 2`, i.e. fixed `q = 2`):
 
@@ -1016,7 +1016,7 @@ theorem thm_Fq_shifted_semiprime_chowla {k : ℕ} (hk : 1 ≤ k) :
     have hnn2 : 0 ≤ ((B : ℝ) + Real.log ((A + B : ℕ) : ℝ)) / Real.sqrt ((A + B : ℕ) : ℝ) := by positivity
     dsimp only [C]; nlinarith [Real.sqrt_nonneg (4 * C_off), Real.sqrt_nonneg (2 * (A₀ : ℝ))]
 
-/-- **Patched Theorem 4B-1, Statement 2 (Uniform Moving-Shift Binary-Goldbach Möbius Cancellation over `K`)**:
+/-- **Patched Theorem 4B-1, Statement 2 (Möbius Averages of `N + PQ` over `K`)**:
 there exists `C > 0` (depending only on `K`) such that for all `n ≥ 4`, `2 ≤ B`, `100 * B ≤ n - 1 - B`,
 and **uniformly over ALL** monic `N : MonicDegK K n`:
 `|(I(n-1-B) I(B))⁻¹ ∑_{P ∈ I_{n-1-B}} ∑_{Q ∈ I_B} μ(N + P Q)| ≤ C * (√(n B / q^B) + (B + log n) / √n)`. -/
@@ -1217,7 +1217,7 @@ theorem cor_q2_strip_zero_shift {k : ℕ} (hk : 1 ≤ k) :
 there exists `C > 0` such that for all `n ≥ 4`, `2 ≤ B`, `100 * B ≤ n - 1 - B`, and **every**
 monic polynomial `N ∈ ℳ_n(𝔽₂)`:
 `|(I₂(n-1-B) I₂(B))⁻¹ ∑_{P ∈ I_{n-1-B}} ∑_{Q ∈ I_B} μ(N + P Q)| ≤ C * (√(n B / 2^B) + (B + log n) / √n)`.
-In particular, for any `B = B(n)` with `3 log₂ n ≤ B = o(√n)`, the RHS is `o(1)` uniformly in `N`! -/
+In particular, for any `B = B(n)` with `3 log₂ n ≤ B = o(√n)`, the RHS is `o(1)` uniformly in `N`. -/
 theorem thm_q2_binary_goldbach_mobius_uniform :
     ∃ C : ℝ, 0 < C ∧
       ∀ (n B : ℕ), 4 ≤ n → 2 ≤ B → 100 * B ≤ n - 1 - B →

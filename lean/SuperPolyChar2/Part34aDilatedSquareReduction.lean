@@ -179,7 +179,7 @@ theorem mul_dil3x3Det_eq_sq_mul_axis3x3Det
     _ = _ := by rw [hdc1, hdc2, hdc3]; ring
 
 /-- **Dilated Case A Cross-Collision Identity**:
-`d₁ d₂ (c₂ D₁(G) + c₁ D₂(G)) = D * axisD π (h₁ + h₂)`! -/
+`d₁ d₂ (c₂ D₁(G) + c₁ D₂(G)) = D * axisD π (h₁ + h₂)`. -/
 theorem dil_caseA_cross_identity {π D r₀ d₁ d₂ c₁ c₂ a₁ a₂ h₁ h₂ G : K[X]}
     (hdc1 : d₁ * c₁ = D) (hdc2 : d₂ * c₂ = D)
     (hda1 : d₁ ^ 2 * a₁ = r₀ + h₁) (hda2 : d₂ ^ 2 * a₂ = r₀ + h₂) :
@@ -932,7 +932,7 @@ theorem detMertensSum_mul_le {d jMin : ℕ} {A B : K[X]} (hA : A ≠ 0) (hB : B 
         Finset.sum_le_sum_of_subset_of_nonneg hsub (fun _ _ _ => by positivity)
     _ ≤ _ := sum_union_le_of_nonneg (fun _ _ => by positivity)
 
-/-- **Referee MF-3 Fix**: clean `exp(detMertensSum K d jMin D) ≤ (exp 2 * (δ + 1))^d`
+/-- **Exponential bound for the Mertens sum**: `exp(detMertensSum K d jMin D) ≤ (exp 2 * (δ + 1))^d`
 valid for ALL `δ ≥ 0` (handling `δ = 0` directly via `D = 1`) and any `jMin ≥ 1`. -/
 theorem exp_detMertensSum_monic_le {d jMin δ : ℕ} (hjMin : 1 ≤ jMin)
     {D : K[X]} (hDm : D.Monic) (hDdeg : D.natDegree = δ) :

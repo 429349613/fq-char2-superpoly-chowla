@@ -52,7 +52,7 @@ private theorem deltaListR_inv {G : Type*} [AddCommGroup G] (ds : List G) {Y : A
 Over any finite abelian group `G`, subgroups `Y₀, ..., Y_{t-1}` and final subgroup `Ylast`,
 with `g_l` invariant under `Y_l` and `|g_l| ≤ 1`, and `gLast` invariant under `Ylast`:
 eliminating `g₀, ..., g_{t-1}` via `t` Cauchy–Schwarz steps yields the `2^t`-th power bound
-in terms of the `Ylast`-fibre average of `deltaListR us M`! -/
+in terms of the `Ylast`-fibre average of `deltaListR us M`. -/
 theorem d_step_cs_direction_elim {G : Type*} [AddCommGroup G] [Fintype G] [DecidableEq G]
     (steps : List (AddSubgroup G × (G → ℝ)))
     (habs : ∀ p ∈ steps, ∀ x, |p.2 x| ≤ 1)
@@ -201,7 +201,7 @@ def isRoughEventK (Wstar y_min : ℕ) (D : K[X]) : Prop :=
     ∀ P ∈ irredSuppK (D /ₘ A), y_min ≤ P.natDegree
 
 omit [Fintype K] [CharP K 2] in
-/-- **Lemma 2.2 ($I_{\mathrm{Mid}}$-Free 3-Case Selector — incorporating Referee $+4$ slack fix)**:
+/-- **Lemma 2.2 ($I_{\mathrm{Mid}}$-Free 3-Case Selector — with $+4$ slack)**:
 If `Drem ∣ D` is monic squarefree with every prime `> L`, `deg Drem ≥ (mW + 1) / 2`,
 `2 * D.natDegree + 6 * L < 3 * mW`, `L ≤ mW / 4`, `D.natDegree - (mW - L) ≤ Wstar`,
 and `¬ isRoughEventK Wstar (mW / 2 - L) D`, then `Drem` has a monic squarefree divisor `Qstar`
@@ -292,7 +292,7 @@ theorem exists_three_case_target_of_not_rough {D Drem : K[X]} {mW L Wstar : ℕ}
       exact ⟨∏ P ∈ ({P₁, P₂} : Finset K[X]), P, hQm, hQsqf, hQdvd, by omega, by omega,
         Or.inr (Or.inl (by rw [hQsupp, Finset.card_pair hne12]))⟩
     · push Not at hC4
-      -- Subclaim A: `P₁.natDegree < mW / 2 - L` (uses referee's +4 slack fix!)
+      -- Subclaim A: `P₁.natDegree < mW / 2 - L` (using the +4 slack)
       have hP1_small : P₁.natDegree < mW / 2 - L := by
         by_contra hbig; push Not at hbig
         have hbig_rest : ∀ P ∈ S.erase P₁, mW / 2 - L + 2 ≤ P.natDegree := by
@@ -451,7 +451,7 @@ omit [Field K] [Fintype K] [CharP K 2] in
 /-- **$d$-Fold Multi-Axis Induction Master Inequality**:
 Combines good-fibre power-saving bounds `|T_j| ≤ C₂ / m^A` (`A ≥ d`) on all `d` directions
 with a `d`-axis bad-set intersection density bound `≤ C₁ * (log m / m)^d` into the clean
-arbitrary-polynomial Chowla bound `≤ (C₁ + d * C₂) * (log m / m)^d` for all `m ≥ 3`! -/
+arbitrary-polynomial Chowla bound `≤ (C₁ + d * C₂) * (log m / m)^d` for all `m ≥ 3`. -/
 theorem multi_axis_poly_decay_master {α : Type*} (S : Finset α) (hSne : S.Nonempty)
     {d A m : ℕ} (hdA : d ≤ A) (hm3 : 3 ≤ m)
     (M : α → ℝ) (hM : ∀ x ∈ S, |M x| ≤ 1)

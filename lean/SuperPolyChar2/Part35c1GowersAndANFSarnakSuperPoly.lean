@@ -12,9 +12,9 @@ set_option relaxedAutoImplicit false
 /-!
 # Part 35c1: Super-Polynomial All-Order Gowers `U^s`, All-Degree ANF Sarnak, and Generalized von Neumann
 
-Lifts the uniform moving-shift super-polynomial Walsh `L^∞` theorem (`Part35b`) to three headline
+Lifts the uniform moving-shift super-polynomial Walsh `L^∞` theorem (`Part35b`) to three
 families of unconditional super-polynomial (and arbitrary-polynomial) theorems over every
-characteristic-2 finite field `K = 𝔽_{2^r}` (`q = 2^r ≥ 2`, zero Weil RH):
+characteristic-2 finite field `K = 𝔽_{2^r}` (`q = 2^r ≥ 2`):
 
 1. **All-Order Gowers `U^s` Uniformity (`s ≥ 2`)**:
    - `thm_arbitrary_poly_gowers_Us_Fq`, `thm_superpoly_gowers_Us_Fq` (`c < 1 / (2^{s-1} log 2)`),
@@ -23,11 +23,11 @@ characteristic-2 finite field `K = 𝔽_{2^r}` (`q = 2^r ≥ 2`, zero Weil RH):
 2. **All-Degree `D ≥ 1` ANF / Polynomial-Phase Sarnak Disjointness (Direct `(D - 1)`-Step Weyl Route)**:
    - `thm_arbitrary_poly_anf_sarnak_Fq`, `thm_superpoly_anf_sarnak_Fq` (`c < 1 / (2^{D-1} log 2)`),
    - `thm_arbitrary_poly_anf_sarnak_F2`, `thm_superpoly_anf_sarnak_F2`,
-   achieving the sharp exponent `1 / (2^{D-1} log 2)` (twice as sharp as routing through `U^{D+1}`).
+   giving the range `c < 1 / (2^{D-1} log 2)`.
 3. **Finite-Complexity Generalized von Neumann over `𝔽₂[X]` (`s ≥ 1`)**:
    - `thm_arbitrary_poly_gvn_F2`, `thm_superpoly_gvn_F2` (`c < 1 / (2^s log 2)`).
 
-Every declaration depends strictly on `[propext, Classical.choice, Quot.sound]`.
+`AxiomsCheck.lean` lists the declarations checked for axiom dependencies.
 -/
 
 namespace SuperPolyChar2.Part35

@@ -13,7 +13,7 @@ for all `A ≥ A₀`, `1 ≤ B`, `2000 * B ≤ A`, monic `b₁, b₂` of degree 
   ≤ C_off * (fBadModK b₁ + fBadModK b₂) ^ 2 * ((B + log A) / A) ^ 2.
 ```
 
-Key ingredients (incorporating all Referee fixes for Liouville & moving `N`):
+The Liouville and moving-target estimates use the following ingredients.
 1. **Exact Liouville Square-Divisor Identity (`lambdaK_eq_sum_sqDiv_K`)**:
    Over any char-2 finite field `K`, `lambdaK f = ∑_{d monic, deg d ≤ N} 1_{d^2 ∣ f} * muK (f /ₘ d^2)`
    with at most one nonzero summand (`d = R` where `C c⁻¹ * f = S * R^2`), giving exact `1`-boundedness

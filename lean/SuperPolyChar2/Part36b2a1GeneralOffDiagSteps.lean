@@ -5,7 +5,7 @@ import SuperPolyChar2.Part33c1OffDiagParamsAndSteps
 /-!
 # Frontier 5B v2 — Part 36b2a: Unified Off-Diagonal Möbius Correlation Bound for Arbitrary Sublinear Conductors
 
-Establishes the Referee-Patched (Patches 2 & 3) unified off-diagonal bilinear correlation bound
+Establishes the unified off-diagonal bilinear correlation bound
 `abs_offdiag_general_mu_corr_le` over any characteristic-2 finite field `K`:
 for arbitrary monic polynomials `b₁, b₂` of degree `≤ B_max` (`1000 * B_max ≤ A`) and arbitrary
 shifts `h₁, h₂` of degree `≤ A + deg b_r + 1` satisfying the non-degeneracy conditions

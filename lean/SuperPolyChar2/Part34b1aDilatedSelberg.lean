@@ -12,7 +12,7 @@ set_option relaxedAutoImplicit false
 /-!
 # Frontier 5A-1 — Part 34b1: Dilated `X_C`, Zero-Remainder 2-Var Selberg Sieve, Bad-Set & Cross-Collision Bounds
 
-Implements Referee MF-1 cleanly inside `SuperPolyChar2.Part34` without editing `Part32a`/`Part32c2`/`Part32c3`:
+Establishes the MF-1 bound in `SuperPolyChar2.Part34` using `Part32a`, `Part32c2`, and `Part32c3`:
 1. Dilated squarefree relaxation `eventXCDil`, exact coprime independence, CRT product factorization,
    1-form / 2-form Cramer bounds, and `3×3` + `X_C^{dil}` exclusion using Lemma 1.2
    (`d_{ia} d_{ib} d_{ic} * dil3x3Det = D^2 * axis3x3Det`).
@@ -298,7 +298,7 @@ theorem localDensityXCDil_le_one_form {L d : ℕ} (c a : Fin L → K[X]) (F : Fi
 
 /-- **Dilated `3×3` + `X_C^{dil}` Exclusion** (via Lemma 1.2):
 If three distinct forms `j₁, j₂, j₃` satisfy `1 ≤ multK (C j) ℓ` and `ℓ` divides none of `D`,
-`axisDet (π a) (π b)`, or `axis3x3Det (π a) (π b) (π c) (h ia) (h ib) (h ic)`, then `localDensityXCDil = 0`! -/
+`axisDet (π a) (π b)`, or `axis3x3Det (π a) (π b) (π c) (h ia) (h ib) (h ic)`, then `localDensityXCDil = 0`. -/
 theorem localDensityXCDil_eq_zero_of_three_dvd {L d : ℕ}
     (h d_tup c a : Fin L → K[X]) {D r₀ : K[X]}
     (hdc : ∀ i, d_tup i * c i = D) (hda : ∀ i, (d_tup i) ^ 2 * a i = r₀ + h i)
@@ -482,7 +482,7 @@ private theorem exp_le_one_add_two_mul_34 {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤
   have h2 : Real.exp x ≤ (1 - x)⁻¹ := by have := inv_anti₀ hpos h1; rwa [inv_inv] at this
   exact h2.trans ((inv_le_iff_one_le_mul₀ hpos).mpr (by nlinarith))
 
-/-- **Dilated Zero-Remainder 2-Variable `d`-Form Selberg Upper Bound** (Referee MF-1 wrapper). -/
+/-- **Dilated Zero-Remainder 2-Variable `d`-Form Selberg Upper Bound** (MF-1). -/
 theorem prob_eventXCDil_and_eventAC_and_sifted_le {n L d Dsieve z jMin : ℕ}
     (hd : 1 ≤ d) (hDpos : 1 ≤ Dsieve) (hjMin1 : 1 ≤ jMin) (hjz : jMin ≤ z)
     (hdz : 2 * d * z ≤ Dsieve)

@@ -21,7 +21,7 @@ without modifying any `Part32*` file:
    directly with dilated `Lam_of r ∈ {c_i, π_j * c_i}`.
 3. `abs_dilatedCorrK_le_of_params`: explicit-$d$ dilated multi-axis master inequality.
 4. `abs_dilatedCorrK_le_clean`: clean wrapper with zero-`q^δ`-loss AP tail absorption (MF-3 & MF-4)
-   directly powering both arbitrary-polynomial and super-polynomial Liouville Chowla theorems.
+   giving both arbitrary-polynomial and super-polynomial Liouville Chowla theorems.
 -/
 
 namespace SuperPolyChar2.Part34
@@ -233,7 +233,7 @@ Given a fixed shift tuple `us` and base point `x` such that every dilated shifte
 `r ∈ (Fin j → Bool) × Fin L` avoids `isDilAxisBadK` and there are no large-prime cross-collisions,
 the `K_j`-fibre average of `deltaListR us (dilCorrIntegrandK c a n') (x + v)` is bounded by
 `vdcPowConst (4 * K_eff) 1 (2 * K_eff) / mW^A`, calling `Part32b.genLam_vdc_avg_le_of_params_pow`
-directly with `Λ_r ∈ {c_i, π_j * c_i}`! -/
+directly with `Λ_r ∈ {c_i, π_j * c_i}`. -/
 theorem good_fibre_avg_le_genLam_dil_of_row_degrees {L n' j r₀ dD mW δ hstar j₀ D₀ Wstar y_min A E_A : ℕ}
     (hL : 1 ≤ L) (hpar : n' + r₀ = 2 * dD + 1 ∨ n' + r₀ = 2 * dD) (hmW : dD + mW = n') (hmW48 : 48 ≤ mW)
     (hj01 : 1 ≤ j₀) (hr0j0 : r₀ ≤ j₀)

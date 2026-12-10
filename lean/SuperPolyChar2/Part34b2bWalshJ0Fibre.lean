@@ -22,7 +22,7 @@ without editing any `Part32*` file:
    and reduces to a 2-shift single-fibre sum `μ(F + π₀ W²) μ(F + π₀ (W + W₀)²)`, handled directly by
    `Part32b.genLam_vdc_avg_le_of_params_pow` with `L := 2` and `compU P := {0, Lam * W₀}`!
 3. Combines `j = 0` and `j ≥ 1` into `abs_singleMuWalshCorrK_le_clean` uniformly over ALL
-   `γ : K[X] →+ ZMod 2`, directly powering both `O((ln n)^d / n^d)` (MF-5) and sharp
+   `γ : K[X] →+ ZMod 2`, giving both `O((ln n)^d / n^d)` (MF-5) and
    `exp(-c (ln n)(ln ln n))` (`c < 1 / ln 2`) for single-Liouville Walsh `L^∞` and `U²` (`c < 1 / (2 ln 2)`).
 -/
 
@@ -112,7 +112,7 @@ private theorem deltaListR_mul {G : Type*} [AddCommGroup G] (us : List G) (f g :
 
 omit [Fintype K] in
 /-- For `1 ≤ us.length`, the multiplicative difference of a linear Walsh character `walshSign ∘ γ`
-is invariant under translation `x ↦ x + v`! -/
+is invariant under translation `x ↦ x + v`. -/
 theorem deltaListR_walshSign_add (γ : K[X] →+ ZMod 2) (n' : ℕ) (us : List (degreeLT K n'))
     (hus : 1 ≤ us.length) (x v : degreeLT K n') :
     deltaListR us (fun z => walshSign (γ (monicOfDegLT (K := K) n' z).1)) (x + v) =
@@ -321,7 +321,7 @@ set_option maxHeartbeats 800000 in
 /-- **2-Shift Single-Fibre Bound (`j = 0`, `L := 2`)**:
 For a good `F : MonicDegK K n'` under `π0` and any `W₀ : degreeLT K mW` with `W₀ ≠ 0` and
 `∀ P ∈ irredSuppK (sqfreePartK M), j₀ < P.natDegree → ¬ (P ∣ W₀)`,
-`|(1 / q^{mW}) * ∑ W, μ(F + π₀ W²) μ(F + π₀ (W + W₀)²)| ≤ vdcPowConst 4 2 2 / mW^{A0}`! -/
+`|(1 / q^{mW}) * ∑ W, μ(F + π₀ W²) μ(F + π₀ (W + W₀)²)| ≤ vdcPowConst 4 2 2 / mW^{A0}`. -/
 theorem good_fibre_walsh_j0_le {n' r₀ dD mW hstar j₀ D₀ Wstar y_min A0 E_A : ℕ}
     (hodd : n' + r₀ = 2 * dD + 1) (hmW : dD + mW = n') (hmW48 : 48 ≤ mW)
     (_hj01 : 1 ≤ j₀) (hr0j0 : r₀ ≤ j₀)
@@ -863,7 +863,7 @@ private theorem deltaListR_singleton_34 {G : Type*} [AddCommGroup G] (u : G) (f 
 
 set_option maxHeartbeats 800000 in
 /-- **`j = 0` Single-`μ` Walsh Telescoping Term Bound (1-step `Y_0`-CS)**:
-Bounds `|(∑ x, singleMuWalshIntegrandK γ n' x * (1 - E₀ x)) / |V_{n'}||^2` uniformly in `γ`! -/
+Bounds `|(∑ x, singleMuWalshIntegrandK γ n' x * (1 - E₀ x)) / |V_{n'}||^2` uniformly in `γ`. -/
 theorem walsh_j0_term_le {n' r₀ dD mW hstar j₀ D₀ Wstar y_min A0 E_A : ℕ}
     (hodd : n' + r₀ = 2 * dD + 1) (hmW : dD + mW = n') (hmW48 : 48 ≤ mW)
     (hj01 : 1 ≤ j₀) (hr0j0 : r₀ ≤ j₀)

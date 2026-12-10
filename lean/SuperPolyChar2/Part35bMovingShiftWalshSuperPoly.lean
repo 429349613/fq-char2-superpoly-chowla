@@ -4,7 +4,7 @@ import SuperPolyChar2.Part35aMovingShiftWalshVdC
 # Frontier 5A-2 — Part 35b: Uniform Moving-Shift Arbitrary-Polynomial & Super-Polynomial Walsh `L^∞` Theorems
 
 This module closes the uniform moving-shift (`∀ i, (h i).natDegree < n`) Walsh `L^∞` theorems over
-every characteristic-2 finite field `K` (`q = |K| = 2^r ≥ 2`, zero Weil RH, zero `sorry`/`axiom`):
+every characteristic-2 finite field `K` (`q = |K| = 2^r ≥ 2`):
 
 1. **`thm_uniform_moving_shift_walsh_arbitrary_poly_Fq`** & **`thm_uniform_moving_shift_walsh_poly_power_Fq`**:
    For every `k ≥ 1`, `d ≥ 1` (resp. `A ≥ 1`), there exists `C > 0` independent of `h` and `γ`
@@ -1259,7 +1259,7 @@ theorem thm_uniform_moving_shift_walsh_superpoly_Fq {k : ℕ} (hk : 1 ≤ k)
           mul_le_mul_of_nonneg_right hCs_le (Real.exp_pos _).le
 
 /-- **Theorem 5A-2b over `𝔽₂[T]` (`ZMod 2`)**:
-Uniform moving-shift super-polynomial Walsh `L^∞` over `𝔽₂[T]`, achieving the sharp exponent
+Uniform moving-shift super-polynomial Walsh `L^∞` over `𝔽₂[T]`, with a bound of order
 `exp(-c (ln n)(ln ln n))` for every `c < 1 / ln 2`. -/
 theorem thm_uniform_moving_shift_walsh_superpoly_F2 {k : ℕ} (hk : 1 ≤ k)
     {c : ℝ} (hc : c < 1 / Real.log 2) :

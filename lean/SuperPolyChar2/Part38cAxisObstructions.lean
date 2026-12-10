@@ -189,7 +189,7 @@ private theorem cardinal_basis_bound {b r d : ℕ} (hbr : b ≤ r) (hrd : r ≤ 
     exact (mul_le_mul hs (ih (by omega)) (abs_nonneg _) (by positivity)).trans_eq (by ring)
 
 /-- A symmetric degree-`r` residual normalized at `d` keeps weighted
-absolute mass at least `η^r`. The threshold is the referee's `(d-1)η ≤ 1`. -/
+absolute mass at least `η^r`. The threshold is `(d-1)η ≤ 1`. -/
 theorem weighted_low_degree_residual {r d : ℕ} (hrd : r < d) (g : ℝ[X])
     (hdeg : g.natDegree ≤ r) (hg : g.eval (d:ℝ) = 1) {η : ℝ} (hη : 0 ≤ η)
     (hsmall : ((d-1 : ℕ) : ℝ)*η ≤ 1) :

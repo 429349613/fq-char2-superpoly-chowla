@@ -3,7 +3,7 @@ import SuperPolyChar2.Part36b1aCompositeApDensities
 /-!
 # Frontier 5B v2 — Part 36b1b: Polynomial Divisor Bound & Patched Rare-Pair Degeneracy Counting
 
-Implements Referee Patch 1 for Theorem 5B-1 over any char-2 finite field `K`:
+Counts degenerate pairs for Theorem 5B-1 over any char-2 finite field `K`:
 1. `monicDegLeFinsetK`, `monicDivisorsK`, `card_monicDivisorsK_eq_prod`, and the explicit
    polynomial divisor bound `tauK_le_const_mul_rpow`:
    `∀ ε > 0, ∃ C > 0, ∀ f monic, ((monicDivisorsK f).card : ℝ) ≤ C * q^(ε * deg f)`.
@@ -450,7 +450,7 @@ private theorem sqfree_coprime_sq_decomp {S u v U : K[X]}
   exact ⟨hs12_eq, hu_fac, hv_fac⟩
 
 set_option maxHeartbeats 1600000 in
-/-- **Patched Rare-Pair Degeneracy Counting Bound (Referee Patch 1)**:
+/-- **Counting bound for degenerate pairs**:
 for EVERY `ε > 0`, there exists `C > 0` (depending ONLY on `K` and `ε`) such that uniformly for ALL
 `B ≥ 1` and ALL nonzero `H ∈ K[X]` (including arbitrary moving `N ∈ M_n` and `X * N`!), the fraction
 of off-diagonal pairs `(b₁, b₂) ∈ M_B × M_B` (`b₁ ≠ b₂`) for which `b₁ * b₂ * (b₁ + b₂) * H` is a

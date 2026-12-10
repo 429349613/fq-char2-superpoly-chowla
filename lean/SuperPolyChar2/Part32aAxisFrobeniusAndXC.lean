@@ -6,8 +6,7 @@ import Char2Chowla.Part27b2ABinPackAndRankinFq
 # Frontier 4A — Part 32a: π-Twisted Frobenius Axis Decomposition & Patched Lemma 2.5 (Bug B3 Fix)
 
 This module builds the algebraic and zero-remainder CRT foundations for Frontier 4A
-(arbitrary-polynomial and super-polynomial Chowla collapse over `K[X]`, `char K = 2`,
-zero Weil RH):
+(arbitrary-polynomial and super-polynomial Chowla bounds over `K[X]`, `char K = 2`):
 
 1. **Char-2 square-divisibility equivalence**: for any irreducible `ℓ ∈ K[X]`,
    `ℓ^2 ∣ (F + h) ↔ ℓ ∣ (split0K F + split0K h) ∧ ℓ ∣ (split1K F + split1K h)`.
@@ -1528,7 +1527,7 @@ theorem localDensityXC_le_one_form {k d : ℕ} (h : Fin k → K[X]) (L : Fin d �
 If three distinct forms `j₁, j₂, j₃` all satisfy `1 ≤ multK (C j) ℓ`, and `ℓ` divides
 none of the pairwise `2×2` determinants `axisDet (π a) (π b)` (`a ≠ b`) nor any `3×3`
 determinant `axis3x3Det (π a) (π b) (π c) (h (idx a)) (h (idx b)) (h (idx c))` (for
-pairwise distinct shifts), then `localDensityXC = 0`! -/
+pairwise distinct shifts), then `localDensityXC = 0`. -/
 theorem localDensityXC_eq_zero_of_three_dvd {k d : ℕ}
     (h : Fin k → K[X]) (π : Fin d → K[X]) (idx : Fin d → Fin k) (C : Fin d → K[X])
     {ℓ : K[X]} (hℓ : Irreducible ℓ)
@@ -1606,7 +1605,7 @@ private theorem finset_prod_zpow_qK {ι : Type*} (s : Finset ι) (f : ι → ℤ
 /-- **Patched Lemma 2.5(2) Global Cofactor Density Bound**:
 Under the `2×2` and `3×3` determinant exclusion conditions (for all primes `ℓ ∣ lcmModK C`),
 when `2 * (lcmModK C).natDegree ≤ n`, we have the sharp bound
-`P(X_C ∧ A_C) ≤ ∏ j : Fin d, (qK K : ℝ) ^ (-((C j).natDegree : ℤ))`! -/
+`P(X_C ∧ A_C) ≤ ∏ j : Fin d, (qK K : ℝ) ^ (-((C j).natDegree : ℤ))`. -/
 theorem prob_eventXC_and_eventAC_le_inv_prod_3x3 {n k d : ℕ}
     (h : Fin k → K[X]) (π : Fin d → K[X]) (idx : Fin d → Fin k) (C : Fin d → K[X])
     (hCm : ∀ j, (C j).Monic) (hπirr : ∀ j, Irreducible (π j))

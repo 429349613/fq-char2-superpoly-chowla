@@ -1,10 +1,10 @@
 import SuperPolyChar2.Part36b2bLiouvilleOffDiag
 
 /-!
-# Frontier 5B v2 — Part 36c: Shifted-Semiprime Liouville Chowla & Uniform Binary-Goldbach Liouville Cancellation
+# Frontier 5B v2 — Part 36c: Shifted-Semiprime Liouville Chowla & Liouville Averages of `N + PQ`
 
 Formalizes **Patched Theorem 5B-1, Statement 3** over every characteristic-2 finite field `K = 𝔽_{2^r}`
-and explicitly over `𝔽₂[X]` (`q = 2` fixed), completely unconditionally and **without Weil RH**:
+and explicitly over `𝔽₂[X]` (`q = 2` fixed), as follows:
 
 1. **Shifted-Semiprime Liouville Cancellation (`thm_Fq_shifted_semiprime_liouville_chowla`,
    `thm_q2_shifted_semiprime_liouville_chowla`, plus 2-point Chowla form `cor_Fq_semiprime_liouville_2pt_chowla`)**:
@@ -13,16 +13,16 @@ and explicitly over `𝔽₂[X]` (`q = 2` fixed), completely unconditionally and
    |(I_q(A) I_q(B))⁻¹ ∑_{P ∈ I_A} ∑_{Q ∈ I_B} λ_K(P Q + h)|
      ≤ C_K * (√((A + B) B / q^B) + (B + log(A + B)) / √(A + B)).
    ```
-2. **Uniform Moving-Shift Binary-Goldbach Liouville Cancellation (`thm_Fq_binary_goldbach_liouville_uniform`,
+2. **Liouville Averages of `N + PQ` (`thm_Fq_binary_goldbach_liouville_uniform`,
    `thm_q2_binary_goldbach_liouville_uniform`)**:
-   for all `n ≥ 4`, `2 ≤ B`, `2000 * B ≤ n - 1 - B`, and **uniformly over ALL** monic `N ∈ ℳ_n(K)`:
+   for all `n ≥ 4`, `2 ≤ B`, `2000 * B ≤ n - 1 - B`, and uniformly over monic `N ∈ ℳ_n(K)`:
    ```
    |(I_q(n - 1 - B) I_q(B))⁻¹ ∑_{P ∈ I_{n-1-B}} ∑_{Q ∈ I_B} λ_K(N + P Q)|
      ≤ C_K * (√(n B / q^B) + (B + log n) / √n),
    ```
    which is `o(1)` uniformly in `N` throughout `3 log_q n ≤ B = o(√n)`!
 
-All proofs rely strictly on the standard Lean axioms `[propext, Classical.choice, Quot.sound]`.
+`AxiomsCheck.lean` lists the declarations checked for axiom dependencies.
 -/
 
 namespace SuperPolyChar2.Part36c
@@ -389,7 +389,7 @@ theorem cor_Fq_semiprime_liouville_2pt_chowla :
     rw [hlam1, one_mul]
   rw [hrew]; exact hthm A B hB2 hBA h hh0 hhd
 
-/-- **Patched Theorem 5B-1, Statement 3b (Uniform Moving-Shift Binary-Goldbach Liouville Cancellation over `K`)**:
+/-- **Patched Theorem 5B-1, Statement 3b (Liouville Averages of `N + PQ` over `K`)**:
 there exists `C > 0` (depending only on `K`) such that for all `n ≥ 4`, `2 ≤ B`, `2000 * B ≤ n - 1 - B`,
 and **uniformly over ALL** monic `N : MonicDegK K n`:
 `|(I_q(n - 1 - B) I_q(B))⁻¹ ∑_{P ∈ I_{n-1-B}} ∑_{Q ∈ I_B} λ_K(N + P Q)| ≤ C * (√(n B / q^B) + (B + log n) / √n)`. -/
@@ -546,7 +546,7 @@ end GeneralChar2Field
 
 /-! ## Explicit Fixed-`q = 2` (`K = ZMod 2`) Main Theorems -/
 
-/-- **Patched Theorem 5B-1, Statement 3a over `𝔽₂[X]` (`q = 2` fixed, unconditional, zero Weil RH)**:
+/-- **Patched Theorem 5B-1, Statement 3a over `𝔽₂[X]` (`q = 2` fixed, unconditional)**:
 for all `2 ≤ B`, `2000 * B ≤ A`, and every nonzero `h ∈ 𝔽₂[X]` with `deg h < B`:
 `|(I₂(A) I₂(B))⁻¹ ∑_{P ∈ I_A} ∑_{Q ∈ I_B} λ(P Q + h)| ≤ C * (√((A + B) B / 2^B) + (B + log(A + B)) / √(A + B))`. -/
 theorem thm_q2_shifted_semiprime_liouville_chowla :
@@ -561,10 +561,10 @@ theorem thm_q2_shifted_semiprime_liouville_chowla :
   have hq2 : (qK (ZMod 2) : ℝ) = 2 := by unfold qK; norm_num
   simpa [hq2] using thm_Fq_shifted_semiprime_liouville_chowla (K := ZMod 2)
 
-/-- **Patched Theorem 5B-1, Statement 3b over `𝔽₂[X]` (`q = 2` fixed, unconditional & uniform in `N`, zero Weil RH)**:
+/-- **Patched Theorem 5B-1, Statement 3b over `𝔽₂[X]` (`q = 2` fixed, unconditional & uniform in `N`)**:
 for all `n ≥ 4`, `2 ≤ B`, `2000 * B ≤ n - 1 - B`, and **every** monic polynomial `N ∈ ℳ_n(𝔽₂)`:
 `|(I₂(n - 1 - B) I₂(B))⁻¹ ∑_{P ∈ I_{n-1-B}} ∑_{Q ∈ I_B} λ(N + P Q)| ≤ C * (√(n B / 2^B) + (B + log n) / √n)`.
-In particular, throughout `3 log₂ n ≤ B = o(√n)`, the RHS is `o(1)` uniformly in `N`! -/
+In particular, throughout `3 log₂ n ≤ B = o(√n)`, the RHS is `o(1)` uniformly in `N`. -/
 theorem thm_q2_binary_goldbach_liouville_uniform :
     ∃ C : ℝ, 0 < C ∧
       ∀ (n B : ℕ), 4 ≤ n → 2 ≤ B → 2000 * B ≤ n - 1 - B →

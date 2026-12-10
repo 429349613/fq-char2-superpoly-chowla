@@ -423,7 +423,7 @@ private theorem qpow_neg_le_pow_neg_of_log_w {mW n' E_A e : ℕ}
 set_option maxHeartbeats 800000 in
 /-- **Unified Clean Single-`μ` Walsh `L^∞` Wrapper**:
 Uniformly over EVERY additive character `γ : K[X] →+ ZMod 2`, bounds `|singleMuWalshCorrK K n' γ|`
-with `A = 4 * d * 2 ^ (d - 1)`, preserving exact `O((ln n)^d / n^d)` and sharp `c < 1 / ln 2`! -/
+with `A = 4 * d * 2 ^ (d - 1)`, preserving exact `O((ln n)^d / n^d)` and `c < 1 / ln 2`. -/
 theorem abs_singleMuWalshCorrK_le_clean {d n' j₀ : ℕ}
     (hd : 1 ≤ d)
     (h4096 : 4096 ≤ n') (h16d : 16 * d ≤ n')

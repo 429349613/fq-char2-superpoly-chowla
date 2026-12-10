@@ -14,7 +14,7 @@ set_option relaxedAutoImplicit false
 Completes the Frontier 5A-2 suite (re-exporting `Part35c1`'s all-order Gowers `U^s`, all-degree
 ANF Sarnak, and finite-complexity Generalized von Neumann theorems in `SuperPolyChar2.Part35`) by
 formalizing the Level-1 Barban–Davenport–Halberstam (BDH) variance over **every** finite
-characteristic-2 field `K = 𝔽_{2^r}` (`q = 2^r ≥ 2`, zero Weil RH):
+characteristic-2 field `K = 𝔽_{2^r}` (`q = 2^r ≥ 2`):
 
 1. **General-`K` BDH Variance & Exact Identity (`§1`)**:
    - `meanSqProdMuK`, `monicDivisorCountK`, `shiftCorrK`, `bdhVarianceK`,
@@ -33,7 +33,7 @@ characteristic-2 field `K = 𝔽_{2^r}` (`q = 2^r ≥ 2`, zero Weil RH):
      exact asymptotic `(1 + o(1))(1 - q⁻¹) q^{D - n}` throughout the super-polynomial range
      `n - D ≤ (c₀ / log q) (log n) (log log n)` for every `c₀ < 1 / log 2`.
 
-Every declaration depends strictly on `[propext, Classical.choice, Quot.sound]`.
+`AxiomsCheck.lean` lists the declarations checked for axiom dependencies.
 -/
 
 namespace SuperPolyChar2.Part35

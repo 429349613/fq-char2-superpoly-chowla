@@ -13,7 +13,7 @@ set_option relaxedAutoImplicit false
 # Frontier 5A-1 — Part 34a: Dilated Square-Divisor Reduction, Dilated Axis Algebra & Zero-Loss AP Tails
 
 This module establishes the self-contained algebraic and analytic foundations for unconditional
-(zero Weil RH) arbitrary-polynomial and super-polynomial Liouville `λ`-Chowla over every finite
+arbitrary-polynomial and super-polynomial Liouville `λ`-Chowla over every finite
 field `K` of characteristic `2`:
 
 1. **Square-Divisor Reduction & General-Cutoff Three-Region Bound** (self-contained adaptation
@@ -29,7 +29,7 @@ field `K` of characteristic `2`:
    Subadditivity**: `sqfullPartK_natDegree_mul_le`, `j0SmoothSqfK_natDegree_mul_le`,
    `card_monicDegK_ap_sqfull_tail_le`, `card_monicDegK_ap_rankin_tail_le`,
    `prob_axisD_dil_sqfull_tail`, `prob_axisD_dil_smooth_tail`, and `exp_detMertensSum_D_mul_le`
-   (handling `δ = 0` directly per Referee MF-3).
+   (handling `δ = 0` directly as in MF-3).
 -/
 
 namespace SuperPolyChar2.Part34

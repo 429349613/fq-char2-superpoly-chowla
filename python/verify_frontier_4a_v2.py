@@ -14,8 +14,8 @@ Checks finite instances of the identities and inequalities listed below.
                            t <= 3*K_eff, k_steps = 9*K_eff + 4.
   Suite 6 (Thm 4B-1):      PGL_2(F_4) patches O1 (deg-drop exclusion & W_* = 3L+3),
                            O2 (identical-conductor offset grouping), and O3 (T | F0_tilde).
-  Suite 7 (Thm 4A-2):      Optimal d(n) under ALL patched parameters & convergence of
-                           eff_c to 1/ln(2) ~= 1.44269504.
+  Suite 7 (Thm 4A-2):      Selected depths and effective exponents for k = 2, H_max = 1
+                           on the numerical grid in suite_7_thm_4a2_convergence.
 """
 
 from fractions import Fraction
@@ -550,7 +550,7 @@ def suite_2_patch_b1():
 # ============================================================================
 def suite_3_patch_b5():
     print("\n=== SUITE 3: Patch B5 (r_0 Selection Formula Verification) ===")
-    # 3A: Check referee formula r0_3 = 3*ceil(log2(d*k+1)) + H_max + 10 for d in [1..10], k in [1..1000]
+    # 3A: Check the formula r0_3 = 3*ceil(log2(d*k+1)) + H_max + 10 for d in [1..10], k in [1..1000]
     fails_r3 = 0
     checked_r3 = 0
     for d in range(1, 11):
@@ -750,10 +750,10 @@ def suite_6_thm_4b1_patches():
 
 
 # ============================================================================
-# SUITE 7: Theorem 4A-2 Optimal d(n) & Convergence of eff_c to 1/ln(2)
+# SUITE 7: Theorem 4A-2 Depth search and sampled effective exponents
 # ============================================================================
 def suite_7_thm_4a2_convergence():
-    print("\n=== SUITE 7: Theorem 4A-2 Optimal d(n) & eff_c -> 1/ln(2) (ALL Patched Params) ===")
+    print("\n=== SUITE 7: Theorem 4A-2 Depth search and sampled effective exponents ===")
     k = 2
     H_max = 1
     target_c = 1.0 / math.log(2.0)
@@ -806,10 +806,10 @@ def suite_7_thm_4a2_convergence():
         eff_c_values.append((log10_m, best_d, eff_c))
         assert eff_c > prev_c and eff_c < target_c
         prev_c = eff_c
-        print(f"  m = 10^{log10_m:<10g} (k={k}): d_opt = {best_d:4d}, eff_c = {eff_c:.6f} (target 1/ln2 = {target_c:.6f})")
+        print(f"  m = 10^{log10_m:<10g} (k={k}): best sampled d = {best_d:4d}, eff_c = {eff_c:.6f} (target 1/ln2 = {target_c:.6f})")
 
-    assert eff_c_values[-1][2] > 1.42, "Expected eff_c to exceed 1.42 asymptotically!"
-    print(f"  [7A] Monotonic convergence to 1/ln(2) = {target_c:.6f} confirmed (reaches {eff_c_values[-1][2]:.6f} at 10^10^300)!")
+    assert eff_c_values[-1][2] > 1.42, "Expected the last sampled eff_c to exceed 1.42."
+    print(f"  [7A] eff_c increases on the tested grid. Last value {eff_c_values[-1][2]:.6f}, reference 1/ln(2) = {target_c:.6f}.")
 
 
 if __name__ == "__main__":

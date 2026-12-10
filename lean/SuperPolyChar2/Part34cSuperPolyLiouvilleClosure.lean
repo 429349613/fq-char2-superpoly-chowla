@@ -15,7 +15,7 @@ set_option relaxedAutoImplicit false
 
 Re-exports all Liouville `λ`-Chowla theorems from `Part34c1LiouvilleChowlaClosure` and proves the
 single-Liouville (`L = 1`) Walsh `L^∞` and Gowers `U²` theorems over every characteristic-2 finite
-field `K` (`q = 2^r ≥ 2`, down to fixed `𝔽₂[T]`), with ZERO Weil RH and ZERO `sorry`/`admit`/`axiom`:
+field `K` (`q = 2^r ≥ 2`, down to fixed `𝔽₂[T]`):
 
 1. **Arbitrary-Polynomial Liouville `λ`-Chowla** (in `Part34c1`):
    - `thm_arbitrary_poly_liouville_chowla_Fq` & `thm_arbitrary_poly_liouville_chowla_F2`
@@ -271,7 +271,7 @@ theorem abs_liouvilleWalshCorrK_le_two_region {n Kcut : ℕ} (hKcut : Kcut ≤ n
 /-! ## Section 2: Arbitrary-Polynomial Single-Liouville Walsh `L^∞` (`O((ln n)^d / n^d)`, MF-5) -/
 
 set_option maxHeartbeats 800000 in
-/-- **HEADLINE THEOREM 5A-1c(poly) (Arbitrary-Polynomial Single-Liouville Walsh `L^∞`, MF-5)**:
+/-- **Theorem 5A-1c(poly) (Arbitrary-Polynomial Single-Liouville Walsh `L^∞`, MF-5)**:
 For every char-2 finite field `K` and every `d ≥ 1`, there exists `C > 0` such that for all `n ≥ 2`
 and EVERY additive character `γ : K[X] →+ ZMod 2`,
 `|liouvilleWalshCorrK K n γ| ≤ C * (Real.log n)^d / n^d` (uniformly in `γ`!). -/
@@ -493,8 +493,8 @@ private theorem vdcExpThreshold_single_le_two_pow {d : ℕ} (hd : 1 ≤ d) :
   omega
 
 set_option maxHeartbeats 800000 in
-/-- **HEADLINE THEOREM 5A-1c (Super-Polynomial Single-Liouville Walsh `L^∞`, Sharp `c < 1 / ln 2`)**:
-Unconditional (zero Weil RH), for every char-2 finite field `K` and every `c < 1 / Real.log 2`,
+/-- **Theorem 5A-1c (Super-Polynomial Single-Liouville Walsh `L^∞`, `c < 1 / ln 2`)**:
+For every char-2 finite field `K` and every `c < 1 / Real.log 2`,
 there exists `C > 0` such that for all `n ≥ 3` and EVERY additive character `γ : K[X] →+ ZMod 2`,
 `|liouvilleWalshCorrK K n γ| ≤ C * Real.exp (-c * Real.log n * Real.log (Real.log n))`. -/
 theorem thm_superpoly_single_liouville_walsh_Fq {c : ℝ} (hc : c < 1 / Real.log 2) :
@@ -929,8 +929,8 @@ theorem liouvilleU2Pow4K_nonneg (n : ℕ) : 0 ≤ liouvilleU2Pow4K K n := by
   rw [gowers_u2_eq_sum_walshHat_pow_four h2]
   exact Finset.sum_nonneg (fun _ _ => by positivity)
 
-/-- **HEADLINE THEOREM 5A-1d (Super-Polynomial Single-Liouville Gowers `U²`, Sharp `c < 1 / (2 ln 2)`)**:
-Unconditional (zero Weil RH), for every char-2 finite field `K` and every `c < 1 / (2 * Real.log 2)`,
+/-- **Theorem 5A-1d (Super-Polynomial Single-Liouville Gowers `U²`, `c < 1 / (2 ln 2)`)**:
+For every char-2 finite field `K` and every `c < 1 / (2 * Real.log 2)`,
 there exists `C > 0` such that for all `n ≥ 3`,
 `(liouvilleU2Pow4K K n) ^ (1 / 4 : ℝ) ≤ C * Real.exp (-c * Real.log n * Real.log (Real.log n))`. -/
 theorem thm_superpoly_single_liouville_U2_Fq {c : ℝ} (hc : c < 1 / (2 * Real.log 2)) :

@@ -23,7 +23,7 @@ and `FrobRankNullityObstruction`. The expected axioms are `propext`,
 #print axioms SuperPolyChar2.FrobObstruction.thm_frob_rank_nullity_obstruction_Fq
 #print axioms SuperPolyChar2.FrobObstruction.chen_mobius_identity_F2
 
--- Part33: Fixed-q=2 and general-F_{2^r}[T] shifted semiprime Chowla & uniform binary-Goldbach Mobius
+-- Part33: Fixed-q=2 and general-F_{2^r}[T] shifted semiprime Chowla & Möbius averages of `N + PQ`
 #print axioms SuperPolyChar2.Part33c.thm_q2_shifted_semiprime_chowla
 #print axioms SuperPolyChar2.Part33c.cor_q2_strip_zero_shift
 #print axioms SuperPolyChar2.Part33c.thm_q2_binary_goldbach_mobius_uniform

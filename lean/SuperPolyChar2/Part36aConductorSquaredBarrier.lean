@@ -5,7 +5,7 @@ import Mathlib.Analysis.Real.Sqrt
 /-!
 # Frontier 5B v2 — Part 36a: Exact Frobenius-Freezing Identities, `K[T]/(P^2)` Conductor-Squared Barrier, and Patched `[1/3, 1/2]` Subset-Sum Lemma
 
-Establishes three foundational zero-Weil-RH results over any characteristic-2 finite field `K`:
+Establishes three results over any characteristic-2 finite field `K`:
 
 1. **Exact Characteristic-2 Frobenius-Freezing Identities (Proposition 1.1)**:
    - `liouville_frob_freeze_identity_Fq`: `lambdaK (b * a + h) = lambdaK b * lambdaK (b ^ 2 * a + b * h)`
@@ -703,8 +703,8 @@ section SubsetSumLemma
 /-- **Patched Lemma 5.1 (`[1/3, 1/2]` Combinatorial Subset-Sum Lemma)**:
 every finite multiset of positive real numbers summing to `1` with `max ≤ 1/2` admits a nonempty
 subset `I ⊆ s` such that `1/3 ≤ ∑_{i ∈ I} x i ≤ 1/2`.
-Uses the clean 1-line referee fix: when `x a₁ < 1/3`, `x a₂ < 1/3`, and `x a₁ + x a₂ > 1/2`,
-the complement `I = s \ {a₁, a₂}` ALWAYS has sum `1 - x a₁ - x a₂ ∈ (1/3, 1/2)`! -/
+When `x a₁ < 1/3`, `x a₂ < 1/3`, and `x a₁ + x a₂ > 1/2`,
+the complement `I = s \ {a₁, a₂}` ALWAYS has sum `1 - x a₁ - x a₂ ∈ (1/3, 1/2)`. -/
 theorem subset_sum_third_half_partition {ι : Type*} (s : Finset ι) (x : ι → ℝ)
     (_hpos : ∀ i ∈ s, 0 < x i)
     (hsum : ∑ i ∈ s, x i = 1)

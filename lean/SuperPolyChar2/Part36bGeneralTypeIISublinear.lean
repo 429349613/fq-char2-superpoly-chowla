@@ -1,24 +1,24 @@
 import SuperPolyChar2.Part36b2bLiouvilleOffDiag
 
 /-!
-# Frontier 5B v2 — Part 36b: Zero-Weil-RH General Bilinear Type II Cancellation on All Sublinear `B = o(n)`
+# Frontier 5B v2 — Part 36b: Weighted bilinear estimates for Möbius and Liouville
 
 Assembles the main general bilinear Type II cancellation theorems (**Patched Theorem 5B-1, Statements 1 & 2**)
 over every characteristic-2 finite field `K = 𝔽_{2^r}` (and explicit fixed `q = 2`, `K = ZMod 2`),
-completely unconditionally and **without Weil RH**:
+as follows:
 
 For every `ε > 0`, there exists `C = C(K, ε) > 0` such that for all `A, B ≥ 1` (with `n = A + B`),
 all nonzero `h ∈ K[X]` of degree `≤ A + B + 1` (covering simultaneously fixed shifts `h ≠ 0` and
-arbitrary moving shifts `N ∈ ℳ_n(K)`!), and all arbitrary `1`-bounded real weights `|α(a)|, |β(b)| ≤ 1`:
+arbitrary moving shifts `N ∈ ℳ_n(K)`), and all `1`-bounded real weights `|α(a)|, |β(b)| ≤ 1`:
 ```
 |(q^A q^B)⁻¹ ∑_{a ∈ ℳ_A} ∑_{b ∈ ℳ_B} α(a) β(b) f(a b + h)|
   ≤ C * (q^(-(1/2 - ε) B) + (B + log(A + B)) / (A + B))
 ```
-for BOTH `f = muK` (`thm_general_typeII_mu_uniform_Fq`, `thm_general_typeII_mu_uniform_F2`)
-and `f = lambdaK` (`thm_general_typeII_lambda_uniform_Fq`, `thm_general_typeII_lambda_uniform_F2`),
-giving uniform `o(1)` cancellation throughout the entire sublinear range `ω(1) ≤ B = o(n)`!
+for `f = muK` (`thm_general_typeII_mu_uniform_Fq`, `thm_general_typeII_mu_uniform_F2`)
+and `f = lambdaK` (`thm_general_typeII_lambda_uniform_Fq`, `thm_general_typeII_lambda_uniform_F2`).
+For `0 < ε < 1/2` the bound tends to zero when `B → ∞` and `B/n → 0`.
 
-All proofs rely strictly on the standard Lean axioms `[propext, Classical.choice, Quot.sound]`.
+`AxiomsCheck.lean` lists the declarations checked for axiom dependencies.
 -/
 
 namespace SuperPolyChar2.Part36b
@@ -415,7 +415,7 @@ private theorem general_typeII_avg_le_of_offdiag
       _ = C * ((qK K : ℝ) ^ (-(1 / 2 - ε) * (B : ℝ)) +
             ((B : ℝ) + Real.log ((A + B : ℕ) : ℝ)) / ((A + B : ℕ) : ℝ)) := by ring
 
-/-- **Patched Theorem 5B-1, Statement 1 (Zero-Weil-RH General Bilinear Type II Möbius Cancellation over `K = 𝔽_{2^r}`)**:
+/-- **Patched Theorem 5B-1, Statement 1 (Bilinear Type II Möbius Cancellation over `K = 𝔽_{2^r}`)**:
 for every `ε > 0`, there exists `C > 0` (depending only on `K` and `ε`) such that uniformly over ALL
 `A, B ≥ 1`, ALL nonzero `h ∈ K[X]` with `deg h ≤ A + B + 1` (covering both fixed `h ≠ 0` and
 arbitrary moving `N ∈ ℳ_{A+B}(K)` or `ℳ_{A+B+1}(K)`), and ALL `1`-bounded real weights `|α(a)|, |β(b)| ≤ 1`:
@@ -442,7 +442,7 @@ theorem thm_general_typeII_mu_uniform_Fq {ε : ℝ} (hε : 0 < ε) :
         (fun V hV => hnd2 V (by rwa [← hmul_eq])))
     hε
 
-/-- **Patched Theorem 5B-1, Statement 2 (Zero-Weil-RH General Bilinear Type II Liouville Cancellation over `K = 𝔽_{2^r}`)**:
+/-- **Patched Theorem 5B-1, Statement 2 (Bilinear Type II Liouville Cancellation over `K = 𝔽_{2^r}`)**:
 for every `ε > 0`, there exists `C > 0` (depending only on `K` and `ε`) such that uniformly over ALL
 `A, B ≥ 1`, ALL nonzero `h ∈ K[X]` with `deg h ≤ A + B + 1` (covering both fixed `h ≠ 0` and
 arbitrary moving `N ∈ ℳ_{A+B}(K)` or `ℳ_{A+B+1}(K)`), and ALL `1`-bounded real weights `|α(a)|, |β(b)| ≤ 1`:
@@ -500,8 +500,8 @@ end GeneralChar2Field
 
 /-! ## Explicit Fixed-`q = 2` (`K = ZMod 2`) Main Theorems -/
 
-/-- **Patched Theorem 5B-1, Statement 1 over `𝔽₂[X]` (`q = 2` fixed, unconditional, zero Weil RH)**:
-uniform general bilinear Type II Möbius cancellation on ALL sublinear `ω(1) ≤ B = o(A + B)`
+/-- **Patched Theorem 5B-1, Statement 1 over `𝔽₂[X]` (`q = 2` fixed, unconditional)**:
+uniform general bilinear Type II Möbius cancellation for `ω(1) ≤ B = o(A + B)`
 for arbitrary `1`-bounded weights `α, β` and arbitrary nonzero `h` with `deg h ≤ A + B + 1`. -/
 theorem thm_general_typeII_mu_uniform_F2 {ε : ℝ} (hε : 0 < ε) :
     ∃ C : ℝ, 0 < C ∧
@@ -517,8 +517,8 @@ theorem thm_general_typeII_mu_uniform_F2 {ε : ℝ} (hε : 0 < ε) :
   have hq2 : (qK (ZMod 2) : ℝ) = 2 := by unfold qK; norm_num
   simpa [hq2] using thm_general_typeII_mu_uniform_Fq (K := ZMod 2) hε
 
-/-- **Patched Theorem 5B-1, Statement 2 over `𝔽₂[X]` (`q = 2` fixed, unconditional, zero Weil RH)**:
-uniform general bilinear Type II Liouville cancellation on ALL sublinear `ω(1) ≤ B = o(A + B)`
+/-- **Patched Theorem 5B-1, Statement 2 over `𝔽₂[X]` (`q = 2` fixed, unconditional)**:
+uniform general bilinear Type II Liouville cancellation for `ω(1) ≤ B = o(A + B)`
 for arbitrary `1`-bounded weights `α, β` and arbitrary nonzero `h` with `deg h ≤ A + B + 1`. -/
 theorem thm_general_typeII_lambda_uniform_F2 {ε : ℝ} (hε : 0 < ε) :
     ∃ C : ℝ, 0 < C ∧

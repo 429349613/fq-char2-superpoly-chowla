@@ -21,14 +21,14 @@ The suites compare formulas and counts on the inputs indicated below.
              non-vanishing ratio S_mu(n; z) / Chen_P2(n) -> (ln 2 - 1)/(ln 2 + 1) = -0.181232.
 
   Suite 3: Patched Theorem 4B-1 Statements 1 & 2 (Unconditional q = 2 Shifted-Semiprime Chowla
-           & Uniform Moving-Shift Binary Goldbach)
+           & moving-target Möbius averages)
            - (3A) Statement 1 (fixed nonzero distinct h_1..h_k):
                   * h_i = 0 degeneracy check + exact stripping mu(P*Q) = +1 for A > B.
                   * General-Lambda Frobenius norm pullback identity frobNorm(L_Q(delta)) = Q * frobNorm(delta)
                     verified exhaustively across distinct (Q_1, Q_2).
                   * Non-degeneracy of all 2k conductors (G_D != 0, G_E != 0, deg < 2B) for k = 1, 2.
                   * Exact shifted-semiprime averages & off-diagonal correlations C(A; Q_1, Q_2, h) up to n = 14.
-           - (3B) Statement 2 (uniform Binary-Goldbach mu(N + P*Q), N in M_n, A = n - 1 - B):
+           - (3B) Statement 2 (uniform moving-target mu(N + P*Q), N in M_n, A = n - 1 - B):
                   * Q | N exclusion count <= floor(n/B) verified across ALL N in M_n (n = 9..13).
                   * Exact G_D != 0 and G_E != 0 from Q_i \nmid N (0 violations), plus explicit demonstration
                     that deg G_D can exceed 2B (confirming why v1 deterministic absorption fails).
@@ -433,7 +433,7 @@ for l, dQ in [(4, 1), (5, 2), (6, 2)]:
             continue
         fa = p_sq(Ea) ^ (p_sq(V) << 1)
         fb = p_sq(Eb) ^ (p_sq(V) << 1)
-        # True mu ratio mu(fa)*mu(fb) must equal (-1)^{Res_R(Ea) ^ Res_R(Eb)} (proving Res_Q is 100% invariant!)
+        # True mu ratio mu(fa)*mu(fb) must equal (-1)^{Res_R(Ea) ^ Res_R(Eb)} (checking the predicted invariance of Res_Q)
         mu_ratio = mu[fa] * mu[fb]
         resR_diff = verified_eq23_local_bit(Ea, V, R) ^ verified_eq23_local_bit(Eb, V, R)
         pred_ratio = -1 if resR_diff else 1
@@ -505,7 +505,7 @@ print(f"  Hardy-Littlewood asymptotic limit (ln 2 - 1)/(ln 2 + 1) = {hl_limit:+.
 # SUITE 3: PATCHED THEOREM 4B-1 STATEMENTS 1 & 2
 # ==============================================================================
 print("\n" + "=" * 78)
-print("SUITE 3: PATCHED THEOREM 4B-1 (SHIFTED-SEMIPRIME CHOWLA & BINARY GOLDBACH)")
+print("SUITE 3: PATCHED THEOREM 4B-1 (SHIFTED-SEMIPRIME CHOWLA & MOVING-TARGET MÖBIUS AVERAGES)")
 print("=" * 78)
 
 # 3A. Statement 1 checks:
@@ -560,8 +560,8 @@ for A, B in [(9, 3), (10, 3), (11, 3), (10, 4)]:
             off_C.append(abs(c_sum) / (1 << A))
     print(f"  n={A+B:2d} (A={A:2d}, B={B}): k=1 avg={avg_k1:+.4f}, mean_offdiag|C|={sum(off_C)/len(off_C):.4f} | k=2 avg={avg_k2:+.4f} (all GD,GE!=0, deg<2B)")
 
-# 3B. Statement 2 (Uniform Moving-Shift Binary Goldbach mu(N + P*Q), N in M_n, A = n - 1 - B)
-print("\n[3B Statement 2 Uniform Binary-Goldbach mu(N + P*Q): Q|N exclusion, G_D!=0, Rankin E_gcd, parity/deg-drops]:")
+# 3B. Statement 2 (moving-target Möbius averages mu(N + P*Q), N in M_n, A = n - 1 - B)
+print("\n[3B Statement 2 Moving-target mu(N + P*Q): Q|N exclusion, G_D!=0, Rankin E_gcd, parity/deg-drops]:")
 gd_pairs_checked = 0
 gd_exceeds_2B_witness = None
 for n in [10, 11, 12, 13]:
