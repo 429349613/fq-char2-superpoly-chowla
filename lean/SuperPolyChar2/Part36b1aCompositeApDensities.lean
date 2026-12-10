@@ -302,12 +302,12 @@ theorem avg_fBadModK_sq_le (B : ℕ) :
 
 /-! ## Section 2: Composite-Modulus 1D Selberg & AP Density Bounds (`IsCoprime Q C`) -/
 
-/-- Composite-modulus 1D Selberg sieve (Brun–Titchmarsh in APs mod any monic `Q`). -/
-theorem selberg1_ap_irred_card_le_composite {N z : ℕ} (hzN : 2 * z ≤ N)
+/-- One-dimensional Selberg upper bound for all sifted rows of a monic progression. -/
+theorem selberg1_ap_sifted_card_le_composite {N z : ℕ} (hzN : 2 * z ≤ N)
     {Q : K[X]} (hQm : Q.Monic) (C : K[X]) :
     letI : Fintype (Polynomial.degreeLT K N) := fintypeDegreeLTK K N
     (((Finset.univ : Finset (Polynomial.degreeLT K N)).filter
-        (fun t => Irreducible (Q * t.1 + C) ∧ z < (Q * t.1 + C).natDegree)).card : ℝ) ≤
+        (fun t => ∀ P ∈ sieve1PrimesK K z Q, ¬ P ∣ Q * t.1 + C)).card : ℝ) ≤
       2 * fBadModK (K := K) Q * (qK K : ℝ) ^ N / ((z + 1 : ℕ) : ℝ) := by
   let _ : Fintype (Polynomial.degreeLT K N) := fintypeDegreeLTK K N
   have hqpos : (0 : ℝ) < (qK K : ℝ) := qK_cast_pos (K := K)
@@ -315,20 +315,15 @@ theorem selberg1_ap_irred_card_le_composite {N z : ℕ} (hzN : 2 * z ≤ N)
   set J₁ := ∑ E ∈ U, (selberg1HK (K := K) E)⁻¹
   obtain ⟨hJpos, lam, hlam0, hquad⟩ := selberg1_optimal_form_K (K := K) z Q
   set Tgood := (Finset.univ : Finset (Polynomial.degreeLT K N)).filter
-    (fun t => Irreducible (Q * t.1 + C) ∧ z < (Q * t.1 + C).natDegree)
+    (fun t => ∀ P ∈ sieve1PrimesK K z Q, ¬ P ∣ Q * t.1 + C)
   have hpt_ge : ∀ t ∈ Tgood, (1 : ℝ) ≤
       (∑ S ∈ U, if (∏ P ∈ S, P) ∣ Q * t.1 + C then lam S else 0) ^ 2 := fun t ht => by
-    obtain ⟨hIrr, hdeg⟩ := (Finset.mem_filter.mp ht).2
+    have hsift := (Finset.mem_filter.mp ht).2
     have honly : ∀ S ∈ U, ((∏ P ∈ S, P) ∣ Q * t.1 + C) → S = ∅ := by
       intro S hS hdvd; by_contra hne
       obtain ⟨P, hPS⟩ := Finset.nonempty_iff_ne_empty.mpr hne
-      have hPs := mem_smoothPrimesK_iff.mp (Finset.mem_filter.mp ((Finset.mem_powerset.mp (Finset.mem_filter.mp hS).1) hPS)).1
-      have hPpr := UniqueFactorizationMonoid.irreducible_iff_prime.mp hPs.2.1
-      rcases hIrr.dvd_iff.mp (dvd_trans (Finset.dvd_prod_of_mem id hPS) hdvd) with hu | ⟨u, hu⟩
-      · exact hPpr.not_isUnit hu
-      · have hdu := congrArg Polynomial.natDegree hu
-        rw [Polynomial.natDegree_mul hIrr.ne_zero u.ne_zero, Polynomial.natDegree_eq_zero_of_isUnit u.isUnit, add_zero] at hdu
-        dsimp only [id] at hdu; omega
+      exact hsift P ((Finset.mem_powerset.mp (Finset.mem_filter.mp hS).1) hPS)
+        (dvd_trans (Finset.dvd_prod_of_mem id hPS) hdvd)
     have hsum1 : (∑ S ∈ U, if (∏ P ∈ S, P) ∣ Q * t.1 + C then lam S else 0) = 1 := by
       rw [Finset.sum_eq_single ∅]
       · simp [hlam0]
@@ -395,6 +390,30 @@ theorem selberg1_ap_irred_card_le_composite {N z : ℕ} (hzN : 2 * z ≤ N)
   calc (Tgood.card : ℝ) ≤ (qK K : ℝ) ^ N * J₁⁻¹ := hcard_le
     _ ≤ (qK K : ℝ) ^ N * ((2 * fBadModK (K := K) Q) / ((z + 1 : ℕ) : ℝ)) := mul_le_mul_of_nonneg_left hJinv (by positivity)
     _ = 2 * fBadModK (K := K) Q * (qK K : ℝ) ^ N / ((z + 1 : ℕ) : ℝ) := by ring
+
+/-- Composite-modulus 1D Selberg sieve (Brun–Titchmarsh in APs mod any monic `Q`). -/
+theorem selberg1_ap_irred_card_le_composite {N z : ℕ} (hzN : 2 * z ≤ N)
+    {Q : K[X]} (hQm : Q.Monic) (C : K[X]) :
+    letI : Fintype (Polynomial.degreeLT K N) := fintypeDegreeLTK K N
+    (((Finset.univ : Finset (Polynomial.degreeLT K N)).filter
+        (fun t => Irreducible (Q * t.1 + C) ∧ z < (Q * t.1 + C).natDegree)).card : ℝ) ≤
+      2 * fBadModK (K := K) Q * (qK K : ℝ) ^ N / ((z + 1 : ℕ) : ℝ) := by
+  let _ := fintypeDegreeLTK K N
+  refine le_trans ?_ (selberg1_ap_sifted_card_le_composite hzN hQm C)
+  apply Nat.cast_le.mpr
+  apply Finset.card_le_card
+  intro t ht
+  obtain ⟨hIrr, hdeg⟩ := (Finset.mem_filter.mp ht).2
+  refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, fun P hP hdvd => ?_⟩
+  obtain ⟨_, hi, hle⟩ := mem_smoothPrimesK_iff.mp (Finset.mem_filter.mp hP).1
+  have hPD : P.natDegree = (Q*t.1+C).natDegree := by
+    rcases hIrr.dvd_iff.mp hdvd with hu | ⟨u, hu⟩
+    · exact (hi.not_isUnit hu).elim
+    · have he := congrArg Polynomial.natDegree hu
+      rw [Polynomial.natDegree_mul hIrr.ne_zero u.ne_zero,
+        Polynomial.natDegree_eq_zero_of_isUnit u.isUnit, add_zero] at he
+      exact he.symm
+  omega
 
 /-- Composite-modulus prime-band union bound (`IsCoprime Q C`, arbitrary monic `Q`). -/
 theorem density_apModQ_prime_band_le_coprime {m aBand bBand : ℕ} (ha : 1 ≤ aBand) (hb : bBand ≤ m)

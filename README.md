@@ -1,12 +1,22 @@
 # Möbius and Liouville estimates in characteristic two
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25012626.svg)](https://doi.org/10.5281/zenodo.25012626)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25012626-blue.svg)](https://doi.org/10.5281/zenodo.25012626)
 
 This Lean 4.36 library studies correlations on monic polynomials and bilinear sums over $K[T]$, where $K$ is a fixed finite field of characteristic two. It depends on the Part I library, `Char2Chowla`. The Python scripts check finite examples.
 
-本库用 Lean 4.36 形式化特征二有限域上多项式的莫比乌斯与刘维尔函数估计。v0.4.0 的结果包括移位可随次数变化的相关和、带复权的双线性和，以及在两个不可约多项式的乘积上取平均的估计。下文分别列出适用的域、次数范围和定理出处。
+本库用 Lean 4.36 形式化特征二有限域上多项式的莫比乌斯与刘维尔函数估计。v0.5.0 把复权双线性 Type II 估计推进到 $B\le(1/3-\varepsilon)n$，并给出固定非零移位的单素数结果。双线性估计和莫比乌斯变号比例均无需 Weil 界；莫比乌斯与刘维尔单素数均值以 $O_{q,h}(\log\log n/\log n)$ 趋于零的 Lean 定理则显式传入经典 Weil 倒根界，库内完成从倒根界到 Type I 与筛法抵消的全部推导。
 
-## Results in v0.4.0 / 本版结果
+## Results in v0.5.0 / 本版结果
+
+Write $q$ for the size of a fixed finite field of characteristic two. Each average below uses monic inputs.
+
+**Complex-weight Type II.** Let $a,b$ have degrees $A,B$ and give the pair the weight $\alpha(a)\beta(b)$, where both complex-valued functions have absolute value at most one. For every fixed $\varepsilon>0$ and all sufficiently large $n$, the average of the weighted values of either $\mu(ab+h)$ or $\lambda(ab+h)$ has absolute value at most $q^{-B/2}+q^{-c n}$ for $1\le B\le(1/3-\varepsilon)n$. The threshold and positive constant are uniform in the weights and shifts. For a nonzero shift of degree below $A+B$, use $n=A+B$. For a target of degree $A+B+1$, use $n=A+B+1$ and allow any nonzero leading coefficient. In product-degree notation $N=A+B$, a separate theorem gives $q^{-B/2}+q^{-c(N-3B)}$ uniformly when $N-3B\ge\lfloor\sqrt N\rfloor$. The proof uses the odd-axis and even-axis constructions and the Liouville square-divisor expansion, without a Weil input. The prime-pair corollaries normalize by the number of ordered irreducible pairs. [Global Type II and prime-pair theorems](lean/SuperPolyChar2/Part45ahThirdEndpoints.lean)
+
+**Signs at a fixed prime shift.** Fix $h\ne0$ and let $P$ range over the monic irreducibles of degree $n$. Write $I_q(n)$ for their number and $c(h)$ for the limiting proportion for which $P+h$ is squarefree. The limsup of the absolute mean of $\mu(P+h)$ is at most $c(h)\log 2$. Among the primes $P$ for which $P+h$ is squarefree, the lower relative density of each sign is at least $(1-\log 2)/2$. The proof includes fixed-modulus prime equidistribution and uses no Weil input. For $q=2$ and $h=1$, the squarefree Euler product is approximately $0.21607925088200704846$. [Sign proportions](lean/SuperPolyChar2/Part46qElementarySignBound.lean) · [Fixed-modulus prime distribution](lean/SuperPolyChar2/Part46l4FourierAP.lean) · [Squarefree density](lean/SuperPolyChar2/Part46kSquarefreePrimeDensity.lean)
+
+**Single-prime cancellation.** For every fixed nonzero $h$, the means of $\mu(P+h)$ and $\lambda(P+h)$ over all monic irreducibles of degree $n$ are each $O_{q,h}(\log\log n/\log n)$ and tend to zero. The Lean theorems take one explicit analytic input, `Weil1948Inputs K`, which states the classical Weil reciprocal-root bound for the $L$ polynomials of nonprincipal Dirichlet characters. It allows reciprocal roots of absolute value at most $\sqrt q$, including trivial factors. The library derives the single-progression Type I estimate from this input and proves the sieve estimates and the cancellation. [Prime-shift theorems from Weil](lean/SuperPolyChar2/Part47oWeilEndpoint.lean) · [Reciprocal-root hypothesis](lean/SuperPolyChar2/Part47cDirichletInput.lean) · [Sieve transfer](lean/SuperPolyChar2/Part47hSinglePrime.lean)
+
+## Earlier results (v0.4.0) / v0.4.0 结果
 
 Fix a finite field $K=\mathbb F_q$ of characteristic two and an integer $k\ge 1$. For sufficiently large $n$, the average of $\prod_{i=1}^k\mu(F+h_i)$ over monic $F\in K[T]$ of degree $n$ has absolute value at most $q^{-\delta_k n}$, uniformly over pairwise distinct shifts of degree less than $n$. The same uniform bound holds after multiplication by any additive Walsh character. For orders one through four, the exponents are $1/80$, $977/10000000$, $872/100000000$, and $848/1000000000$. A second integer schedule gives every exponent $\delta_1<1/74$ and every $\delta_2<1/4114$. At the two endpoints the estimates include a polynomial factor. The Liouville product has a separate positive exponent. [Möbius estimates](lean/SuperPolyChar2/Part41k3MovingExponential.lean) · [Explicit exponents](lean/SuperPolyChar2/Part41m2ConcreteWalsh.lean) · [Optimized schedules](lean/SuperPolyChar2/Part44aWalshScheduleOptima.lean) · [Liouville estimates](lean/SuperPolyChar2/Part41n7LiouvilleReduction.lean)
 
@@ -39,7 +49,7 @@ Here $P,Q$ range over monic irreducibles of degrees $A,B$. The sums are divided 
 
 - Over $\mathbb F_2[T]$, the absolute mean of $\mu(PQ+1)$ is at most $\exp(-v\sqrt A)$ for sufficiently large $A$ and $\sqrt A\le B\le A/1000$ (`Part39r`).
 - For monic $N$ of degree $A+B+1$, the corresponding means of $\mu(N+PQ)$ and $\lambda(N+PQ)$ satisfy bounds of this form, uniformly in $N$. At $q=2$ the upper endpoints are $A/100000$ and $A/400000$, respectively (`Part39v`, `Part39x`). These are signed averages over $P,Q$. Counting representations of $N$ as a sum of two irreducibles is a separate problem.
-- `Part37f` and `Part37i` treat several shifts over fixed characteristic-two fields. `Part37j` and `Part37m` treat products of a fixed number of irreducible factors. The single-prime average of $\mu(P+h)$ for general fixed nonzero $h$ remains open in this project.
+- `Part37f` and `Part37i` treat several shifts over fixed characteristic-two fields. `Part37j` and `Part37m` treat products of a fixed number of irreducible factors. The v0.5.0 fixed-shift single-prime estimates above extend beyond this version.
 
 ### Bounds from logarithmic depth
 
@@ -52,28 +62,31 @@ Here $P,Q$ range over monic irreducibles of degrees $A,B$. The sums are divided 
 
 ## Module index and axiom checks / 模块与公理检查
 
-[`AxiomsCheck.lean`](lean/SuperPolyChar2/AxiomsCheck.lean) audits all 314 listed declarations across 301 proof modules (`Part32`–`Part44` and `FrobRankNullityObstruction`, 78,757 lines of Lean 4, 43 Python verification scripts). It uses `#print axioms` to report their dependencies. The expected axioms are `propext`, `Classical.choice`, and `Quot.sound`.
+[`AxiomsCheck.lean`](lean/SuperPolyChar2/AxiomsCheck.lean) audits 673 declarations across the 382 proof modules in v0.5.0 (`Part32`–`Part47` and `FrobRankNullityObstruction`, 93,975 lines of Lean 4 across 384 `.lean` files, 2,663 theorems, and 60 Python verification scripts), preserving all 314 declarations from v0.4.0. Each `#print axioms` command reports the dependencies of its declaration. The expected axioms are `propext`, `Classical.choice`, and `Quot.sound`.
 
-| Suite in v0.4.0 | Modules | Declarations checked | Summary |
+| Suite in v0.5.0 | Modules | Declarations checked | Summary |
 |---|---|---:|---|
 | **Part32** (`Part32a`–`Part32d2`) | 10 | 4 | Arbitrary-poly $O((\ln n)^d/n^d)$ & super-poly $\exp(-c(\ln n)(\ln\ln n))$ ($c < 1/\ln 2$) Möbius Chowla over $\mathbb{F}_2[T]$ & $\mathbb{F}_{2^r}[T]$ |
 | **FrobObstruction** (`FrobRankNullityObstruction`) | 1 | 3 | Exact Frobenius rank–nullity degree-gap obstruction & pointwise Chen–Möbius identity over $\mathbb{F}_2[T]$ & $\mathbb{F}_{2^r}[T]$ |
 | **Part33** (`Part33a`–`Part33c`) | 4 | 5 | Fixed $q=2$ & general $\mathbb{F}_{2^r}[T]$ shifted-semiprime $\mu$-Chowla, zero-shift stripping & moving-target $\mu(N+PQ)$ |
 | **Part34** (`Part34a1`–`Part34c`) | 10 | 10 | Arbitrary-poly & super-poly Liouville $\lambda$-Chowla ($c < 1/\ln 2$), single $\lambda$ Walsh $L^\infty$ ($c < 1/\ln 2$) & $U^2$ ($c < 1/(2\ln 2)$) |
 | **Part35** (`Part35a1`–`Part35c`) | 5 | 22 | Moving-shift Walsh estimates, fixed-order Gowers norms, polynomial-phase correlations, a generalized von Neumann bound over $\mathbb F_2$, and BDH variance estimates |
-| **Part36** (`Part36a`–`Part36c`) | 8 | 16 | Frobenius-freezing identities, $K[T]/(P^2)$ conductor-squared barrier, $[1/3,1/2]$ subset-sum, real-weight Type II bounds for $\mu,\lambda$ with uniform shifts (cancellation when $B\to\infty$ and $B=o(A+B)$) & Liouville averages on shifted semiprimes |
+| **Part36** (`Part36a`–`Part36c`) | 8 | 17 | Frobenius-freezing identities, $K[T]/(P^2)$ conductor-squared barrier, $[1/3,1/2]$ subset-sum, composite 1D Selberg sieve, real-weight Type II bounds for $\mu,\lambda$ with uniform shifts (cancellation when $B\to\infty$ and $B=o(A+B)$) & Liouville averages on shifted semiprimes |
 | **Part37** (`Part37a`–`Part37m`) | 13 | 9 | Zero-rare-pairs axes, linear-bandwidth multi-point shifted semiprimes ($\mu,\lambda$ over $\mathbb{F}_{2^r}[T]$) & averages over products of a fixed number of irreducibles |
 | **Part38** (`Part38a`–`Part38c`) | 3 | 9 | Logarithmic-depth upper bounds at $c = 1/\ln 2$ across $\mu,\lambda$, Walsh families + $\exp(-c\sqrt{n})$ single $\lambda$ Walsh + multi-axis obstruction theorems |
 | **Part39** (`Part39a`–`Part39y`) | 34 | 23 | Moving-shift Möbius correlations over fixed characteristic-two fields. Walsh, Gowers and BDH error estimates at $q=2$. Fixed-shift bilinear sums and semiprime averages. |
 | **Part40** (`Part40a`–`Part40f`) | 8 | 5 | Moving shifts ($\deg h \le A+B+1$, incl. degree-drop & non-monic) positive linear-bandwidth complex Type II ($\mu,\lambda$) over every $\mathbb{F}_{2^r}[T]$, with diagonal coefficient $1$ for monic $\deg N = A+B+1$ |
 | **Part41** (`Part41a`–`Part41p`) | 29 | 49 | Exponential $q^{-\delta_k n}$ moving-shift $\mu$ and $\lambda$ correlations and additive Walsh bounds over every $\mathbb{F}_{2^r}[T]$, explicit exponents for $k = 1,\dots,4$, and exponential Gowers / BDH transfers |
 | **Part42** (`Part42aa2`–`Part42z`) | 102 | 77 | Frobenius prime large sieve, wide and narrow signed-witness Gram bounds, quarter-band $B \le (1/4-\varepsilon)n$ Type II bounds and signed prime-pair averages |
-| **Part43** (`Part43a`–`Part43g`) | 29 | 22 | Mod-$8$ binary shift-$1$ correlation congruence, $2$-adic valuation density $3/\pi^2$, nonrationality of correlation series, almost-prime averages, and full-height prime-shift exponential bounds |
+| **Part43** (`Part43a`–`Part43g`) | 29 | 22 | Binary correlation congruence modulo $8$ for shift $1$, $2$-adic valuation density $3/\pi^2$, nonrationality of correlation series, almost-prime averages, and full-height prime-shift exponential bounds |
 | **Part44** (`Part44a`–`Part44z`) | 45 | 60 | Optimized Walsh schedules ($\delta_1 < 1/74$, $\delta_2 < 1/4114$), general-field $\mathbb{F}_{2^r}[T]$ quarter-band $B \le (1/4-\varepsilon)n$ complex Type II and prime-pair decay, and balanced-range shift-averaged adaptive bounds |
+| **Part45** (`Part45a`–`Part45ah`) | 33 | 159 | Zero-Weil-input codimension $r$ decoupling, zero-collision witness Gram, incomplete cubic Weyl bound, and third-band $B \le (1/3-\varepsilon)n$ complex Type II & prime-pair decay for $\mu,\lambda$ over every $\mathbb{F}_{2^r}[T]$ (low nonzero shifts and arbitrary-leading degree $A+B+1$ targets) |
+| **Part46** (`Part46a`–`Part46q`) | 28 | 110 | Zero-Weil-input finite Buchstab identities, elementary Kornblum fixed-modulus prime equidistribution, squarefree density $c(h)$, and fixed-shift single-prime Möbius sign proportions $\ge (1-\log 2)/2$ over every $\mathbb{F}_{2^r}[T]$ |
+| **Part47** (`Part47a`–`Part47o`) | 20 | 89 | Explicit textbook `Weil1948Inputs K` reciprocal-root hypothesis, in-library derivation of inverse $L$-polynomial and single-progression Type I bounds, and $O_{q,h}(\log\log n/\log n)$ single-prime cancellation for $\mu(P+h)$ and $\lambda(P+h)$ over every $\mathbb{F}_{2^r}[T]$ |
 
 ---
 
-## Repository Layout / 仓库结构
+## Repository Layout in v0.5.0 / v0.5.0 仓库结构
 
 ```text
 .
@@ -84,14 +97,14 @@ Here $P,Q$ range over monic irreducibles of degrees $A,B$. The sums are divided 
 │   ├── lean-toolchain                          # leanprover/lean4:v4.36.0
 │   ├── lakefile.toml                           # depends on mathlib4 + Char2Chowla (subDir = "lean")
 │   ├── lake-manifest.json
-│   ├── SuperPolyChar2.lean                     # root aggregator (301 proof modules)
+│   ├── SuperPolyChar2.lean                     # root aggregator (382 proof modules)
 │   └── SuperPolyChar2/
 │       ├── Part32a..Part32d2 (10 files)        # d-axis super-polynomial Mobius Chowla
 │       ├── FrobRankNullityObstruction.lean     # Frobenius rank-nullity obstruction & Chen-Mobius
 │       ├── Part33a..Part33c (4 files)          # shifted-semiprime Chowla & moving-target Mobius averages
 │       ├── Part34a1..Part34c (10 files)        # dilated square-reduction & super-poly Liouville lambda
 │       ├── Part35a1..Part35c (5 files)         # uniform moving-shift Walsh, Gowers U^s, ANF, GvN & BDH
-│       ├── Part36a..Part36c (8 files)          # K[T]/(P^2) barrier, sublinear Type II & semiprime Liouville
+│       ├── Part36a..Part36c (8 files)          # K[T]/(P^2) barrier, composite Selberg sieve & sublinear Type II
 │       ├── Part37a..Part37m (13 files)         # zero-rare-pairs, linear semiprimes & r-almost primes
 │       ├── Part38a..Part38c (3 files)          # logarithmic depth at c = 1/ln 2 & multi-axis obstructions
 │       ├── Part39a..Part39y (34 files)         # pairwise witness variance exp(-c sqrt(n)) & linear Type II
@@ -100,9 +113,14 @@ Here $P,Q$ range over monic irreducibles of degrees $A,B$. The sums are divided 
 │       ├── Part42aa2..Part42z (102 files)      # Frobenius prime large sieve, witness Gram & quarter-band Type II
 │       ├── Part43a..Part43g (29 files)         # mod-8 binary correlation congruence, 2-adic density & prime shifts
 │       ├── Part44a..Part44z (45 files)         # optimized Walsh schedules, F_{2^r} quarter-band Type II & balanced range
-│       └── AxiomsCheck.lean                    # `#print axioms` audit on all 314 listed declarations
-└── python/
-    └── verify_*.py (43 files)                  # finite-field verification suites across Part32–Part44
+│       ├── Part45a..Part45ah (33 files)        # third-band B <= (1/3 - eps)n complex Type II (mu, lambda, no Weil)
+│       ├── Part46a..Part46q (28 files)         # Buchstab sieve, fixed-modulus primes & sign proportions (no Weil)
+│       ├── Part47a..Part47o (20 files)         # explicit Weil reciprocal-root input & O(log log n / log n) prime shifts
+│       └── AxiomsCheck.lean                    # `#print axioms` audit on all 673 listed declarations
+├── python/
+│   └── verify_*.py (43 files)                  # finite-field verification suites across Part32–Part44
+└── scripts/
+    └── verify_*.py (17 files)                  # finite-field verification suites across Part45–Part47
 ```
 
 ---
@@ -127,7 +145,7 @@ Lake treats build warnings as errors with `--wfail`. The second Lean command pri
 The finite checks use Python 3.14. Some of the array-based checks require NumPy. From the repository root, run the suites in PowerShell with the following commands.
 
 ```powershell
-Get-ChildItem -LiteralPath python -Filter 'verify_*.py' | Sort-Object Name | ForEach-Object {
+Get-ChildItem -LiteralPath python,scripts -Filter 'verify_*.py' | Sort-Object Name | ForEach-Object {
     py -3.14 -B $_.FullName
     if ($LASTEXITCODE -ne 0) {
         throw "Verification failed in $($_.Name)"
