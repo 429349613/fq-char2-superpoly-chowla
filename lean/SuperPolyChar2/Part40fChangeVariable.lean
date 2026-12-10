@@ -225,7 +225,7 @@ noncomputable def realWeightedShift (f : K[X]→ℤ) (h : K[X]) (A B : ℕ) (α 
       ((qK K:ℝ)^A*(qK K:ℝ)^B)
 
 omit [CharP K 2] in
-private theorem weightedShift_ofReal (f : K[X]→ℤ) (h : K[X]) (A B : ℕ) (α β : K[X]→ℝ) :
+theorem weightedShift_ofReal (f : K[X]→ℤ) (h : K[X]) (A B : ℕ) (α β : K[X]→ℝ) :
     weightedShift f h A B (fun x => (α x:ℂ)) (fun y => (β y:ℂ)) = (realWeightedShift f h A B α β:ℂ) := by
   unfold weightedShift realWeightedShift
   rw [complex_bilinear_eq_sum]

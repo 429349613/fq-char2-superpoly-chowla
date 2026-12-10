@@ -136,16 +136,12 @@ theorem walshHat_liouvilleOnVnK_eq (n : ℕ) (γ : degreeLT K n →+ ZMod 2) :
   change γ x = γ (truncDegLTHom34 K n (Polynomial.X ^ n + x.1))
   rw [truncDegLTHom34_monicOfDegLT]
 
-/-- **Exact Single-Liouville Square-Divisor Walsh Decomposition**:
-`|liouvilleWalshCorrK K n γ| ≤ 2 * M_A + 2 * (1 / 2) ^ Kcut` whenever `Kcut ≤ n / 2` and
-`|singleMuWalshCorrK K (n - 2 * δ) γ'| ≤ M_A` uniformly for all `δ < Kcut` and all `γ'`. -/
-theorem abs_liouvilleWalshCorrK_le_two_region {n Kcut : ℕ} (hKcut : Kcut ≤ n / 2)
-    {M_A : ℝ} (hMA_nn : 0 ≤ M_A)
-    (hRegA : ∀ δ : ℕ, δ < Kcut → ∀ γ' : K[X] →+ ZMod 2, |singleMuWalshCorrK K (n - 2 * δ) γ'| ≤ M_A)
+/-- Keep the individual degree weights of the square-divisor expansion. -/
+theorem abs_liouvilleWalshCorrK_le_degree_profile (n : ℕ) (M : ℕ → ℝ)
+    (hM : ∀ d ≤ n/2, ∀ η : K[X] →+ ZMod 2, |singleMuWalshCorrK K (n-2*d) η| ≤ M d)
     (γ : K[X] →+ ZMod 2) :
-    |liouvilleWalshCorrK K n γ| ≤ 2 * M_A + 2 * (1 / 2 : ℝ) ^ Kcut := by
-  have hqpos : (0 : ℝ) < (qK K : ℝ) := qK_cast_pos (K := K)
-  have hinv_le : (1 / (qK K : ℝ)) ≤ (1 / 2 : ℝ) := one_div_le_one_div_of_le (by norm_num) (qK_cast_ge_two (K := K))
+    |liouvilleWalshCorrK K n γ| ≤ ∑ d ∈ Finset.range (n/2+1), (1/(qK K:ℝ))^d*M d := by
+  have hqpos := qK_cast_pos (K:=K)
   have hexp_F : ∀ F : MonicDegK K n, walshSign (γ F.1) * (lamK F.1 : ℝ) =
       ∑ d ∈ monicDegLEFinset K (n / 2),
         if d ^ 2 ∣ F.1 then walshSign (γ F.1) * (muK (F.1 /ₘ d ^ 2) : ℝ) else 0 := fun F => by
@@ -192,7 +188,7 @@ theorem abs_liouvilleWalshCorrK_le_two_region {n Kcut : ℕ} (hKcut : Kcut ≤ n
   rw [hsum_d]
   have htri : |∑ d ∈ monicDegLEFinset K (n / 2),
       (1 / (qK K : ℝ) ^ (2 * d.natDegree)) * singleMuWalshCorrK K (n - 2 * d.natDegree) (mulSqAddHom d γ)| ≤
-      ∑ δ ∈ Finset.range (n / 2 + 1), (1 / (qK K : ℝ)) ^ δ * (if δ < Kcut then M_A else 1) := by
+      ∑ δ ∈ Finset.range (n / 2 + 1), (1 / (qK K : ℝ)) ^ δ * (M δ) := by
     have hsplit_deg : monicDegLEFinset K (n / 2) =
         (Finset.range (n / 2 + 1)).biUnion (fun δ => (univ : Finset (MonicDegK K δ)).image Subtype.val) := by
       ext f; simp only [mem_monicDegLEFinset, Finset.mem_biUnion, Finset.mem_range, Finset.mem_image, Finset.mem_univ, true_and]
@@ -201,29 +197,42 @@ theorem abs_liouvilleWalshCorrK_le_two_region {n Kcut : ℕ} (hKcut : Kcut ≤ n
       · rintro ⟨δ, hδ, ⟨g, hg⟩⟩; subst hg; exact ⟨g.2.1, by rw [g.2.2]; omega⟩
     refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
     rw [hsplit_deg, Finset.sum_biUnion]
-    · refine Finset.sum_le_sum (fun δ _ => ?_)
+    · refine Finset.sum_le_sum (fun δ hδ => ?_)
       have hpt : ∀ d ∈ (univ : Finset (MonicDegK K δ)).image Subtype.val,
           |(1 / (qK K : ℝ) ^ (2 * d.natDegree)) * singleMuWalshCorrK K (n - 2 * d.natDegree) (mulSqAddHom d γ)| ≤
-            (1 / (qK K : ℝ) ^ (2 * δ)) * (if δ < Kcut then M_A else 1) := fun d hd => by
+            (1 / (qK K : ℝ) ^ (2 * δ)) * (M δ) := fun d hd => by
         obtain ⟨g, _, rfl⟩ := Finset.mem_image.mp hd
         rw [g.2.2, abs_mul, abs_of_pos (by positivity)]
         refine mul_le_mul_of_nonneg_left ?_ (by positivity)
-        split_ifs with hlt
-        · exact hRegA δ hlt (mulSqAddHom g.1 γ)
-        · exact abs_singleMuWalshCorrK_le_one (mulSqAddHom g.1 γ) (n - 2 * δ)
+        exact hM δ (by have := Finset.mem_range.mp hδ; omega) (mulSqAddHom g.1 γ)
       have hcard_img : ((univ : Finset (MonicDegK K δ)).image Subtype.val).card = qK K ^ δ := by
         rw [Finset.card_image_of_injective _ Subtype.val_injective, Finset.card_univ, card_monicDegK]
       calc _ ≤ ∑ _d ∈ (univ : Finset (MonicDegK K δ)).image Subtype.val,
-              ((1 / (qK K : ℝ) ^ (2 * δ)) * (if δ < Kcut then M_A else 1)) := Finset.sum_le_sum hpt
-        _ = (qK K : ℝ) ^ δ * ((1 / (qK K : ℝ) ^ (2 * δ)) * (if δ < Kcut then M_A else 1)) := by
+              ((1 / (qK K : ℝ) ^ (2 * δ)) * (M δ)) := Finset.sum_le_sum hpt
+        _ = (qK K : ℝ) ^ δ * ((1 / (qK K : ℝ) ^ (2 * δ)) * (M δ)) := by
             rw [Finset.sum_const, hcard_img, nsmul_eq_mul, Nat.cast_pow]
-        _ = (1 / (qK K : ℝ)) ^ δ * (if δ < Kcut then M_A else 1) := by
+        _ = (1 / (qK K : ℝ)) ^ δ * (M δ) := by
             rw [one_div_pow, show (qK K : ℝ) ^ (2 * δ) = (qK K : ℝ) ^ δ * (qK K : ℝ) ^ δ by rw [← pow_add, two_mul]]
             field_simp [hqpos.ne']
     · intro δ₁ _ δ₂ _ hne; rw [Function.onFun, Finset.disjoint_left]; intro d h1 h2
       obtain ⟨g₁, _, rfl⟩ := Finset.mem_image.mp h1; obtain ⟨g₂, _, heq⟩ := Finset.mem_image.mp h2
       exact hne (g₁.2.2.symm.trans ((congrArg Polynomial.natDegree heq.symm).trans g₂.2.2))
-  refine htri.trans ?_
+  exact htri
+
+/-- **Exact Single-Liouville Square-Divisor Walsh Decomposition**:
+`|liouvilleWalshCorrK K n γ| ≤ 2 * M_A + 2 * (1 / 2) ^ Kcut` whenever `Kcut ≤ n / 2` and
+`|singleMuWalshCorrK K (n - 2 * δ) γ'| ≤ M_A` uniformly for all `δ < Kcut` and all `γ'`. -/
+theorem abs_liouvilleWalshCorrK_le_two_region {n Kcut : ℕ} (hKcut : Kcut ≤ n / 2)
+    {M_A : ℝ} (hMA_nn : 0 ≤ M_A)
+    (hRegA : ∀ δ : ℕ, δ < Kcut → ∀ γ' : K[X] →+ ZMod 2, |singleMuWalshCorrK K (n - 2 * δ) γ'| ≤ M_A)
+    (γ : K[X] →+ ZMod 2) :
+    |liouvilleWalshCorrK K n γ| ≤ 2 * M_A + 2 * (1 / 2 : ℝ) ^ Kcut := by
+  have hqpos : (0 : ℝ) < (qK K : ℝ) := qK_cast_pos (K := K)
+  have hinv_le : (1 / (qK K : ℝ)) ≤ (1 / 2 : ℝ) := one_div_le_one_div_of_le (by norm_num) (qK_cast_ge_two (K := K))
+  apply (abs_liouvilleWalshCorrK_le_degree_profile n (fun d => if d<Kcut then M_A else 1) (fun d _ η => by
+    split_ifs with hd
+    · exact hRegA d hd η
+    · exact abs_singleMuWalshCorrK_le_one η (n-2*d)) γ).trans
   rw [← Finset.sum_filter_add_sum_filter_not (Finset.range (n / 2 + 1)) (fun δ => δ < Kcut)]
   have hfltA : (Finset.range (n / 2 + 1)).filter (fun δ => δ < Kcut) = Finset.range Kcut := by
     ext δ; simp only [Finset.mem_filter, Finset.mem_range]; omega

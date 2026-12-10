@@ -31,7 +31,7 @@ def RowShape (A : ℕ) (p h : Fin 2 → K[X]) : Prop :=
   (∀ i, (h i).Monic ∧ (h i).natDegree = A+(p i).natDegree+1)
 
 omit [Fintype K] in
-private theorem cross_nz {p S R d u t h : Fin 2 → K[X]} {r D : K[X]}
+theorem cross_nz {p S R d u t h : Fin 2 → K[X]} {r D : K[X]}
     (hS : ∀ i, S i ≠ 0) (hD : D ≠ 0) (hp : ∀ i,p i = S i*(R i)^2)
     (hc : p 1*h 0+p 0*h 1 ≠ 0) (hu : ∀ i,d i*u i=D)
     (ht : ∀ i,(d i)^2*t i=p i*r+h i) :
@@ -47,7 +47,7 @@ private theorem cross_nz {p S R d u t h : Fin 2 → K[X]} {r D : K[X]}
          _ = 0 := by rw [hz,mul_zero]
   exact mul_ne_zero (mul_ne_zero (mul_ne_zero (hS _) (hS _)) (pow_ne_zero _ hD)) hc hzero
 
-private theorem class_mu_bound {n : ℕ} (p S R u t : Fin 2 → K[X]) (hp : ∀ i,p i=S i*(R i)^2)
+theorem class_mu_bound {n : ℕ} (p S R u t : Fin 2 → K[X]) (hp : ∀ i,p i=S i*(R i)^2)
     (hs : ∀ i, Squarefree (S i)) (hc : ∀ i, IsCoprime (S i) (t i)) :
     |affineMuCorrK (fun i => p i*(u i)^2) t n| ≤
     |wAvg (dilCorrIntegrandK (fun i => S i*(R i*u i)) (fun i => S i*t i) n)| := by

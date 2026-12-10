@@ -517,7 +517,7 @@ private theorem vdc_stab_fiber_bound_genLam_K (data : GenLamFibreSplitDataK K)
       zpow_nonneg hqpos.le (-(data.mBox - 2 * data.R.natDegree : ℤ)),
       show (0 : ℝ) ≤ (qK K : ℝ) ^ (data.mBox - (data.B r).natDegree) by positivity]
 
-private theorem vdc_final_Qstar_genLam_K (data : GenLamFibreSplitDataK K)
+theorem vdc_final_Qstar_genLam_K (data : GenLamFibreSplitDataK K)
     [Fintype (GBoxK K data.α data.β)] :
     let Ys := subgroupRK data.α data.β data.R :: binSubgroupListK_genLam data
     ((Ys.map (fun Y => (1 : ℝ) / (subgroupCard Y : ℝ))).prod *

@@ -4,13 +4,23 @@
 
 This Lean 4.36 library studies correlations on monic polynomials and bilinear sums over $K[T]$, where $K$ is a fixed finite field of characteristic two. It depends on the Part I library, `Char2Chowla`. The Python scripts check finite examples.
 
-本库用 Lean 4.36 形式化特征二有限域上多项式的莫比乌斯与刘维尔函数估计。v0.3.0 的结果包括移动位移相关和、带复权的双线性和，以及在两个不可约多项式的乘积上取平均的估计。下文分别列出适用的域、次数范围和定理出处。
+本库用 Lean 4.36 形式化特征二有限域上多项式的莫比乌斯与刘维尔函数估计。v0.4.0 的结果包括移位可随次数变化的相关和、带复权的双线性和，以及在两个不可约多项式的乘积上取平均的估计。下文分别列出适用的域、次数范围和定理出处。
 
-## Results in v0.3.0 / 本版结果
+## Results in v0.4.0 / 本版结果
+
+Fix a finite field $K=\mathbb F_q$ of characteristic two and an integer $k\ge 1$. For sufficiently large $n$, the average of $\prod_{i=1}^k\mu(F+h_i)$ over monic $F\in K[T]$ of degree $n$ has absolute value at most $q^{-\delta_k n}$, uniformly over pairwise distinct shifts of degree less than $n$. The same uniform bound holds after multiplication by any additive Walsh character. For orders one through four, the exponents are $1/80$, $977/10000000$, $872/100000000$, and $848/1000000000$. A second integer schedule gives every exponent $\delta_1<1/74$ and every $\delta_2<1/4114$. At the two endpoints the estimates include a polynomial factor. The Liouville product has a separate positive exponent. [Möbius estimates](lean/SuperPolyChar2/Part41k3MovingExponential.lean) · [Explicit exponents](lean/SuperPolyChar2/Part41m2ConcreteWalsh.lean) · [Optimized schedules](lean/SuperPolyChar2/Part44aWalshScheduleOptima.lean) · [Liouville estimates](lean/SuperPolyChar2/Part41n7LiouvilleReduction.lean)
+
+For each fixed finite field $K$ of characteristic two and each fixed $\varepsilon>0$, the normalized Möbius and Liouville Type II sums with arbitrary complex weights of modulus at most one satisfy $q^{-B/2}+q^{-c_{K,\varepsilon}n}$ as an upper bound for their absolute values. Here $1\le B\le (1/4-\varepsilon)n$. The average runs over all monic pairs of degrees $A,B$. The shift can be any nonzero polynomial below degree $A+B=n$, or any target of degree $A+B+1=n$ with arbitrary nonzero leading coefficient. With prime-count normalization, the signed prime-pair averages decay exponentially in $n$ on each fixed interval $\theta n\le B\le(1/4-\varepsilon)n$ with $\theta>0$. [Type II estimates](lean/SuperPolyChar2/Part44xFieldQuarter.lean) · [Prime-count normalization](lean/SuperPolyChar2/Part44x2PrimeConsequences.lean)
+
+There is also a result in the balanced range after averaging the shift. Fix $\theta>0$ and let $n=A+B$. Among shifts of degree at most $n+1$, outside a proportion at most $q^{-cn}$ the absolute average is at most $q^{-cn}$ simultaneously for every split with $\min(A,B)\ge\theta n$ and for every pair of complex weights of modulus at most one. The weights can be chosen after seeing the shift. The same conclusion holds when the shift is sampled from the degree $n$ layer. [Balanced shift estimates](lean/SuperPolyChar2/Part44u3FullBalancedHeight.lean)
+
+Over the binary field, the integer correlation sum for the shift $1$ is congruent modulo eight to the number of squarefree neighbouring pairs for $n\ge3$. The degrees at which its 2-adic valuation equals two have natural density $3/\pi^2$. [Orbit calculation](lean/SuperPolyChar2/Part43eModEight.lean) · [Density and extracted bit](lean/SuperPolyChar2/Part43bCorrelationBit.lean)
+
+## Earlier results (v0.3.0) / 此前版本结果
 
 ### Correlations over monic polynomials
 
-Fix $K=\mathbb F_q$ of characteristic two and $k\ge 1$. For sufficiently large $n$, the normalized average of $\prod_{i=1}^k\mu(F+h_i)$ over all degree-$n$ monic $F$ has absolute value at most $\exp(-c_{q,k}\sqrt n)$. The bound is uniform over pairwise distinct shifts of degree less than $n$. Over $\mathbb F_2[T]$ it also holds after multiplication by any additive Walsh character. The proof uses mixed second moments for pairs of prime-divisor counts. [Untwisted theorem](lean/SuperPolyChar2/Part39xOddLeadingRows.lean) · [Walsh theorem](lean/SuperPolyChar2/Part39nUniformWalshSqrt.lean)
+Fix $K=\mathbb F_q$ of characteristic two and $k\ge 1$. For sufficiently large $n$, the normalized average of $\prod_{i=1}^k\mu(F+h_i)$ over all degree $n$ monic $F$ has absolute value at most $\exp(-c_{q,k}\sqrt n)$. The bound is uniform over pairwise distinct shifts of degree less than $n$. Over $\mathbb F_2[T]$ it also holds after multiplication by any additive Walsh character. The proof uses mixed second moments for pairs of prime-divisor counts. [Untwisted theorem](lean/SuperPolyChar2/Part39xOddLeadingRows.lean) · [Walsh theorem](lean/SuperPolyChar2/Part39nUniformWalshSqrt.lean)
 
 Over $\mathbb F_2[T]$, there are related bounds for fixed-order Gowers norms, for the error in the single-Möbius BDH variance formula, and for Walsh coefficients of the Liouville function. See `Part39k.sqrt_gowers`, `Part39k.sqrt_bdh_single`, and `Part38b.sqrt_liouville_walsh`.
 
@@ -18,11 +28,9 @@ Over $\mathbb F_2[T]$, there are related bounds for fixed-order Gowers norms, fo
 
 Let $a,b$ range over monic polynomials of degrees $A,B$, respectively. The weights $\alpha(a),\beta(b)$ may be complex and have absolute value at most one.
 
-- Over $\mathbb F_2[T]$, for each fixed nonzero $h$, sufficiently large $A$, and $B\le A/2000$, the normalized average of $\alpha(a)\beta(b)\mu(ab+h)$ satisfies
-  $$|\mathrm{avg}|^2 \le 80\exp(-c_h\sqrt A)+16\cdot 2^{-B}.$$
+- Over $\mathbb F_2[T]$, for each fixed nonzero $h$, sufficiently large $A$, and $B\le A/2000$, the normalized average of $\alpha(a)\beta(b)\mu(ab+h)$ satisfies $|\mathrm{avg}|^2 \le 80\exp(-c_h\sqrt A)+16\cdot 2^{-B}$.
   For $h=1$, the normalized averages tend to zero as $B$ tends to infinity in the ranges $B\le A/1000$ for Möbius and $B\le A/4000$ for Liouville (`Part39s`, `Part39w`). [Fixed-shift theorem](lean/SuperPolyChar2/Part39tFixedShiftTypeII.lean)
-- Over each fixed $\mathbb F_q[T]$ of characteristic two, take $f=\mu$ or $\lambda$. For sufficiently large $A$, $B\le A/[80000(3(q+1)+1)]$, and any nonzero $h$ of degree at most $A+B+1$, the absolute normalized average for $f(ab+h)$ is bounded by
-  $$C_q\big(q^{-B/2}+\exp(-c_q\sqrt A)\big).$$
+- Over each fixed $\mathbb F_q[T]$ of characteristic two, take $f=\mu$ or $\lambda$. For sufficiently large $A$, $B\le A/[80000(3(q+1)+1)]$, and any nonzero $h$ of degree at most $A+B+1$, the absolute normalized average for $f(ab+h)$ is bounded by $C_q\big(q^{-B/2}+\exp(-c_q\sqrt A)\big)$.
   For monic $h$ of degree exactly $A+B+1$, `Part40d` gives coefficient $1$ on $q^{-B/2}$. [General-shift theorems](lean/SuperPolyChar2/Part40fChangeVariable.lean)
 
 ### Averages over products of irreducibles
@@ -44,9 +52,9 @@ Here $P,Q$ range over monic irreducibles of degrees $A,B$. The sums are divided 
 
 ## Module index and axiom checks / 模块与公理检查
 
-[`AxiomsCheck.lean`](lean/SuperPolyChar2/AxiomsCheck.lean) lists 106 declarations and uses `#print axioms` to report their dependencies. The expected axioms are `propext`, `Classical.choice`, and `Quot.sound`.
+[`AxiomsCheck.lean`](lean/SuperPolyChar2/AxiomsCheck.lean) audits all 314 listed declarations across 301 proof modules (`Part32`–`Part44` and `FrobRankNullityObstruction`, 78,757 lines of Lean 4, 43 Python verification scripts). It uses `#print axioms` to report their dependencies. The expected axioms are `propext`, `Classical.choice`, and `Quot.sound`.
 
-| Suite | Modules | Declarations checked | Summary |
+| Suite in v0.4.0 | Modules | Declarations checked | Summary |
 |---|---|---:|---|
 | **Part32** (`Part32a`–`Part32d2`) | 10 | 4 | Arbitrary-poly $O((\ln n)^d/n^d)$ & super-poly $\exp(-c(\ln n)(\ln\ln n))$ ($c < 1/\ln 2$) Möbius Chowla over $\mathbb{F}_2[T]$ & $\mathbb{F}_{2^r}[T]$ |
 | **FrobObstruction** (`FrobRankNullityObstruction`) | 1 | 3 | Exact Frobenius rank–nullity degree-gap obstruction & pointwise Chen–Möbius identity over $\mathbb{F}_2[T]$ & $\mathbb{F}_{2^r}[T]$ |
@@ -58,6 +66,10 @@ Here $P,Q$ range over monic irreducibles of degrees $A,B$. The sums are divided 
 | **Part38** (`Part38a`–`Part38c`) | 3 | 9 | Logarithmic-depth upper bounds at $c = 1/\ln 2$ across $\mu,\lambda$, Walsh families + $\exp(-c\sqrt{n})$ single $\lambda$ Walsh + multi-axis obstruction theorems |
 | **Part39** (`Part39a`–`Part39y`) | 34 | 23 | Moving-shift Möbius correlations over fixed characteristic-two fields. Walsh, Gowers and BDH error estimates at $q=2$. Fixed-shift bilinear sums and semiprime averages. |
 | **Part40** (`Part40a`–`Part40f`) | 8 | 5 | Moving shifts ($\deg h \le A+B+1$, incl. degree-drop & non-monic) positive linear-bandwidth complex Type II ($\mu,\lambda$) over every $\mathbb{F}_{2^r}[T]$, with diagonal coefficient $1$ for monic $\deg N = A+B+1$ |
+| **Part41** (`Part41a`–`Part41p`) | 29 | 49 | Exponential $q^{-\delta_k n}$ moving-shift $\mu$ and $\lambda$ correlations and additive Walsh bounds over every $\mathbb{F}_{2^r}[T]$, explicit exponents for $k = 1,\dots,4$, and exponential Gowers / BDH transfers |
+| **Part42** (`Part42aa2`–`Part42z`) | 102 | 77 | Frobenius prime large sieve, wide and narrow signed-witness Gram bounds, quarter-band $B \le (1/4-\varepsilon)n$ Type II bounds and signed prime-pair averages |
+| **Part43** (`Part43a`–`Part43g`) | 29 | 22 | Mod-$8$ binary shift-$1$ correlation congruence, $2$-adic valuation density $3/\pi^2$, nonrationality of correlation series, almost-prime averages, and full-height prime-shift exponential bounds |
+| **Part44** (`Part44a`–`Part44z`) | 45 | 60 | Optimized Walsh schedules ($\delta_1 < 1/74$, $\delta_2 < 1/4114$), general-field $\mathbb{F}_{2^r}[T]$ quarter-band $B \le (1/4-\varepsilon)n$ complex Type II and prime-pair decay, and balanced-range shift-averaged adaptive bounds |
 
 ---
 
@@ -72,7 +84,7 @@ Here $P,Q$ range over monic irreducibles of degrees $A,B$. The sums are divided 
 │   ├── lean-toolchain                          # leanprover/lean4:v4.36.0
 │   ├── lakefile.toml                           # depends on mathlib4 + Char2Chowla (subDir = "lean")
 │   ├── lake-manifest.json
-│   ├── SuperPolyChar2.lean                     # root aggregator (96 proof modules)
+│   ├── SuperPolyChar2.lean                     # root aggregator (301 proof modules)
 │   └── SuperPolyChar2/
 │       ├── Part32a..Part32d2 (10 files)        # d-axis super-polynomial Mobius Chowla
 │       ├── FrobRankNullityObstruction.lean     # Frobenius rank-nullity obstruction & Chen-Mobius
@@ -84,13 +96,13 @@ Here $P,Q$ range over monic irreducibles of degrees $A,B$. The sums are divided 
 │       ├── Part38a..Part38c (3 files)          # logarithmic depth at c = 1/ln 2 & multi-axis obstructions
 │       ├── Part39a..Part39y (34 files)         # pairwise witness variance exp(-c sqrt(n)) & linear Type II
 │       ├── Part40a..Part40f (8 files)          # full moving-shift linear complex Type II over every F_{2^r}[T]
-│       └── AxiomsCheck.lean                    # `#print axioms` audit on all 106 listed declarations
+│       ├── Part41a..Part41p (29 files)         # exponential q^{-delta_k n} moving-shift Chowla, Walsh & Liouville
+│       ├── Part42aa2..Part42z (102 files)      # Frobenius prime large sieve, witness Gram & quarter-band Type II
+│       ├── Part43a..Part43g (29 files)         # mod-8 binary correlation congruence, 2-adic density & prime shifts
+│       ├── Part44a..Part44z (45 files)         # optimized Walsh schedules, F_{2^r} quarter-band Type II & balanced range
+│       └── AxiomsCheck.lean                    # `#print axioms` audit on all 314 listed declarations
 └── python/
-    ├── verify_frontier_4a_v2.py                # 7 groups of finite checks for super-poly Mobius Chowla
-    ├── verify_frontier_4b_v2.py                # 4 groups of finite checks for obstructions and semiprime averages
-    ├── verify_frontier_5a.py                   # verification suite for Part34/Part35 (Liouville, moving-shift, Gowers, BDH)
-    ├── verify_frontier_5b_v2.py                # 6 groups of finite checks for Part36 & patched Weil-1948 Type I notes
-    └── verify_prime_factor_witnesses.py        # exact CRT rank & 2^20 mixed-moment checks for pairwise witness variance
+    └── verify_*.py (43 files)                  # finite-field verification suites across Part32–Part44
 ```
 
 ---
@@ -112,14 +124,15 @@ Lake treats build warnings as errors with `--wfail`. The second Lean command pri
 
 ### 2. Python Verification Suites
 
-Requires Python 3.10+ (tested with Python 3.14, standard library only):
+The finite checks use Python 3.14. Some of the array-based checks require NumPy. From the repository root, run the suites in PowerShell with the following commands.
 
-```bash
-python python/verify_frontier_4a_v2.py
-python python/verify_frontier_4b_v2.py
-python python/verify_frontier_5a.py
-python python/verify_frontier_5b_v2.py
-python python/verify_prime_factor_witnesses.py
+```powershell
+Get-ChildItem -LiteralPath python -Filter 'verify_*.py' | Sort-Object Name | ForEach-Object {
+    py -3.14 -B $_.FullName
+    if ($LASTEXITCODE -ne 0) {
+        throw "Verification failed in $($_.Name)"
+    }
+}
 ```
 
 The scripts test identities, counts, and inequalities on the inputs specified in each file.
