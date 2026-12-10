@@ -2,63 +2,57 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25012626.svg)](https://doi.org/10.5281/zenodo.25012626)
 
-**Elementary Super-Polynomial Chowla–Liouville–Sarnak–Gowers–BDH Cancellation and Fixed $q=2$ Sublinear Type II / Binary-Goldbach Möbius Cancellation over $\mathbb{F}_{2^r}[T]$ (Lean 4.36 Formalization & Python Verification)**
+**Elementary Sub-Exponential ($\exp(-c\sqrt{n})$) Chowla–Walsh–Gowers–BDH Cancellation and Fixed $q=2$ / $\mathbb{F}_{2^r}[T]$ Positive Linear-Bandwidth Complex Type II & Binary-Goldbach Semiprime Cancellation (Lean 4.36 Formalization & Python Verification)**
 
-**特征 2 有限域 $\mathbb{F}_{2^r}[T]$ 上初等超多项式 Chowla–Liouville–Sarnak–Gowers–BDH 抵消与固定 $q=2$ 次线性 Type II / 二元哥德巴赫莫比乌斯抵消（Lean 4.36 形式化与 Python 验证）**
+**特征 2 有限域 $\mathbb{F}_{2^r}[T]$ 上初等亚指数（$\exp(-c\sqrt{n})$）Chowla–Walsh–Gowers–BDH 抵消与固定 $q=2$ 正线性带宽复权 Type II / 二元哥德巴赫半素数抵消（Lean 4.36 形式化与 Python 验证）**
 
 ---
 
-## Overview / 概述
+## Overview / 概述 (`v0.3.0`)
 
-This standalone repository provides a kernel-verified **Lean 4.36.0** formalization (`SuperPolyChar2`, **38 proof modules**, **38,654 lines**, **627 theorems/lemmas**, **60 headline theorems audited via `#print axioms`**, 0 `sorry`/0 `admit`/0 custom axioms) together with four independent **Python** verification suites, proving unconditional (zero Weil Riemann Hypothesis) theorems over every finite field $K = \mathbb{F}_{2^r}$ of characteristic $2$ — and explicitly at the fixed smallest modulus $q = 2$ ($\mathbb{F}_2[T]$):
+This standalone repository provides a kernel-verified **Lean 4.36.0** formalization (`SuperPolyChar2`, **96 proof modules**, **52,809 lines**, **1,088 theorems/lemmas**, **106 headline theorems audited via `#print axioms`**, 0 `sorry`/0 `admit`/0 custom axioms) together with five independent **Python** verification suites, proving unconditional (zero Weil Riemann Hypothesis) theorems over every finite field $K = \mathbb{F}_{2^r}$ of characteristic $2$ — and explicitly at the fixed smallest modulus $q = 2$ ($\mathbb{F}_2[T]$).
 
-本独立仓库提供经过 Lean 4.36.0 内核验证的形式化证明库（`SuperPolyChar2`，共 **38 个证明模块**、**38,654 行**、**627 条定理/引理**、**60 条核心定理经 `#print axioms` 全检**，零 `sorry`/零 `admit`/零自定义公理）及四套独立 Python 验证脚本，针对任意特征 2 有限域 $K = \mathbb{F}_{2^r}$（特别是固定最小域 $q = 2$ 即 $\mathbb{F}_2[T]$）无条件（不依赖 Weil 黎曼猜想）建立以下六组主要结果：
+本独立仓库提供经过 Lean 4.36.0 内核验证的形式化证明库（`SuperPolyChar2`，共 **96 个证明模块**、**52,809 行**、**1,088 条定理/引理**、**106 条核心定理经 `#print axioms` 全检**，零 `sorry`/零 `admit`/零自定义公理）及五套独立 Python 验证脚本，针对任意特征 2 有限域 $K = \mathbb{F}_{2^r}$（特别是固定最小域 $q = 2$ 即 $\mathbb{F}_2[T]$）无条件（不依赖 Weil 黎曼猜想）建立以下核心结果：
 
-1. **Unconditional Arbitrary-Polynomial & Super-Polynomial Möbius Chowla Cancellation** (`Part32a`–`Part32d2`):
-   - For every $k \ge 1$, every injective tuple $h : \mathrm{Fin}(k) \to K[T]$, and every $d \ge 1$,
+---
+
+## Headline Breakthroughs (`v0.3.0`: `Part37`–`Part40`) / 核心新突破
+
+1. **Positive Linear-Bandwidth Complex-Weighted Bilinear Type II Cancellation** (`Part39s`–`Part39t`, `Part39w`, `Part40d`, `Part40f`):
+   - **Fixed shifts over $\mathbb{F}_2[T]$** (`Part39t.complexBilinearMu_fixed_linear_bound`): for every fixed $h \neq 0$, all sufficiently large $A$, every $B \le \lfloor A/2000 \rfloor$ (giving a fixed positive proportion $B = \lfloor n/2001 \rfloor$ at total degree $n = A + B$), and arbitrary $1$-bounded complex weights $\alpha, \beta$,
      ```math
-     |\mathcal{C}_{K,h}(n)| \le C \frac{(\ln n)^d}{n^d} \quad (n \ge 2).
+     \left|2^{-(A+B)} \sum_{a \in \mathcal{M}_A, b \in \mathcal{M}_B} \alpha(a)\beta(b) \mu(ab + h)\right|^2 \le 80 \exp(-c_h \sqrt{A}) + 16 \cdot 2^{-B}.
      ```
-   - Optimizing the axis dimension $d = d(n)$ yields super-polynomial decay for every $c < 1/\ln 2 \approx 1.442695$:
-     ```math
-     |\mathcal{C}_{K,h}(n)| \le C \exp\bigl(-c (\ln n)(\ln \ln n)\bigr) \quad (n \ge 3).
-     ```
-2. **Unconditional Arbitrary-Polynomial & Super-Polynomial Liouville $\lambda$-Chowla, Single $\lambda$ Walsh $L^\infty$ & $U^2$** (`Part34a1`–`Part34c`):
-   - For every $k \ge 1$, injective $h : \mathrm{Fin}(k) \to K[T]$, every $d \ge 1$, and every $c < 1/\ln 2$,
-     ```math
-     |\mathcal{C}^\lambda_{K,h}(n)| \le C \frac{(\ln n)^d}{n^d} \quad (n \ge 2), \qquad |\mathcal{C}^\lambda_{K,h}(n)| \le C' \exp\bigl(-c (\ln n)(\ln \ln n)\bigr) \quad (n \ge 3),
-     ```
-     together with single-Liouville super-polynomial Walsh $L^\infty$ ($c < 1/\ln 2$) and Gowers $U^2$ ($c < 1/(2\ln 2)$).
-3. **Uniform Moving-Shift Super-Polynomial Walsh $L^\infty$, All-Order Gowers $U^s$, All-Degree ANF Sarnak, Generalized von Neumann & Level-1 BDH** (`Part35a1`–`Part35c`):
-   - Completely uniform over all injective moving shifts $\deg h_i < n$ and all additive phases $\gamma : K[T] \to \mathbb{F}_2$:
-     - **Walsh $L^\infty$**: $\le C \exp(-c (\ln n)(\ln\ln n))$ for every $c < 1/\ln 2$ (and $O(n^{-A})$ for all $A \ge 1$);
-     - **All-order Gowers $U^s$ ($s \ge 2$)**: $\le C \exp(-c (\ln n)(\ln\ln n))$ for every $c < 1/(2^{s-1}\ln 2)$;
-     - **All-degree $D \ge 1$ ANF / polynomial-phase Sarnak**: $\le C \exp(-c (\ln n)(\ln\ln n))$ for every $c < 1/(2^{D-1}\ln 2)$ via direct $(D-1)$-step Weyl differencing;
-     - **Finite-complexity Generalized von Neumann ($\mathbb{F}_2[T]$, complexity $s \ge 1$)**: $\le C \exp(-c (\ln n)(\ln\ln n))$ for every $c < 1/(2^s\ln 2)$;
-     - **Level-1 BDH Variance ($1 \le D < n$)**: $\mathrm{bdhVariance}_K(h, n, D) \le (1 + L^2) q^{D - n} + C \exp(-c (\ln n)(\ln\ln n))$ for every $c < 1/\ln 2$, with exact asymptotic $(1 + o(1))(1 - q^{-1}) q^{D - n}$ for $L = 1$ down to $n - D \le \frac{c_0}{\ln q}(\ln n)(\ln\ln n)$.
-4. **Exact Frobenius Obstructions: Rank–Nullity Degree Gap, Chen–Möbius Identity & $K[T]/(P^2)$ Conductor-Squared Barrier** (`FrobRankNullityObstruction`, `Part36a`):
-   - Sharp rank–nullity obstruction showing why any $a$-independent linear multiplier $\Lambda \in K[T] \setminus \lbrace 0 \rbrace$ applied to $a \cdot b + h$ either has trivial Frobenius-freezing kernel ($\dim_K W = 0$) or incurs an exact degree gap
-     ```math
-     \deg\bigl(\mathrm{split}_1(\Lambda(ab+h))\bigr) + 1 \ge \dim_K W + (\deg b - \deg R_b),
-     ```
-     together with the exact pointwise Chen–Möbius identity and exact characteristic-2 Frobenius-freezing identities $\lambda(ba+h) = \lambda(b)\lambda(b^2a+bh)$ and $\mu(ba+h) = \mu(S_b)\mu(c_b^2 a + S_b h)$.
-   - **$K[T]/(P^2)$ Conductor-Squared Barrier**: proves that the local Stickelberger–Berlekamp–Dalén phase $\Phi_P$ is strictly non-periodic modulo $P$ and has exact 2D Fourier RMS $\sqrt{1 - q^{-d}} \cdot q^d$ on $K[T]/(P^2)$, together with the $[1/3, 1/2]$ subset-sum partition lemma for Heath-Brown $k=3$ reduction.
-5. **Unconditional Sublinear $B = o(n)$ General Bilinear Type II Cancellation for Both $\mu$ and $\lambda$** (`Part36b1a`–`Part36b`):
-   - For arbitrary $1$-bounded weights $|\alpha(a)|, |\beta(b)| \le 1$, both $f \in \lbrace \mu_K, \lambda_K \rbrace$, fixed shifts and uniform moving $N \in \mathcal{M}_n(K)$, and every $\varepsilon > 0$:
-     ```math
-     \left|\frac{1}{q^A q^B} \sum_{a \in \mathcal{M}_A} \sum_{b \in \mathcal{M}_B} \alpha(a)\beta(b) f(ab + N)\right| \le C_{K,\varepsilon} \left(q^{-(1/2-\varepsilon)B} + \frac{B + \ln n}{n}\right) \to 0 \qquad (B \to \infty,\; B = o(n)).
-     ```
-6. **Unconditional Fixed $q=2$ & General $\mathbb{F}_{2^r}[T]$ Shifted-Semiprime Chowla and Uniform Binary-Goldbach Cancellation ($\mu$ and $\lambda$)** (`Part33a`–`Part33c`, `Part36c`):
-   - **Shifted-Semiprime Chowla ($\mu$ and $\lambda$)**: for every $k \ge 1$, $B \ge 2$, $A \ge 100 k^2 B$, and pairwise distinct nonzero shifts $h_1,\dots,h_k \in K[T]$ of degree $< B$,
-     ```math
-     \left|\frac{1}{I_q(A) I_q(B)} \sum_{P \in \mathcal{I}_A} \sum_{Q \in \mathcal{I}_B} \prod_{i=1}^k f(PQ + h_i)\right| \le C \left(\sqrt{\frac{(A+B)B}{q^B}} + \frac{B + \ln(A+B)}{\sqrt{A+B}}\right),
-     ```
-     plus the zero-shift stripping corollary at $q = 2$ (`cor_q2_strip_zero_shift`).
-   - **Uniform Binary-Goldbach Cancellation ($\mu$ and $\lambda$)**: for all $n \ge 4$, $B \ge 2$ with $100B \le n - 1 - B$, and **uniformly over every** monic $N \in \mathcal{M}_n(K)$ (in particular over $\mathbb{F}_2[T]$),
-     ```math
-     \left|\frac{1}{I_q(n-1-B) I_q(B)} \sum_{P \in \mathcal{I}_{n-1-B}} \sum_{Q \in \mathcal{I}_B} f(N + PQ)\right| \le C \left(\sqrt{\frac{nB}{q^B}} + \frac{B + \ln n}{\sqrt{n}}\right),
-     ```
-     which is $o(1)$ uniformly in $N$ whenever $3 \log_q n \le B(n) = o(\sqrt{n})$.
+     For $h = 1$, `Part39s.complexBilinearMuOne_linear_F2` widens the bandwidth to $B \le A/1000$, and `Part39w.complex_bilinear_liouville_one_linear_F2` gives uniform complex-weighted Liouville $\lambda$ cancellation up to $B \le A/4000$.
+   - **Full moving-shift range over every fixed $\mathbb{F}_{2^r}[T]$** (`Part40f.full_mobius_typeII`, `Part40f.full_liouville_typeII`): for both $f \in \lbrace \mu_K, \lambda_K \rbrace$, every nonzero shift $h$ with $\deg h \le A + B + 1$ (including $\deg h = A + B$ leading-term cancellation and non-monic degree $(A+B+1)$ shifts), arbitrary $1$-bounded complex weights, and $B \le A / [80000 (3(q+1)+1)]$, the normalized sum is bounded by $C_q (q^{-B/2} + \exp(-c_q \sqrt{A}))$ (with zero $\varepsilon$ loss on the diagonal exponent $1/2$). In the monic $\deg N = A + B + 1$ specialization (`Part40d.moving_mobius_typeII`, `Part40d.moving_liouville_typeII`), the diagonal term carries bare coefficient $1$.
+
+2. **Square-Root Exponential Decay $\exp(-c_k \sqrt{n})$ via Pairwise Witness Variance** (`Part39a`–`Part39n`, `Part39x`, `Part38b`):
+   - By counting medium-degree prime divisors on each axis and exploiting exact pairwise ($2$-axis) CRT mixed second moments without iterated outer Cauchy–Schwarz:
+     - **Over $\mathbb{F}_2[T]$** (`Part39h.chowla_sqrt_F2`, `Part39n.moving_walsh_sqrt_F2`): for every fixed $k \ge 1$, all sufficiently large $n$, all pairwise distinct shifts $h_1,\dots,h_k$ with $\deg h_i < n$, and all additive Walsh characters $\psi$,
+       ```math
+       \left|2^{-n} \sum_{F \in \mathcal{M}_n} \psi(F) \prod_{i=1}^k \mu(F + h_i)\right| \le \exp(-c_k \sqrt{n}),
+       ```
+       extending to $\exp(-c\sqrt{n})$ bounds over $\mathbb{F}_2[T]$ for Gowers $U^s$ (`Part39k.sqrt_gowers`), Level-1 BDH single $\mu$ variance (`Part39k.sqrt_bdh_single`), and single-Liouville Walsh (`Part38b.sqrt_liouville_walsh`).
+     - **Over every fixed characteristic-2 finite field $\mathbb{F}_{2^r}[T]$** (`Part39x.fullSpaceCorrK_uniform_moving_sqrt`): the untwisted uniform moving-shift $k$-point Möbius correlation obeys $|\mathcal{C}_{K,h}(n)| \le \exp(-c_{K,k} \sqrt{n})$ for all sufficiently large $n$.
+
+3. **Positive Linear-Bandwidth Shifted Semiprimes, Moving Binary-Goldbach Semiprimes & $r$-Almost Primes** (`Part37f`–`Part37m`, `Part39r`, `Part39v`, `Part39x`, `Part39y`):
+   - **Shifted semiprimes**: normalized by $I_q(A) I_q(B)$, $\mu(PQ+1)$ over $\mathbb{F}_2[T]$ achieves $\le \sqrt{6/A}$ on $A^3 \le 2^B, B \le A/1000$ and $\le \exp(-v\sqrt{A})$ on $\sqrt{A} \le B \le A/1000$ (`Part39r`); multi-point shifted semiprimes over every $\mathbb{F}_{2^r}[T]$ reach positive linear bandwidth for both $\mu$ and $\lambda$ (`Part37f`, `Part37i`).
+   - **Uniform moving-target binary Goldbach semiprimes** (`Part39v.movingPrimePair_sqrt_to_linear`, `Part39x.movingLiouvillePrimePair_sqrt_to_linear`): uniformly over every monic $N$ of degree $A + B + 1$, both $\mu(N + PQ)$ and $\lambda(N + PQ)$ achieve positive linear bandwidth ($B \le A/100000$ for $\mu$ and $B \le A/400000$ for $\lambda$ at $q = 2$) with $\exp(-v\sqrt{A})$ decay on $\sqrt{A} \le B \le \theta A$.
+   - **$r$-Almost primes** (`Part37j`, `Part37m`): fixed and moving-target linear-bandwidth cancellation for $\mu$ and $\lambda$ on products of $r$ primes.
+   - *(Honest boundary: the single-prime sum $\sum_{P \in \mathcal{I}_n} \mu(P + h)$ still requires balanced Type II control across $[n/3, n/2]$ and remains open.)*
+
+4. **Critical Boundary $c = 1/\ln 2$ & Multi-Axis Obstructions** (`Part38a`–`Part38c`, `Part39k`):
+   - Attains the exact critical boundary $-\frac{1}{\ln 2}(\ln n)(\ln\ln n) + \frac{1}{\ln 2}(\ln n)(\ln\ln\ln n) + O(\ln n)$ across all `Part32`/`Part34`/`Part35` families (with exact root-extraction losses $2^{-(s-1)}$, $2^{-(D-1)}$, $2^{-s}$), paired with rigorous multi-axis obstruction theorems (`Part38c`).
+
+---
+
+## Foundation Suite (`v0.1.0`–`v0.2.0`: `Part32`–`Part36` & `FrobRankNullityObstruction`) / 基础体系
+
+1. **Arbitrary-Polynomial & Super-Polynomial Möbius Chowla** (`Part32a`–`Part32d2`): $|\mathcal{C}_{K,h}(n)| \le C (\ln n)^d / n^d$ ($\forall d \ge 1$) and $\le C \exp(-c (\ln n)(\ln \ln n))$ ($\forall c < 1/\ln 2$) over every $\mathbb{F}_{2^r}[T]$.
+2. **Arbitrary-Polynomial & Super-Polynomial Liouville $\lambda$-Chowla, Single $\lambda$ Walsh $L^\infty$ & $U^2$** (`Part34a1`–`Part34c`): matching $O((\ln n)^d / n^d)$ and $\exp(-c (\ln n)(\ln \ln n))$ ($c < 1/\ln 2$) bounds for $\lambda$-Chowla, single $\lambda$ Walsh ($c < 1/\ln 2$), and $U^2$ ($c < 1/(2\ln 2)$).
+3. **Uniform Moving-Shift Super-Polynomial Walsh $L^\infty$, All-Order Gowers $U^s$, ANF Sarnak, GvN & Level-1 BDH** (`Part35a1`–`Part35c`): uniform over all injective $\deg h_i < n$ and all $\gamma : K[T] \to \mathbb{F}_2$, with exact single $\mu$ BDH relative asymptotic down to $n - D \le \frac{c_0}{\ln q}(\ln n)(\ln\ln n)$.
+4. **Exact Frobenius Obstructions & $K[T]/(P^2)$ Conductor-Squared Barrier** (`FrobRankNullityObstruction`, `Part36a`): sharp rank–nullity degree gap $\deg(\mathrm{split}_1(\Lambda(ab+h))) + 1 \ge \dim_K W + (\deg b - \deg R_b)$, pointwise Chen–Möbius identity, exact Frobenius-freezing identities for $\lambda$ and $\mu$, strict non-periodicity mod $P$ & exact 2D DFT RMS $\sqrt{1 - q^{-d}} q^d$ on $K[T]/(P^2)$, and the $[1/3, 1/2]$ subset-sum partition lemma.
+5. **Sublinear $B = o(n)$ General Type II & Semiprime / Binary-Goldbach Baseline** (`Part33a`–`Part33c`, `Part36b`–`Part36c`): zero-Weil-RH general Type II on all sublinear $B = o(n)$ and shifted-semiprime / uniform binary-Goldbach cancellation for $\mu$ and $\lambda$.
 
 ---
 
@@ -71,9 +65,9 @@ This repository depends on the `Char2Chowla` Lean 4.36 library from Part I and s
 
 ---
 
-## Verified Headline Theorems / 核心内核验证定理（60 条）
+## Verified Headline Theorems / 核心内核验证定理（106 条）
 
-All **60 headline theorems** are audited in `lean/SuperPolyChar2/AxiomsCheck.lean` via `#print axioms`, depending strictly on Lean's three standard axioms `[propext, Classical.choice, Quot.sound]`:
+All **106 headline theorems** are audited in `lean/SuperPolyChar2/AxiomsCheck.lean` via `#print axioms`, depending strictly on Lean's three standard axioms `[propext, Classical.choice, Quot.sound]`:
 
 | Suite | Modules | Audited Theorems | Summary |
 |---|---|---:|---|
@@ -83,6 +77,10 @@ All **60 headline theorems** are audited in `lean/SuperPolyChar2/AxiomsCheck.lea
 | **Part34** (`Part34a1`–`Part34c`) | 10 | 10 | Arbitrary-poly & super-poly Liouville $\lambda$-Chowla ($c < 1/\ln 2$), single $\lambda$ Walsh $L^\infty$ ($c < 1/\ln 2$) & $U^2$ ($c < 1/(2\ln 2)$) |
 | **Part35** (`Part35a1`–`Part35c`) | 5 | 22 | Uniform moving-shift Walsh $L^\infty$, all-order Gowers $U^s$, all-degree ANF Sarnak, GvN & Level-1 BDH variance/asymptotics |
 | **Part36** (`Part36a`–`Part36c`) | 8 | 16 | Frobenius-freezing identities, $K[T]/(P^2)$ conductor-squared barrier, $[1/3,1/2]$ subset-sum, sublinear $B=o(n)$ general Type II ($\mu,\lambda$, uniform $N$) & semiprime/Goldbach Liouville $\lambda$ |
+| **Part37** (`Part37a`–`Part37m`) | 13 | 9 | Zero-rare-pairs axes, linear-bandwidth multi-point shifted semiprimes ($\mu,\lambda$ over $\mathbb{F}_{2^r}[T]$) & fixed/moving $r$-almost primes |
+| **Part38** (`Part38a`–`Part38c`) | 3 | 9 | Exact critical boundary $c = 1/\ln 2$ across $\mu,\lambda$, Walsh families + $\exp(-c\sqrt{n})$ single $\lambda$ Walsh + multi-axis obstruction theorems |
+| **Part39** (`Part39a`–`Part39y`) | 34 | 23 | Pairwise witness variance $\exp(-c\sqrt{n})$ Chowla/Walsh/Gowers/BDH (over $\mathbb{F}_2[T]$ & untwisted $\mathbb{F}_{2^r}[T]$), linear-bandwidth fixed-shift complex Type II ($\mu,\lambda$), moving semiprimes & super-poly windows |
+| **Part40** (`Part40a`–`Part40f`) | 8 | 5 | Full-range ($\deg h \le A+B+1$, incl. degree-drop & non-monic) positive linear-bandwidth complex Type II ($\mu,\lambda$) over every $\mathbb{F}_{2^r}[T]$, with bare diagonal coefficient $1$ for monic $\deg N = A+B+1$ |
 
 ---
 
@@ -97,7 +95,7 @@ All **60 headline theorems** are audited in `lean/SuperPolyChar2/AxiomsCheck.lea
 │   ├── lean-toolchain                          # leanprover/lean4:v4.36.0
 │   ├── lakefile.toml                           # depends on mathlib4 + Char2Chowla (subDir = "lean")
 │   ├── lake-manifest.json
-│   ├── SuperPolyChar2.lean                     # root aggregator (38 proof modules)
+│   ├── SuperPolyChar2.lean                     # root aggregator (96 proof modules)
 │   └── SuperPolyChar2/
 │       ├── Part32a..Part32d2 (10 files)        # d-axis super-polynomial Mobius Chowla
 │       ├── FrobRankNullityObstruction.lean     # Frobenius rank-nullity obstruction & Chen-Mobius
@@ -105,12 +103,17 @@ All **60 headline theorems** are audited in `lean/SuperPolyChar2/AxiomsCheck.lea
 │       ├── Part34a1..Part34c (10 files)        # dilated square-reduction & super-poly Liouville lambda
 │       ├── Part35a1..Part35c (5 files)         # uniform moving-shift Walsh, Gowers U^s, ANF, GvN & BDH
 │       ├── Part36a..Part36c (8 files)          # K[T]/(P^2) barrier, sublinear Type II & semiprime Liouville
-│       └── AxiomsCheck.lean                    # `#print axioms` audit on all 60 headline theorems
+│       ├── Part37a..Part37m (13 files)         # zero-rare-pairs, linear semiprimes & r-almost primes
+│       ├── Part38a..Part38c (3 files)          # exact c = 1/ln 2 critical boundary & multi-axis obstructions
+│       ├── Part39a..Part39y (34 files)         # pairwise witness variance exp(-c sqrt(n)) & linear Type II
+│       ├── Part40a..Part40f (8 files)          # full moving-shift linear complex Type II over every F_{2^r}[T]
+│       └── AxiomsCheck.lean                    # `#print axioms` audit on all 106 headline theorems
 └── python/
     ├── verify_frontier_4a_v2.py                # 7 independent verification suites for super-poly Mobius Chowla
     ├── verify_frontier_4b_v2.py                # 4 independent verification suites for obstruction & semiprime/Goldbach
     ├── verify_frontier_5a.py                   # verification suite for Part34/Part35 (Liouville, moving-shift, Gowers, BDH)
-    └── verify_frontier_5b_v2.py                # 6 independent verification suites for Part36 & patched Weil-1948 Type I notes
+    ├── verify_frontier_5b_v2.py                # 6 independent verification suites for Part36 & patched Weil-1948 Type I notes
+    └── verify_prime_factor_witnesses.py        # exact CRT rank & 2^20 mixed-moment checks for pairwise witness variance
 ```
 
 ---
@@ -128,7 +131,7 @@ lake --wfail build SuperPolyChar2 AxiomsCheck
 lake env lean SuperPolyChar2/AxiomsCheck.lean
 ```
 
-The `--wfail` flag enforces zero warnings across the entire 38-module build, and `AxiomsCheck.lean` prints the exact axiom list for each of the 60 headline theorems (verified to be strictly `[propext, Classical.choice, Quot.sound]`).
+The `--wfail` flag enforces zero warnings across the entire 96-module build, and `AxiomsCheck.lean` prints the exact axiom list for each of the 106 headline theorems (verified to be strictly `[propext, Classical.choice, Quot.sound]`).
 
 ### 2. Python Verification Suites
 
@@ -139,9 +142,10 @@ python python/verify_frontier_4a_v2.py
 python python/verify_frontier_4b_v2.py
 python python/verify_frontier_5a.py
 python python/verify_frontier_5b_v2.py
+python python/verify_prime_factor_witnesses.py
 ```
 
-All four scripts exit with code `0` and `0` failures.
+All five scripts exit with code `0` and `0` failures.
 
 ---
 

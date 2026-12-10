@@ -694,11 +694,43 @@ theorem density_monicDegK_apModQ_cross_gcd_le_coprime {m j₁ D_gcd : ℕ} (hj1 
 
 /-! ## Section 3: Step 1 & Step 2 General-Λ VdC Bounds with `g_r * c_r` Absorption & `d_r` Factors -/
 
+/-- Numerical inputs used in the general single-row VdC estimate. The analytic
+order and the cutoff exponent can be chosen independently of the two-axis parameters. -/
+structure GeneralRowParams (K : Type*) [Fintype K] (m order E_A : ℕ) where
+  j₀ : ℕ
+  κ₀ : ℕ
+  hstar : ℕ
+  j₁ : ℕ
+  D₀ : ℕ
+  D_gcd : ℕ
+  K_top : ℕ
+  hK_top : K_top = 2*κ₀+8
+  hj0_1 : 1 ≤ j₀
+  hfit : 400*(j₀+κ₀+hstar+j₁+10) ≤ m
+  hD0_def : D₀ = m/100
+  hDgcd_def : D_gcd = m/100
+  orderFit : vdcExpThreshold 8 order ≤ E_A
+  hW16_1 : ((2:ℝ)^(3*(8*1)+2)*(1:ℝ))^16 ≤ (qK K:ℝ)^j₀
+  hqj0 : (qK K:ℝ)^(-(j₀:ℤ)) ≤ (m:ℝ)^(-(E_A:ℤ))
+  hqmb16 : (qK K:ℝ)^(-(((m-K_top)/16:ℕ):ℤ)) ≤ (m:ℝ)^(-(E_A:ℤ))
+
+/-- Recover the original third-order row parameters. -/
+def GeneralRowParams.ofSemiprime {m : ℕ} (P : SemiprimeParamsK K 1 m) :
+    GeneralRowParams K m 3 (vdcExpThreshold 16 4) :=
+  { j₀ := P.j₀, κ₀ := P.κ₀, hstar := P.hstar, j₁ := P.j₁
+    D₀ := P.D₀, D_gcd := P.D_gcd, K_top := P.K_top, hK_top := P.hK_top
+    hj0_1 := P.hj0_1, hfit := P.hfit, hD0_def := P.hD0_def, hDgcd_def := P.hDgcd_def
+    hW16_1 := P.hW16_1, hqj0 := P.hqj0, hqmb16 := P.hqmb16
+    orderFit := by
+      unfold vdcExpThreshold
+      have hpow := Nat.pow_le_pow_right (by decide : 1 ≤ 2) (by decide : 3 * 8 + 1 ≤ 3 * 16 + 1)
+      omega }
+
 set_option maxHeartbeats 1600000 in
-/-- **Step 1 Good-Row General-Λ VdC Bound** with `g_r * c_r` absorption and `d_r = gcd(c_r, D_r)` factors. -/
-theorem good_row_step1_general_le {m B_max m₀ : ℕ} (_hm10k : 10000 ≤ m)
+/-- The row estimate at an arbitrary selected VdC order. -/
+theorem good_row_step1_general_le_pow {m B_max m₀ order E_A : ℕ} (_hm10k : 10000 ≤ m)
     (_hB1 : 1 ≤ B_max) (hB_le_m : 500 * B_max ≤ m) (hm₀ : m₀ = m ∨ m₀ = m + 1)
-    (P : SemiprimeParamsK K 1 m)
+    (P : GeneralRowParams K m order E_A)
     (gof cof bof' hof' Eof Dof dof cDof Dtilde : Bool → K[X])
     (hgm : ∀ r, (gof r).Monic) (hcm : ∀ r, (cof r).Monic)
     (hgc_deg : ∀ r, (gof r * cof r).natDegree ≤ B_max)
@@ -722,7 +754,7 @@ theorem good_row_step1_general_le {m B_max m₀ : ℕ} (_hm10k : 10000 ≤ m)
         ((if IsCoprime (gof r) (bof' r * ((val₀ a₀) ^ 2 + Polynomial.X * v₁ ^ 2) + hof' r) then (1 : ℤ) else 0) *
           muK ((cof r * val₀ a₀ + Eof r) ^ 2 + Polynomial.X * (cof r * v₁ + Dof r) ^ 2) : ℤ) : ℝ)| /
       (qK K : ℝ) ^ m₀ ≤
-      vdcPowConst 8 1 4 / (m : ℝ) ^ 3 := by
+      vdcPowConst 8 1 4 / (m : ℝ) ^ order := by
   have hqge1 : (1 : ℝ) ≤ (qK K : ℝ) := by linarith [qK_cast_ge_two (K := K)]
   have hfit_lin : 200 * (P.j₀ + P.κ₀ + P.hstar + P.j₁ + 10) ≤ m := by have := P.hfit; nlinarith
   have hc_deg : ∀ r, (cof r).natDegree ≤ B_max := fun r => by
@@ -902,11 +934,7 @@ theorem good_row_step1_general_le {m B_max m₀ : ℕ} (_hm10k : 10000 ≤ m)
       · rintro ⟨u, v, huv⟩
         exact ⟨u - v * q_d, v, by linear_combination huv + v * hqd⟩
     simp_rw [hiff]
-  have hE1_le : vdcExpThreshold 8 3 ≤ vdcExpThreshold 16 4 := by
-    unfold vdcExpThreshold
-    have hpow := Nat.pow_le_pow_right (by decide : 1 ≤ 2) (by decide : 3 * 8 + 1 ≤ 3 * 16 + 1)
-    omega
-  have hqmb16' : (qK K : ℝ) ^ (-((mBox₀ / 16 : ℕ) : ℤ)) ≤ (m : ℝ) ^ (-(vdcExpThreshold 16 4 : ℤ)) := by
+  have hqmb16' : (qK K : ℝ) ^ (-((mBox₀ / 16 : ℕ) : ℤ)) ≤ (m : ℝ) ^ (-(E_A : ℤ)) := by
     refine le_trans ?_ P.hqmb16
     rw [zpow_neg, zpow_neg, zpow_natCast, zpow_natCast]
     exact inv_anti₀ (by positivity) (pow_le_pow_right₀ hqge1 (Nat.div_le_div_right (by dsimp only [mBox₀]; omega)))
@@ -918,11 +946,11 @@ theorem good_row_step1_general_le {m B_max m₀ : ℕ} (_hm10k : 10000 ≤ m)
     dsimp only [mBox₀] at hR1_small ⊢; omega
   have hpack1 : (4 * 2 + 1) * (m - mBox₀ + P.j₀) ≤ m := by
     have hK := P.hK_top; dsimp only [mBox₀]; omega
-  have hvdc := subBox_genLam_prod_avg_le_pow (M_cnt := 2) (A := 3)
-    (E_A := vdcExpThreshold 16 4) (m := m) (mBox := mBox₀) (j₀ := P.j₀) (d_max := m + B_max)
+  have hvdc := subBox_genLam_prod_avg_le_pow (M_cnt := 2) (A := order)
+    (E_A := E_A) (m := m) (mBox := mBox₀) (j₀ := P.j₀) (d_max := m + B_max)
     (by omega) (by simp) (by omega) (by have := P.hK_top; dsimp only [mBox₀]; omega)
     P.hj0_1 (by have := P.hK_top; dsimp only [mBox₀]; omega)
-    (by omega) hE1_le hpack1
+    (by omega) P.orderFit hpack1
     (by simpa using P.hW16_1)
     P.hqj0 hqmb16' hR1m (by omega) (by omega) Mof Λof caffOf indOf hMm
     (fun r => by rw [hMd r]; exact (hV_deg_hi r).trans (by have := hc_deg r; omega))
@@ -964,6 +992,39 @@ theorem good_row_step1_general_le {m B_max m₀ : ℕ} (_hm10k : 10000 ≤ m)
         · exact (mem_irredSuppK_iff (hW_ne r)).mpr ⟨hPm, hPpr.irreducible, hpW⟩
       exact hgood_s r (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨p, hpW, hmid⟩))))))
   simpa using hvdc
+
+set_option maxHeartbeats 1600000 in
+/-- **Step 1 Good-Row General-Λ VdC Bound** with `g_r * c_r` absorption and `d_r = gcd(c_r, D_r)` factors. -/
+theorem good_row_step1_general_le {m B_max m₀ : ℕ} (_hm10k : 10000 ≤ m)
+    (_hB1 : 1 ≤ B_max) (hB_le_m : 500 * B_max ≤ m) (hm₀ : m₀ = m ∨ m₀ = m + 1)
+    (P : SemiprimeParamsK K 1 m)
+    (gof cof bof' hof' Eof Dof dof cDof Dtilde : Bool → K[X])
+    (hgm : ∀ r, (gof r).Monic) (hcm : ∀ r, (cof r).Monic)
+    (hgc_deg : ∀ r, (gof r * cof r).natDegree ≤ B_max)
+    (hdm : ∀ r, (dof r).Monic) (hcd_eq : ∀ r, cof r = dof r * cDof r)
+    (hDd_eq : ∀ r, Dof r = dof r * Dtilde r)
+    (hE_deg : ∀ r, (Eof r).natDegree ≤ m + (cof r).natDegree + 1)
+    (hD_deg : ∀ r, (Dof r).natDegree ≤ m + (cof r).natDegree)
+    {α₀ : Type*} [Fintype α₀] (val₀ : α₀ → K[X])
+    (hpart₀ : ∀ f : K[X] → ℤ,
+      letI : Fintype (Polynomial.degreeLT K P.K_top) := fintypeDegreeLTK K P.K_top
+      (∑ a₀ : α₀, f (val₀ a₀)) =
+        ∑ top : Polynomial.degreeLT K P.K_top,
+          ∑ x ∈ subBoxK ((m₀ - P.K_top + 1) / 2) ((m₀ - P.K_top) / 2) 0,
+            f ((if m₀ = m then Polynomial.X ^ m₀ else 0) + top.1 * Polynomial.X ^ (m₀ - P.K_top) + frobNormMapK x))
+    (v₁ : K[X]) (hv₁_deg : v₁.natDegree ≤ m)
+    (hgood_s : ∀ r : Bool, ¬ isBadSingleCondK (m + (cDof r).natDegree - P.κ₀) (m + (cDof r).natDegree)
+      P.j₀ P.hstar P.D₀ (m₀ - P.K_top - P.j₀) (m + (cDof r).natDegree)
+      ((m₀ - P.K_top - P.j₀) / 2) ((m₀ - P.K_top + 1) / 2) (cDof r * v₁ + Dtilde r))
+    (hgood_g : (monicGcdK (cDof false * v₁ + Dtilde false) (cDof true * v₁ + Dtilde true)).natDegree ≤ P.D_gcd) :
+    |∑ a₀ : α₀, (∏ r : Bool,
+        ((if IsCoprime (gof r) (bof' r * ((val₀ a₀) ^ 2 + Polynomial.X * v₁ ^ 2) + hof' r) then (1 : ℤ) else 0) *
+          muK ((cof r * val₀ a₀ + Eof r) ^ 2 + Polynomial.X * (cof r * v₁ + Dof r) ^ 2) : ℤ) : ℝ)| /
+      (qK K : ℝ) ^ m₀ ≤
+      vdcPowConst 8 1 4 / (m : ℝ) ^ 3 := by
+  exact good_row_step1_general_le_pow _hm10k _hB1 hB_le_m hm₀ (GeneralRowParams.ofSemiprime P)
+    gof cof bof' hof' Eof Dof dof cDof Dtilde hgm hcm hgc_deg hdm hcd_eq hDd_eq hE_deg hD_deg
+    val₀ hpart₀ v₁ hv₁_deg hgood_s hgood_g
 
 set_option maxHeartbeats 1600000 in
 /-- **Step 2 `T`-Dual Cross-Good Column-Pair General-Λ VdC Bound** with `g_r * c_r` absorption & `e_r = gcd(c_r, E_r)` factors. -/

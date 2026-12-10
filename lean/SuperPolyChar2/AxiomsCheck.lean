@@ -7,8 +7,9 @@ import SuperPolyChar2
 /-!
 # Axiom Verification for `SuperPolyChar2`
 
-Verifies that all headline theorems across `Part32`–`Part36` and `FrobRankNullityObstruction`
-depend strictly on Lean's three standard axioms: `[propext, Classical.choice, Quot.sound]`.
+Prints the axiom dependencies of the listed results across `Part32`–`Part40`
+and `FrobRankNullityObstruction`. The expected axioms are `propext`,
+`Classical.choice`, and `Quot.sound`.
 -/
 
 -- Part32: Arbitrary-polynomial & super-polynomial Mobius Chowla over F_2[T] and F_{2^r}[T]
@@ -82,3 +83,50 @@ depend strictly on Lean's three standard axioms: `[propext, Classical.choice, Qu
 #print axioms SuperPolyChar2.Part36c.thm_q2_shifted_semiprime_liouville_chowla
 #print axioms SuperPolyChar2.Part36c.thm_Fq_binary_goldbach_liouville_uniform
 #print axioms SuperPolyChar2.Part36c.thm_q2_binary_goldbach_liouville_uniform
+
+#print axioms SuperPolyChar2.Part37.card_zero_bilinear_cross_axes_le_one
+#print axioms SuperPolyChar2.Part37.semiprime_avg_le_of_bandwidth
+#print axioms SuperPolyChar2.Part38.uniform_walsh_critical_eventually
+#print axioms SuperPolyChar2.Part39h.chowla_sqrt_F2
+#print axioms SuperPolyChar2.Part39n.moving_walsh_sqrt_F2
+#print axioms SuperPolyChar2.Part39m.retained_pair_sqrt_F2
+#print axioms SuperPolyChar2.Part39k.sqrt_gowers
+#print axioms SuperPolyChar2.Part39k.sqrt_bdh_single
+#print axioms SuperPolyChar2.Part38.liouville_critical_eventually
+#print axioms SuperPolyChar2.Part37f.shifted_semiprime_linear_F2
+#print axioms SuperPolyChar2.Part38b.critical_liouville_walsh
+#print axioms SuperPolyChar2.Part38b.sqrt_liouville_walsh
+#print axioms SuperPolyChar2.Part39q.bilinearMuOne_linear_F2
+#print axioms SuperPolyChar2.Part39s.complexBilinearMuOne_linear_F2
+#print axioms SuperPolyChar2.Part39r.shiftedPrimePair_log_to_linear
+#print axioms SuperPolyChar2.Part39r.shiftedPrimePair_linear_example
+#print axioms SuperPolyChar2.Part37f.shifted_semiprime_linear_Fq
+#print axioms SuperPolyChar2.Part37i.shifted_semiprime_liouville_decay_Fq
+#print axioms SuperPolyChar2.Part37j.almostPrime_one_sqrt_to_linear
+#print axioms SuperPolyChar2.Part38c.weighted_low_degree_residual
+#print axioms SuperPolyChar2.Part38c.box_root_necessary
+#print axioms SuperPolyChar2.Part39t.complexBilinearMu_fixed_linear_bound
+#print axioms SuperPolyChar2.Part39t.complexBilinearMu_fixed_linear_F2
+#print axioms SuperPolyChar2.Part39v.movingPrimePair_sqrt_to_linear
+#print axioms SuperPolyChar2.Part39w.complex_bilinear_liouville_one_linear_F2
+#print axioms SuperPolyChar2.Part39x.movingLiouvillePrimePair_sqrt_to_linear
+#print axioms SuperPolyChar2.Part37i.shifted_semiprime_liouville_sqrt_Fq
+#print axioms SuperPolyChar2.Part39x.fullSpaceCorrK_uniform_moving_sqrt
+#print axioms SuperPolyChar2.Part38.chowla_critical_Fq
+#print axioms SuperPolyChar2.Part38.liouville_critical_Fq
+#print axioms SuperPolyChar2.Part38.uniform_walsh_critical_Fq
+#print axioms SuperPolyChar2.Part39k.critical_gowers
+#print axioms SuperPolyChar2.Part39k.critical_anf
+#print axioms SuperPolyChar2.Part39k.critical_gvn
+#print axioms SuperPolyChar2.Part39k.critical_bdh_relative
+#print axioms SuperPolyChar2.Part37m.moving_mu_almost
+#print axioms SuperPolyChar2.Part37m.moving_lambda_almost
+#print axioms SuperPolyChar2.Part39y.shifted_semiprime_mobius_superpoly_Fq
+#print axioms SuperPolyChar2.Part39y.shifted_semiprime_liouville_superpoly_Fq
+#print axioms SuperPolyChar2.Part39y.moving_semiprime_mobius_superpoly_Fq
+#print axioms SuperPolyChar2.Part39y.moving_semiprime_liouville_superpoly_Fq
+#print axioms SuperPolyChar2.Part40d.moving_mobius_typeII
+#print axioms SuperPolyChar2.Part40d.moving_liouville_typeII
+#print axioms SuperPolyChar2.Part40d.shifted_semiprime_sublinear_window
+#print axioms SuperPolyChar2.Part40f.full_mobius_typeII
+#print axioms SuperPolyChar2.Part40f.full_liouville_typeII

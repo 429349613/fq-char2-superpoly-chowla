@@ -772,6 +772,331 @@ theorem thm_uniform_moving_shift_walsh_arbitrary_poly_F2 {k : ℕ} (hk : 1 ≤ k
 /-! ## Section 4: Theorem 5A-2b — Uniform Moving-Shift Super-Polynomial Walsh `L^∞` -/
 
 set_option maxHeartbeats 600000 in
+/-- Explicit estimate before selecting the depth or fixing the exponent loss.
+The four numeric conditions bound the conductor cutoff, parameter sizes, and
+the two terms of the moving-shift Walsh estimate respectively. -/
+theorem uniform_walsh_at_depth {k n d : ℕ} (hk : 1 ≤ k) (hd1 : 1 ≤ d)
+    (h : Fin k → K[X]) (hinj : Function.Injective h) (hh_lt : ∀ i, (h i).natDegree < n)
+    (γ : K[X] →+ ZMod 2) {ε : ℝ} (hεpos : 0 < ε) (hε10 : ε ≤ 1 / 10)
+    (h4096 : 4096 ≤ n) (hlogn_gt1 : 1 < Real.log (n : ℝ))
+    (hL1 : 32 * (k : ℝ) * Real.log 2 / ε ≤ Real.log (n : ℝ))
+    (hL3 : Real.log 4 / ε ≤ Real.log (n : ℝ))
+    (hd_le_logn : (d : ℝ) ≤ Real.log (n : ℝ))
+    (hpow : ((2 ^ d : ℕ) : ℝ) ≤ ε * Real.log (n : ℝ) / (16 * (k : ℝ) * Real.log 2)) :
+    let C_A : ℝ := 32 * (1 / Real.log 2 + 2) + 200 * (k : ℝ) + 500
+    let C_B : ℝ := 64 * (k : ℝ) * (4 + 4 * (qK K : ℝ)) + 20000 * (1 / Real.log 2 + 2) + 1000
+    let C_C : ℝ := 256 * Real.exp 9 * (k : ℝ) * (1 / Real.log 2 + 2) ^ 2 + 1000
+    let C_D : ℝ := (2 : ℝ) ^ (24 * k + 12) + 13 * (k : ℝ) + 100
+    C_A * (Real.log (n : ℝ)) ^ 2 ≤ (n : ℝ) ^ (ε / 16) →
+    C_B * (Real.log (n : ℝ)) ^ 2 ≤ (n : ℝ) ^ (1 / 2 : ℝ) →
+    C_C * (Real.log (n : ℝ)) ^ 3 ≤ (n : ℝ) ^ (ε / 2) →
+    C_D * (Real.log (n : ℝ)) ^ 2 ≤ (n : ℝ) ^ (1 / 2 : ℝ) →
+    |fullSpaceWalshCorrK K h n γ| ≤ 3 * (n : ℝ) ^ (-(1 - ε) * (d : ℝ)) := by
+  intro C_A C_B C_C C_D hNA_n hNB_n hNC_n hND_n
+  have hlog2_pos : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  have hn_pos : 0 < (n : ℝ) := by exact_mod_cast (by omega : 0 < n)
+  have hlogn_pos : 0 < Real.log (n : ℝ) := by linarith
+  let X := ε * Real.log (n : ℝ) / (16 * (k : ℝ) * Real.log 2)
+  have h2d_le_X : ((2 ^ d : ℕ) : ℝ) ≤ X := hpow
+  set K_top := k * 2 ^ (d - 1)
+  set A := 2 * d * 2 ^ (d - 1)
+  set E_A := vdcExpThreshold (4 * K_top) A
+  have hEA_le_rpow : (E_A : ℝ) ≤ 16 * (n : ℝ) ^ ((7 / 16 : ℝ) * ε) := by
+    have h1 : (E_A : ℝ) ≤ (2 : ℝ) ^ (7 * k * 2 ^ d + 4) := by
+      exact_mod_cast vdcExpThreshold_le_two_pow_35b hk hd1
+    have h2 : (2 : ℝ) ^ (7 * k * 2 ^ d + 4) = 16 * Real.exp ((7 * (k : ℝ) * ((2 ^ d : ℕ) : ℝ)) * Real.log 2) := by
+      rw [pow_add, show (2 : ℝ) ^ 4 = 16 by norm_num, mul_comm _ (16 : ℝ)]
+      congr 1
+      rw [← Real.rpow_natCast, Real.rpow_def_of_pos (by norm_num : (0 : ℝ) < 2), mul_comm]
+      congr 1; push_cast; ring
+    have h3 : 7 * (k : ℝ) * ((2 ^ d : ℕ) : ℝ) * Real.log 2 ≤ (7 / 16 : ℝ) * ε * Real.log (n : ℝ) := by
+      have hmul := mul_le_mul_of_nonneg_left h2d_le_X (by positivity : (0 : ℝ) ≤ 7 * (k : ℝ) * Real.log 2)
+      have hsimp : 7 * (k : ℝ) * Real.log 2 * X = (7 / 16 : ℝ) * ε * Real.log (n : ℝ) := by
+        dsimp only [X]; field_simp [hlog2_pos.ne', (by positivity : (k : ℝ) ≠ 0)]
+      linarith only [hmul, hsimp]
+    rw [h2] at h1
+    calc (E_A : ℝ) ≤ 16 * Real.exp ((7 / 16 : ℝ) * ε * Real.log (n : ℝ)) :=
+          h1.trans (mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr h3) (by norm_num))
+      _ = 16 * (n : ℝ) ^ ((7 / 16 : ℝ) * ε) := by
+          rw [Real.rpow_def_of_pos hn_pos, mul_comm (Real.log (n : ℝ))]
+  have hk_le_n : k ≤ n := by
+    have hl2 : (69 / 100 : ℝ) ≤ Real.log 2 := by linarith only [Real.log_two_gt_d9]
+    have hk_le_L : (k : ℝ) ≤ 32 * (k : ℝ) * Real.log 2 / ε := by
+      rw [le_div_iff₀ hεpos]; have hk0 : (0 : ℝ) ≤ (k : ℝ) := Nat.cast_nonneg k; nlinarith only [hk0, hl2, hε10]
+    have hln_n : Real.log (n : ℝ) ≤ (n : ℝ) := by linarith only [Real.log_le_sub_one_of_pos hn_pos]
+    exact_mod_cast (hk_le_L.trans (hL1.trans hln_n))
+  have hd_le_n : d ≤ n := by
+    have hln_n : Real.log (n : ℝ) ≤ (n : ℝ) := by linarith only [Real.log_le_sub_one_of_pos hn_pos]
+    exact_mod_cast (hd_le_logn.trans hln_n)
+  set r₀ := r0TargetUnif d k n
+  set j₀ := 2 * E_A * (Nat.log 2 n + 1) + 16 * (3 * (4 * K_top) + 3) + 2 * r₀ + 10
+  have hr0_le_log : (r₀ : ℝ) ≤ 24 * Real.log (n : ℝ) + 16 := by
+    have hM_le : k ^ 2 * n + d ^ 2 * k ^ 3 + d + 1 ≤ n ^ 6 := by
+      have ha : k ^ 2 * n ≤ n ^ 3 := by
+        calc k ^ 2 * n ≤ n ^ 2 * n := Nat.mul_le_mul_right n (Nat.pow_le_pow_left hk_le_n 2)
+          _ = n ^ 3 := by ring
+      have hb : d ^ 2 * k ^ 3 ≤ n ^ 5 := by
+        calc d ^ 2 * k ^ 3 ≤ n ^ 2 * n ^ 3 := Nat.mul_le_mul (Nat.pow_le_pow_left hd_le_n 2) (Nat.pow_le_pow_left hk_le_n 3)
+          _ = n ^ 5 := by ring
+      have h3 : n ^ 3 ≤ n ^ 5 := Nat.pow_le_pow_right (by omega) (by decide)
+      have h1 : n ≤ n ^ 5 := by
+        calc n = n ^ 1 := (pow_one n).symm
+          _ ≤ n ^ 5 := Nat.pow_le_pow_right (by omega) (by decide)
+      have h6 : 4 * n ^ 5 ≤ n ^ 6 := by rw [pow_succ]; nlinarith
+      omega
+    have hlogM : ((Nat.log 2 (k ^ 2 * n + d ^ 2 * k ^ 3 + d + 1) : ℕ) : ℝ) ≤
+        6 * (Real.log (n : ℝ) / Real.log 2) := by
+      have h1 := nat_log2_le_real_log_35 (n := k ^ 2 * n + d ^ 2 * k ^ 3 + d + 1) (by omega)
+      have h2 : Real.log ((k ^ 2 * n + d ^ 2 * k ^ 3 + d + 1 : ℕ) : ℝ) ≤ Real.log ((n ^ 6 : ℕ) : ℝ) :=
+        Real.log_le_log (by positivity) (by exact_mod_cast hM_le)
+      rw [Nat.cast_pow, Real.log_pow] at h2
+      have h3 := div_le_div_of_nonneg_right h2 hlog2_pos.le
+      push_cast at h1 h3 ⊢; rw [mul_div_assoc] at h3; linarith only [h1, h3]
+    have hl2 : (69 / 100 : ℝ) ≤ Real.log 2 := by linarith only [Real.log_two_gt_d9]
+    have hdiv2 : Real.log (n : ℝ) / Real.log 2 ≤ 2 * Real.log (n : ℝ) := by
+      rw [div_le_iff₀ hlog2_pos]; nlinarith only [hl2, hlogn_pos]
+    have hr0_R : (r₀ : ℝ) ≤ 2 * (((Nat.log 2 (k ^ 2 * n + d ^ 2 * k ^ 3 + d + 1) : ℕ) : ℝ) + 1) + 13 := by
+      exact_mod_cast r0TargetUnif_le_base_add_one d k n
+    nlinarith only [hr0_R, hlogM, hdiv2]
+  have hKtop_le_log : (K_top : ℝ) ≤ (k : ℝ) * Real.log (n : ℝ) := by
+    have h1 : (K_top : ℝ) ≤ (k : ℝ) * ((2 ^ d : ℕ) : ℝ) := by
+      dsimp only [K_top]; push_cast
+      exact mul_le_mul_of_nonneg_left (by exact_mod_cast Nat.pow_le_pow_right (by decide) (by omega : d - 1 ≤ d)) (Nat.cast_nonneg _)
+    have h2 : X ≤ Real.log (n : ℝ) := by
+      dsimp only [X]; rw [div_le_iff₀ (by positivity)]
+      have hk1 : (1 : ℝ) ≤ (k : ℝ) := by exact_mod_cast hk
+      have hl2 : (69 / 100 : ℝ) ≤ Real.log 2 := by linarith [Real.log_two_gt_d9]
+      have h16 : (1 : ℝ) ≤ 16 * (k : ℝ) * Real.log 2 := by nlinarith only [hk1, hl2]
+      nlinarith only [hε10, h16, hlogn_pos]
+    exact h1.trans (mul_le_mul_of_nonneg_left (h2d_le_X.trans h2) (Nat.cast_nonneg _))
+  have hnrpow_ge1 : ∀ α : ℝ, 0 ≤ α → (1 : ℝ) ≤ (n : ℝ) ^ α := fun α hα =>
+    Real.one_le_rpow (by exact_mod_cast (by omega : 1 ≤ n)) hα
+  have hlog_sq_le : Real.log (n : ℝ) ≤ (Real.log (n : ℝ)) ^ 2 := by nlinarith only [hlogn_gt1]
+  have hj0_le_rpow : ((r₀ + j₀ + 1 : ℕ) : ℝ) ≤ (n : ℝ) ^ ((1 / 2 : ℝ) * ε) := by
+    have hnl : ((Nat.log 2 n : ℕ) : ℝ) + 1 ≤ (1 / Real.log 2 + 2) * Real.log (n : ℝ) := by
+      have hnat := nat_log2_le_real_log_35 (n := n) (by omega)
+      have heq : Real.log (n : ℝ) / Real.log 2 = (1 / Real.log 2) * Real.log (n : ℝ) := by ring
+      linarith only [hnat, heq, hlogn_gt1]
+    have hpart1 : 2 * (E_A : ℝ) * (((Nat.log 2 n : ℕ) : ℝ) + 1) ≤
+        (32 * (1 / Real.log 2 + 2) * (Real.log (n : ℝ)) ^ 2) * (n : ℝ) ^ ((7 / 16 : ℝ) * ε) := by
+      have hmul := mul_le_mul hEA_le_rpow hnl (by positivity) (by positivity)
+      have h2 := mul_le_mul_of_nonneg_left hmul (by norm_num : (0 : ℝ) ≤ 2)
+      have hcoef : (0 : ℝ) ≤ 32 * (1 / Real.log 2 + 2) * (n : ℝ) ^ ((7 / 16 : ℝ) * ε) := by positivity
+      nlinarith only [h2, hlog_sq_le, hcoef]
+    have hpart2 : (16 * (3 * (4 * (K_top : ℝ)) + 3) + 3 * (r₀ : ℝ) + 11) ≤
+        (200 * (k : ℝ) + 500) * (Real.log (n : ℝ)) ^ 2 := by
+      have h1sq : (1 : ℝ) ≤ (Real.log (n : ℝ)) ^ 2 := by nlinarith only [hlogn_gt1]
+      have hk0 : (0 : ℝ) ≤ (k : ℝ) := Nat.cast_nonneg k
+      nlinarith only [hKtop_le_log, hr0_le_log, hlog_sq_le, h1sq, hk0]
+    have hpart2' : (16 * (3 * (4 * (K_top : ℝ)) + 3) + 3 * (r₀ : ℝ) + 11) ≤
+        ((200 * (k : ℝ) + 500) * (Real.log (n : ℝ)) ^ 2) * (n : ℝ) ^ ((7 / 16 : ℝ) * ε) :=
+      le_mul_of_one_le_right (by positivity) (hnrpow_ge1 _ (by positivity)) |> le_trans hpart2
+    have hsum_nat : ((r₀ + j₀ + 1 : ℕ) : ℝ) =
+        2 * (E_A : ℝ) * (((Nat.log 2 n : ℕ) : ℝ) + 1) +
+          (16 * (3 * (4 * (K_top : ℝ)) + 3) + 3 * (r₀ : ℝ) + 11) := by
+      dsimp only [j₀]; push_cast; ring
+    rw [hsum_nat]
+    calc _ ≤ (C_A * (Real.log (n : ℝ)) ^ 2) * (n : ℝ) ^ ((7 / 16 : ℝ) * ε) := by
+          dsimp only [C_A]; linarith only [hpart1, hpart2']
+      _ ≤ (n : ℝ) ^ (ε / 16) * (n : ℝ) ^ ((7 / 16 : ℝ) * ε) :=
+          mul_le_mul_of_nonneg_right hNA_n (Real.rpow_nonneg hn_pos.le _)
+      _ = (n : ℝ) ^ ((1 / 2 : ℝ) * ε) := by rw [← Real.rpow_add hn_pos]; congr 1; ring
+  have hj0_rpow : (j₀ : ℝ) ≤ (n : ℝ) ^ ((1 / 2 : ℝ) * ε) :=
+    le_trans (by exact_mod_cast (by omega : j₀ ≤ r₀ + j₀ + 1)) hj0_le_rpow
+  have hsqrt_le_n : (n : ℝ) ^ (1 / 2 : ℝ) ≤ (n : ℝ) := by
+    conv_rhs => rw [← Real.rpow_one (n : ℝ)]
+    exact Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast (by omega : 1 ≤ n)) (by norm_num)
+  have h16d : 16 * d ≤ n := by
+    have hR : 16 * (d : ℝ) ≤ (n : ℝ) := by
+      have hCB : (16 : ℝ) ≤ C_B := by dsimp only [C_B]; linarith only [show (0 : ℝ) ≤ 64 * (k : ℝ) * (4 + 4 * (qK K : ℝ)) + 20000 * (1 / Real.log 2 + 2) by positivity]
+      have h1 : 16 * Real.log (n : ℝ) ≤ C_B * (Real.log (n : ℝ)) ^ 2 := by nlinarith only [hCB, hlogn_gt1]
+      linarith only [hd_le_logn, h1, hNB_n, hsqrt_le_n]
+    exact_mod_cast hR
+  have h16r0 : 16 * r₀ ≤ n := by
+    have hR : 16 * (r₀ : ℝ) ≤ (n : ℝ) := by
+      have hCB : (1000 : ℝ) ≤ C_B := by dsimp only [C_B]; linarith only [show (0 : ℝ) ≤ 64 * (k : ℝ) * (4 + 4 * (qK K : ℝ)) + 20000 * (1 / Real.log 2 + 2) by positivity]
+      have h1 : 16 * (r₀ : ℝ) ≤ 1000 * (Real.log (n : ℝ)) ^ 2 := by nlinarith only [hr0_le_log, hlogn_gt1]
+      have hsq0 : (0 : ℝ) ≤ (Real.log (n : ℝ)) ^ 2 := sq_nonneg _
+      nlinarith only [h1, hCB, hNB_n, hsqrt_le_n, hsq0]
+    exact_mod_cast hR
+  have hnrpow_half : (n : ℝ) ^ ((1 / 2 : ℝ) * ε) ≤ (n : ℝ) ^ (1 / 2 : ℝ) :=
+    Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast (by omega : 1 ≤ n)) (by linarith only [hε10])
+  have hnrpow_eps : (n : ℝ) ^ ε ≤ (n : ℝ) ^ (1 / 2 : ℝ) :=
+    Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast (by omega : 1 ≤ n)) (by linarith only [hε10])
+  have hsqrt_sq : (n : ℝ) ^ (1 / 2 : ℝ) * (n : ℝ) ^ (1 / 2 : ℝ) = (n : ℝ) := by
+    rw [← Real.rpow_add hn_pos]; norm_num
+  have h32dj0 : 32 * d * j₀ ≤ n := by
+    have hR : 32 * (d : ℝ) * (j₀ : ℝ) ≤ (n : ℝ) := calc
+      _ ≤ (32 * Real.log (n : ℝ)) * (n : ℝ) ^ ((1 / 2 : ℝ) * ε) :=
+        mul_le_mul (mul_le_mul_of_nonneg_left hd_le_logn (by norm_num)) hj0_rpow (Nat.cast_nonneg _) (by positivity)
+      _ ≤ (C_B * (Real.log (n : ℝ)) ^ 2) * (n : ℝ) ^ (1 / 2 : ℝ) :=
+        mul_le_mul (by
+          have hCB : (32 : ℝ) ≤ C_B := by dsimp only [C_B]; linarith only [show (0 : ℝ) ≤ 64 * (k : ℝ) * (4 + 4 * (qK K : ℝ)) + 20000 * (1 / Real.log 2 + 2) by positivity]
+          exact mul_le_mul hCB hlog_sq_le hlogn_pos.le (by dsimp only [C_B]; positivity)) hnrpow_half (Real.rpow_nonneg hn_pos.le _) (by positivity)
+      _ ≤ (n : ℝ) ^ (1 / 2 : ℝ) * (n : ℝ) ^ (1 / 2 : ℝ) :=
+        mul_le_mul_of_nonneg_right hNB_n (Real.rpow_nonneg hn_pos.le _)
+      _ = (n : ℝ) := hsqrt_sq
+    exact_mod_cast hR
+  have h32R : 32 * K_top * (4 * j₀ + 4 * qK K * j₀ ^ 2) ≤ n := by
+    have hj0sq : (j₀ : ℝ) ^ 2 ≤ (n : ℝ) ^ ε := by
+      calc (j₀ : ℝ) ^ 2 ≤ ((n : ℝ) ^ ((1 / 2 : ℝ) * ε)) ^ 2 := pow_le_pow_left₀ (Nat.cast_nonneg _) hj0_rpow 2
+        _ = (n : ℝ) ^ ε := by
+            rw [← Real.rpow_natCast ((n : ℝ) ^ _) 2, ← Real.rpow_mul hn_pos.le]; congr 1; push_cast; ring
+    have hR : 32 * (K_top : ℝ) * (4 * (j₀ : ℝ) + 4 * (qK K : ℝ) * (j₀ : ℝ) ^ 2) ≤ (n : ℝ) := calc
+      _ ≤ 32 * ((k : ℝ) * Real.log (n : ℝ)) * ((4 + 4 * (qK K : ℝ)) * (n : ℝ) ^ ε) := by
+        refine mul_le_mul (mul_le_mul_of_nonneg_left hKtop_le_log (by norm_num)) ?_ (by positivity) (by positivity)
+        have hj01 : (j₀ : ℝ) ≤ (n : ℝ) ^ ε :=
+          hj0_rpow.trans (Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast (by omega : 1 ≤ n)) (by linarith only [hεpos]))
+        have hq0 : (0 : ℝ) ≤ (qK K : ℝ) := by positivity
+        nlinarith only [hj01, hj0sq, hq0]
+      _ = (32 * (k : ℝ) * (4 + 4 * (qK K : ℝ)) * Real.log (n : ℝ)) * (n : ℝ) ^ ε := by ring
+      _ ≤ (C_B * (Real.log (n : ℝ)) ^ 2) * (n : ℝ) ^ (1 / 2 : ℝ) :=
+        mul_le_mul (by
+          have hCB : 32 * (k : ℝ) * (4 + 4 * (qK K : ℝ)) ≤ C_B := by
+            dsimp only [C_B]; linarith only [show (0 : ℝ) ≤ 32 * (k : ℝ) * (4 + 4 * (qK K : ℝ)) + 20000 * (1 / Real.log 2 + 2) + 1000 by positivity]
+          exact mul_le_mul hCB hlog_sq_le hlogn_pos.le (by dsimp only [C_B]; positivity)) hnrpow_eps (Real.rpow_nonneg hn_pos.le _) (by positivity)
+      _ ≤ (n : ℝ) ^ (1 / 2 : ℝ) * (n : ℝ) ^ (1 / 2 : ℝ) :=
+        mul_le_mul_of_nonneg_right hNB_n (Real.rpow_nonneg hn_pos.le _)
+      _ = (n : ℝ) := hsqrt_sq
+    exact_mod_cast hR
+  have h1024E : 1024 * E_A * (Nat.log 2 n + 1) ≤ n := by
+    have hnl : ((Nat.log 2 n : ℕ) : ℝ) + 1 ≤ (1 / Real.log 2 + 2) * Real.log (n : ℝ) := by
+      have hnat := nat_log2_le_real_log_35 (n := n) (by omega)
+      have heq : Real.log (n : ℝ) / Real.log 2 = (1 / Real.log 2) * Real.log (n : ℝ) := by ring
+      linarith only [hnat, heq, hlogn_gt1]
+    have hR : 1024 * (E_A : ℝ) * (((Nat.log 2 n : ℕ) : ℝ) + 1) ≤ (n : ℝ) := calc
+      _ ≤ 1024 * (16 * (n : ℝ) ^ ((7 / 16 : ℝ) * ε)) * ((1 / Real.log 2 + 2) * Real.log (n : ℝ)) :=
+        mul_le_mul (mul_le_mul_of_nonneg_left hEA_le_rpow (by norm_num)) hnl (by positivity) (by positivity)
+      _ = (16384 * (1 / Real.log 2 + 2) * Real.log (n : ℝ)) * (n : ℝ) ^ ((7 / 16 : ℝ) * ε) := by ring
+      _ ≤ (C_B * (Real.log (n : ℝ)) ^ 2) * (n : ℝ) ^ (1 / 2 : ℝ) :=
+        mul_le_mul (by
+          have hCB : 16384 * (1 / Real.log 2 + 2) ≤ C_B := by
+            dsimp only [C_B]; linarith only [show (0 : ℝ) ≤ 64 * (k : ℝ) * (4 + 4 * (qK K : ℝ)) + 3616 * (1 / Real.log 2 + 2) + 1000 by positivity]
+          exact mul_le_mul hCB hlog_sq_le hlogn_pos.le (by dsimp only [C_B]; positivity))
+          (Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast (by omega : 1 ≤ n)) (by linarith only [hε10]))
+          (Real.rpow_nonneg hn_pos.le _) (by positivity)
+      _ ≤ (n : ℝ) ^ (1 / 2 : ℝ) * (n : ℝ) ^ (1 / 2 : ℝ) :=
+        mul_le_mul_of_nonneg_right hNB_n (Real.rpow_nonneg hn_pos.le _)
+      _ = (n : ℝ) := hsqrt_sq
+    exact_mod_cast hR
+  have hclean := abs_fullSpaceWalshCorrK_le_clean_unif (K := K) hk hd1 h hinj hh_lt γ
+    h4096 h16d h16r0 (by dsimp only [j₀, E_A, K_top, A]; omega) h32dj0 h32R h1024E
+  have h4_le_neps : (4 : ℝ) ≤ (n : ℝ) ^ ε := by
+    have h1 : Real.log 4 ≤ ε * Real.log (n : ℝ) := by linarith only [(div_le_iff₀ hεpos).mp hL3]
+    rw [Real.rpow_def_of_pos hn_pos, mul_comm (Real.log (n : ℝ))]
+    calc (4 : ℝ) = Real.exp (Real.log 4) := (Real.exp_log (by norm_num)).symm
+      _ ≤ Real.exp (ε * Real.log (n : ℝ)) := Real.exp_le_exp.mpr h1
+  have hbd1 : ((d : ℝ) * (2 : ℝ) ^ (24 * k + 11) + 13 * (d : ℝ) * (k : ℝ)) * (4 / (n : ℝ)) ^ (2 * d) ≤
+      (n : ℝ) ^ (-(1 - ε) * (d : ℝ)) := by
+    have hpref : (d : ℝ) * (2 : ℝ) ^ (24 * k + 11) + 13 * (d : ℝ) * (k : ℝ) ≤ (n : ℝ) ^ (1 / 2 : ℝ) := by
+      have h1 : (d : ℝ) * (2 : ℝ) ^ (24 * k + 11) + 13 * (d : ℝ) * (k : ℝ) ≤ C_D * (Real.log (n : ℝ)) ^ 2 := by
+        have hCD : (2 : ℝ) ^ (24 * k + 11) + 13 * (k : ℝ) ≤ C_D := by
+          dsimp only [C_D]
+          have hpow : (2 : ℝ) ^ (24 * k + 11) ≤ (2 : ℝ) ^ (24 * k + 12) := pow_le_pow_right₀ (by norm_num) (by omega)
+          linarith only [hpow]
+        calc (d : ℝ) * (2 : ℝ) ^ (24 * k + 11) + 13 * (d : ℝ) * (k : ℝ)
+            = ((2 : ℝ) ^ (24 * k + 11) + 13 * (k : ℝ)) * (d : ℝ) := by ring
+          _ ≤ C_D * (Real.log (n : ℝ)) ^ 2 :=
+              mul_le_mul hCD (hd_le_logn.trans hlog_sq_le) (Nat.cast_nonneg d) (by dsimp only [C_D]; positivity)
+      exact h1.trans hND_n
+    have h4sq : (4 : ℝ) ^ (2 * d) ≤ ((n : ℝ) ^ ε) ^ (2 * d) := pow_le_pow_left₀ (by norm_num) h4_le_neps (2 * d)
+    have h2d_eq : (4 / (n : ℝ)) ^ (2 * d) ≤ (n : ℝ) ^ (-2 * (1 - ε) * (d : ℝ)) := by
+      rw [div_pow]
+      calc (4 : ℝ) ^ (2 * d) / (n : ℝ) ^ (2 * d)
+          ≤ ((n : ℝ) ^ ε) ^ (2 * d) / (n : ℝ) ^ (2 * d) :=
+            div_le_div_of_nonneg_right h4sq (pow_nonneg hn_pos.le _)
+        _ = (n : ℝ) ^ (-2 * (1 - ε) * (d : ℝ)) := by
+            rw [← Real.rpow_natCast ((n : ℝ) ^ ε), ← Real.rpow_mul hn_pos.le,
+              ← Real.rpow_natCast (n : ℝ) (2 * d), ← Real.rpow_sub hn_pos]
+            congr 1; push_cast; ring
+    have hexp_le : (1 / 2 : ℝ) + (-2 * (1 - ε) * (d : ℝ)) ≤ -(1 - ε) * (d : ℝ) := by
+      have hd1R : (1 : ℝ) ≤ (d : ℝ) := by exact_mod_cast hd1
+      nlinarith only [hε10, hd1R]
+    calc ((d : ℝ) * (2 : ℝ) ^ (24 * k + 11) + 13 * (d : ℝ) * (k : ℝ)) * (4 / (n : ℝ)) ^ (2 * d)
+        ≤ (n : ℝ) ^ (1 / 2 : ℝ) * (n : ℝ) ^ (-2 * (1 - ε) * (d : ℝ)) :=
+          mul_le_mul hpref h2d_eq (by positivity) (Real.rpow_nonneg hn_pos.le _)
+      _ = (n : ℝ) ^ ((1 / 2 : ℝ) + (-2 * (1 - ε) * (d : ℝ))) := (Real.rpow_add hn_pos _ _).symm
+      _ ≤ (n : ℝ) ^ (-(1 - ε) * (d : ℝ)) :=
+          Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast (by omega : 1 ≤ n)) hexp_le
+  set jMin := Nat.log 2 (2 * d) + 1
+  set B_det := d ^ 3 * k ^ 3 * (5 * r₀ + n + 1)
+  set T_det := max jMin (Nat.log 2 (B_det + 1) + 1)
+  have hTdet_le : (T_det : ℝ) ≤ 9 * (1 / Real.log 2 + 2) * Real.log (n : ℝ) := by
+    have hjM : (jMin : ℝ) ≤ (1 / Real.log 2 + 2) * Real.log (n : ℝ) := by
+      have h1 : 2 * d ≤ n := by omega
+      have h2 : Nat.log 2 (2 * d) ≤ Nat.log 2 n := Nat.log_mono_right h1
+      have h3 : ((Nat.log 2 n : ℕ) : ℝ) + 1 ≤ (1 / Real.log 2 + 2) * Real.log (n : ℝ) := by
+        have hnat := nat_log2_le_real_log_35 (n := n) (by omega)
+        have heq : Real.log (n : ℝ) / Real.log 2 = (1 / Real.log 2) * Real.log (n : ℝ) := by ring
+        linarith only [hnat, heq, hlogn_gt1]
+      dsimp only [jMin]; exact le_trans (by exact_mod_cast (by omega : Nat.log 2 (2 * d) + 1 ≤ Nat.log 2 n + 1)) h3
+    have hB_le : B_det + 1 ≤ n ^ 8 := by
+      have ha : d ^ 3 ≤ n ^ 3 := Nat.pow_le_pow_left hd_le_n 3
+      have hb : k ^ 3 ≤ n ^ 3 := Nat.pow_le_pow_left hk_le_n 3
+      have hc : 5 * r₀ + n + 1 < n ^ 2 := by nlinarith
+      have hmul : d ^ 3 * k ^ 3 * (5 * r₀ + n + 1) < n ^ 3 * n ^ 3 * n ^ 2 :=
+        Nat.lt_of_le_of_lt (Nat.mul_le_mul_right _ (Nat.mul_le_mul ha hb))
+          (Nat.mul_lt_mul_of_pos_left hc (by positivity))
+      have h8 : n ^ 3 * n ^ 3 * n ^ 2 = n ^ 8 := by ring
+      dsimp only [B_det]; omega
+    have hlogB : ((Nat.log 2 (B_det + 1) + 1 : ℕ) : ℝ) ≤ 9 * (1 / Real.log 2 + 2) * Real.log (n : ℝ) := by
+      have h1 := nat_log2_le_real_log_35 (n := B_det + 1) (by omega)
+      have h2 : Real.log ((B_det + 1 : ℕ) : ℝ) ≤ Real.log ((n ^ 8 : ℕ) : ℝ) :=
+        Real.log_le_log (by positivity) (by exact_mod_cast hB_le)
+      rw [Nat.cast_pow, Real.log_pow] at h2
+      have h3 := div_le_div_of_nonneg_right h2 hlog2_pos.le
+      push_cast at h1 h3 ⊢; rw [mul_div_assoc] at h3
+      have heq : Real.log (n : ℝ) / Real.log 2 = (1 / Real.log 2) * Real.log (n : ℝ) := by ring
+      have hinv0 : (0 : ℝ) ≤ 1 / Real.log 2 := by positivity
+      nlinarith only [h1, h3, heq, hlogn_gt1, hinv0]
+    dsimp only [T_det]
+    push_cast at hlogB ⊢
+    have hterm0 : (0 : ℝ) ≤ (1 / Real.log 2 + 2) * Real.log (n : ℝ) := by positivity
+    exact max_le (hjM.trans (by linarith only [hterm0])) hlogB
+  have hbd2 : 2 * (16 * Real.exp 9 * (k : ℝ) * (d : ℝ) * (T_det : ℝ) * ((r₀ + j₀ + 1 : ℕ) : ℝ) / (n : ℝ)) ^ d ≤
+      2 * (n : ℝ) ^ (-(1 - ε) * (d : ℝ)) := by
+    have hnum : 16 * Real.exp 9 * (k : ℝ) * (d : ℝ) * (T_det : ℝ) * ((r₀ + j₀ + 1 : ℕ) : ℝ) ≤ (n : ℝ) ^ ε := by
+      have hpref : 16 * Real.exp 9 * (k : ℝ) * (d : ℝ) * (T_det : ℝ) ≤ C_C * (Real.log (n : ℝ)) ^ 3 := by
+        have h1 : (d : ℝ) * (T_det : ℝ) ≤ 9 * (1 / Real.log 2 + 2) * (Real.log (n : ℝ)) ^ 2 := by
+          have := mul_le_mul hd_le_logn hTdet_le (Nat.cast_nonneg _) hlogn_pos.le
+          linarith only [this]
+        have h2 : 16 * Real.exp 9 * (k : ℝ) * ((d : ℝ) * (T_det : ℝ)) ≤
+            (144 * Real.exp 9 * (k : ℝ) * (1 / Real.log 2 + 2)) * (Real.log (n : ℝ)) ^ 2 := by
+          have := mul_le_mul_of_nonneg_left h1 (by positivity : (0 : ℝ) ≤ 16 * Real.exp 9 * (k : ℝ))
+          linarith only [this]
+        have hsq3 : (Real.log (n : ℝ)) ^ 2 ≤ (Real.log (n : ℝ)) ^ 3 := by nlinarith only [hlogn_gt1]
+        have h1le : (1 : ℝ) ≤ (1 / Real.log 2 + 2) := by linarith only [show (0 : ℝ) ≤ 1 / Real.log 2 by positivity]
+        have hCC : 144 * Real.exp 9 * (k : ℝ) * (1 / Real.log 2 + 2) ≤ C_C := by
+          dsimp only [C_C]
+          have hsq_ge : (1 / Real.log 2 + 2) ≤ (1 / Real.log 2 + 2) ^ 2 := by nlinarith only [h1le]
+          have hmul := mul_le_mul_of_nonneg_left hsq_ge (by positivity : (0 : ℝ) ≤ 144 * Real.exp 9 * (k : ℝ))
+          have hpos := (by positivity : (0 : ℝ) ≤ 112 * Real.exp 9 * (k : ℝ) * (1 / Real.log 2 + 2) ^ 2)
+          linarith only [hmul, hpos]
+        calc 16 * Real.exp 9 * (k : ℝ) * (d : ℝ) * (T_det : ℝ)
+            = 16 * Real.exp 9 * (k : ℝ) * ((d : ℝ) * (T_det : ℝ)) := by ring
+          _ ≤ C_C * (Real.log (n : ℝ)) ^ 3 :=
+              h2.trans (mul_le_mul hCC hsq3 (sq_nonneg _) (by positivity))
+      calc _ ≤ (C_C * (Real.log (n : ℝ)) ^ 3) * (n : ℝ) ^ ((1 / 2 : ℝ) * ε) :=
+            mul_le_mul hpref hj0_le_rpow (Nat.cast_nonneg _) (by positivity)
+        _ ≤ (n : ℝ) ^ (ε / 2) * (n : ℝ) ^ ((1 / 2 : ℝ) * ε) :=
+            mul_le_mul_of_nonneg_right hNC_n (Real.rpow_nonneg hn_pos.le _)
+        _ = (n : ℝ) ^ ε := by rw [← Real.rpow_add hn_pos]; congr 1; ring
+    have hbase : 16 * Real.exp 9 * (k : ℝ) * (d : ℝ) * (T_det : ℝ) * ((r₀ + j₀ + 1 : ℕ) : ℝ) / (n : ℝ) ≤
+        (n : ℝ) ^ (-(1 - ε)) := by
+      calc _ ≤ (n : ℝ) ^ ε / (n : ℝ) := div_le_div_of_nonneg_right hnum hn_pos.le
+        _ = (n : ℝ) ^ (-(1 - ε)) := by
+            rw [show (n : ℝ) ^ ε / (n : ℝ) = (n : ℝ) ^ ε / (n : ℝ) ^ (1 : ℝ) by rw [Real.rpow_one],
+              ← Real.rpow_sub hn_pos]; congr 1; ring
+    calc _ ≤ 2 * ((n : ℝ) ^ (-(1 - ε))) ^ d :=
+          mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) hbase d) (by norm_num)
+      _ = 2 * (n : ℝ) ^ (-(1 - ε) * (d : ℝ)) := by
+          rw [← Real.rpow_natCast ((n : ℝ) ^ _) d, ← Real.rpow_mul hn_pos.le]
+  calc |fullSpaceWalshCorrK K h n γ|
+      ≤ (n : ℝ) ^ (-(1 - ε) * (d : ℝ)) + 2 * (n : ℝ) ^ (-(1 - ε) * (d : ℝ)) :=
+        hclean.trans (add_le_add hbd1 hbd2)
+    _ = 3 * (n : ℝ) ^ (-(1 - ε) * (d : ℝ)) := by ring
+
+set_option maxHeartbeats 600000 in
 /-- **Theorem 5A-2b (Uniform Moving-Shift Super-Polynomial Walsh `L^∞` over Every `𝔽_{2^r}[T]`)**:
 For every `k ≥ 1` and every `c < 1 / Real.log 2`, there exists `C = C(K, k, c) > 0` **completely
 independent of `h` and `γ`** such that for all `n ≥ 3`, ALL injective `h : Fin k → K[X]` with
@@ -881,78 +1206,6 @@ theorem thm_uniform_moving_shift_walsh_superpoly_Fq {k : ℕ} (hk : 1 ≤ k)
         rw [hXeq, Real.log_div hlogn_pos.ne' (by positivity)]
       rw [hlogX, sub_div] at hfl
       dsimp only [C_d]; linarith
-    set K_top := k * 2 ^ (d - 1)
-    set A := 2 * d * 2 ^ (d - 1)
-    set E_A := vdcExpThreshold (4 * K_top) A
-    have hEA_le_rpow : (E_A : ℝ) ≤ 16 * (n : ℝ) ^ ((7 / 16 : ℝ) * ε) := by
-      have h1 : (E_A : ℝ) ≤ (2 : ℝ) ^ (7 * k * 2 ^ d + 4) := by
-        exact_mod_cast vdcExpThreshold_le_two_pow_35b hk hd1
-      have h2 : (2 : ℝ) ^ (7 * k * 2 ^ d + 4) = 16 * Real.exp ((7 * (k : ℝ) * ((2 ^ d : ℕ) : ℝ)) * Real.log 2) := by
-        rw [pow_add, show (2 : ℝ) ^ 4 = 16 by norm_num, mul_comm _ (16 : ℝ)]
-        congr 1
-        rw [← Real.rpow_natCast, Real.rpow_def_of_pos (by norm_num : (0 : ℝ) < 2), mul_comm]
-        congr 1; push_cast; ring
-      have h3 : 7 * (k : ℝ) * ((2 ^ d : ℕ) : ℝ) * Real.log 2 ≤ (7 / 16 : ℝ) * ε * Real.log (n : ℝ) := by
-        have hmul := mul_le_mul_of_nonneg_left h2d_le_X (by positivity : (0 : ℝ) ≤ 7 * (k : ℝ) * Real.log 2)
-        have hsimp : 7 * (k : ℝ) * Real.log 2 * X = (7 / 16 : ℝ) * ε * Real.log (n : ℝ) := by
-          dsimp only [X]; field_simp [hlog2_pos.ne', (by positivity : (k : ℝ) ≠ 0)]
-        linarith only [hmul, hsimp]
-      rw [h2] at h1
-      calc (E_A : ℝ) ≤ 16 * Real.exp ((7 / 16 : ℝ) * ε * Real.log (n : ℝ)) :=
-            h1.trans (mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr h3) (by norm_num))
-        _ = 16 * (n : ℝ) ^ ((7 / 16 : ℝ) * ε) := by
-            rw [Real.rpow_def_of_pos hn_pos, mul_comm (Real.log (n : ℝ))]
-    have hk_le_n : k ≤ n := by
-      have hL1 : 32 * (k : ℝ) * Real.log 2 / ε ≤ Real.log (n : ℝ) := le_trans (le_max_left _ _) hlogn_ge_L
-      have hl2 : (69 / 100 : ℝ) ≤ Real.log 2 := by linarith only [Real.log_two_gt_d9]
-      have hk_le_L : (k : ℝ) ≤ 32 * (k : ℝ) * Real.log 2 / ε := by
-        rw [le_div_iff₀ hεpos]; have hk0 : (0 : ℝ) ≤ (k : ℝ) := Nat.cast_nonneg k; nlinarith only [hk0, hl2, hε10]
-      have hln_n : Real.log (n : ℝ) ≤ (n : ℝ) := by linarith only [Real.log_le_sub_one_of_pos hn_pos]
-      exact_mod_cast (hk_le_L.trans (hL1.trans hln_n))
-    have hd_le_n : d ≤ n := by
-      have hln_n : Real.log (n : ℝ) ≤ (n : ℝ) := by linarith only [Real.log_le_sub_one_of_pos hn_pos]
-      exact_mod_cast (hd_le_logn.trans hln_n)
-    set r₀ := r0TargetUnif d k n
-    set j₀ := 2 * E_A * (Nat.log 2 n + 1) + 16 * (3 * (4 * K_top) + 3) + 2 * r₀ + 10
-    have hr0_le_log : (r₀ : ℝ) ≤ 24 * Real.log (n : ℝ) + 16 := by
-      have hM_le : k ^ 2 * n + d ^ 2 * k ^ 3 + d + 1 ≤ n ^ 6 := by
-        have ha : k ^ 2 * n ≤ n ^ 3 := by
-          calc k ^ 2 * n ≤ n ^ 2 * n := Nat.mul_le_mul_right n (Nat.pow_le_pow_left hk_le_n 2)
-            _ = n ^ 3 := by ring
-        have hb : d ^ 2 * k ^ 3 ≤ n ^ 5 := by
-          calc d ^ 2 * k ^ 3 ≤ n ^ 2 * n ^ 3 := Nat.mul_le_mul (Nat.pow_le_pow_left hd_le_n 2) (Nat.pow_le_pow_left hk_le_n 3)
-            _ = n ^ 5 := by ring
-        have h3 : n ^ 3 ≤ n ^ 5 := Nat.pow_le_pow_right (by omega) (by decide)
-        have h1 : n ≤ n ^ 5 := by
-          calc n = n ^ 1 := (pow_one n).symm
-            _ ≤ n ^ 5 := Nat.pow_le_pow_right (by omega) (by decide)
-        have h6 : 4 * n ^ 5 ≤ n ^ 6 := by rw [pow_succ]; nlinarith
-        omega
-      have hlogM : ((Nat.log 2 (k ^ 2 * n + d ^ 2 * k ^ 3 + d + 1) : ℕ) : ℝ) ≤
-          6 * (Real.log (n : ℝ) / Real.log 2) := by
-        have h1 := nat_log2_le_real_log_35 (n := k ^ 2 * n + d ^ 2 * k ^ 3 + d + 1) (by omega)
-        have h2 : Real.log ((k ^ 2 * n + d ^ 2 * k ^ 3 + d + 1 : ℕ) : ℝ) ≤ Real.log ((n ^ 6 : ℕ) : ℝ) :=
-          Real.log_le_log (by positivity) (by exact_mod_cast hM_le)
-        rw [Nat.cast_pow, Real.log_pow] at h2
-        have h3 := div_le_div_of_nonneg_right h2 hlog2_pos.le
-        push_cast at h1 h3 ⊢; rw [mul_div_assoc] at h3; linarith only [h1, h3]
-      have hl2 : (69 / 100 : ℝ) ≤ Real.log 2 := by linarith only [Real.log_two_gt_d9]
-      have hdiv2 : Real.log (n : ℝ) / Real.log 2 ≤ 2 * Real.log (n : ℝ) := by
-        rw [div_le_iff₀ hlog2_pos]; nlinarith only [hl2, hlogn_pos]
-      have hr0_R : (r₀ : ℝ) ≤ 2 * (((Nat.log 2 (k ^ 2 * n + d ^ 2 * k ^ 3 + d + 1) : ℕ) : ℝ) + 1) + 13 := by
-        exact_mod_cast r0TargetUnif_le_base_add_one d k n
-      nlinarith only [hr0_R, hlogM, hdiv2]
-    have hKtop_le_log : (K_top : ℝ) ≤ (k : ℝ) * Real.log (n : ℝ) := by
-      have h1 : (K_top : ℝ) ≤ (k : ℝ) * ((2 ^ d : ℕ) : ℝ) := by
-        dsimp only [K_top]; push_cast
-        exact mul_le_mul_of_nonneg_left (by exact_mod_cast Nat.pow_le_pow_right (by decide) (by omega : d - 1 ≤ d)) (Nat.cast_nonneg _)
-      have h2 : X ≤ Real.log (n : ℝ) := by
-        dsimp only [X]; rw [div_le_iff₀ (by positivity)]
-        have hk1 : (1 : ℝ) ≤ (k : ℝ) := by exact_mod_cast hk
-        have hl2 : (69 / 100 : ℝ) ≤ Real.log 2 := by linarith [Real.log_two_gt_d9]
-        have h16 : (1 : ℝ) ≤ 16 * (k : ℝ) * Real.log 2 := by nlinarith only [hk1, hl2]
-        nlinarith only [hε10, h16, hlogn_pos]
-      exact h1.trans (mul_le_mul_of_nonneg_left (h2d_le_X.trans h2) (Nat.cast_nonneg _))
     have hNA_n : C_A * (Real.log (n : ℝ)) ^ 2 ≤ (n : ℝ) ^ (ε / 16) :=
       hN_A n (le_trans (le_trans (le_max_left _ _) (le_max_left _ _)) hbig)
     have hNB_n : C_B * (Real.log (n : ℝ)) ^ 2 ≤ (n : ℝ) ^ (1 / 2 : ℝ) :=
@@ -961,230 +1214,10 @@ theorem thm_uniform_moving_shift_walsh_superpoly_Fq {k : ℕ} (hk : 1 ≤ k)
       hN_C n (le_trans (le_trans (le_max_left _ _) (le_trans (le_max_left _ _) (le_max_right _ _))) hbig)
     have hND_n : C_D * (Real.log (n : ℝ)) ^ 2 ≤ (n : ℝ) ^ (1 / 2 : ℝ) :=
       hN_D n (le_trans (le_trans (le_max_right _ _) (le_trans (le_max_left _ _) (le_max_right _ _))) hbig)
-    have hnrpow_ge1 : ∀ α : ℝ, 0 ≤ α → (1 : ℝ) ≤ (n : ℝ) ^ α := fun α hα =>
-      Real.one_le_rpow (by exact_mod_cast (by omega : 1 ≤ n)) hα
-    have hlog_sq_le : Real.log (n : ℝ) ≤ (Real.log (n : ℝ)) ^ 2 := by nlinarith only [hlogn_gt1]
-    have hj0_le_rpow : ((r₀ + j₀ + 1 : ℕ) : ℝ) ≤ (n : ℝ) ^ ((1 / 2 : ℝ) * ε) := by
-      have hnl : ((Nat.log 2 n : ℕ) : ℝ) + 1 ≤ (1 / Real.log 2 + 2) * Real.log (n : ℝ) := by
-        have hnat := nat_log2_le_real_log_35 (n := n) (by omega)
-        have heq : Real.log (n : ℝ) / Real.log 2 = (1 / Real.log 2) * Real.log (n : ℝ) := by ring
-        linarith only [hnat, heq, hlogn_gt1]
-      have hpart1 : 2 * (E_A : ℝ) * (((Nat.log 2 n : ℕ) : ℝ) + 1) ≤
-          (32 * (1 / Real.log 2 + 2) * (Real.log (n : ℝ)) ^ 2) * (n : ℝ) ^ ((7 / 16 : ℝ) * ε) := by
-        have hmul := mul_le_mul hEA_le_rpow hnl (by positivity) (by positivity)
-        have h2 := mul_le_mul_of_nonneg_left hmul (by norm_num : (0 : ℝ) ≤ 2)
-        have hcoef : (0 : ℝ) ≤ 32 * (1 / Real.log 2 + 2) * (n : ℝ) ^ ((7 / 16 : ℝ) * ε) := by positivity
-        nlinarith only [h2, hlog_sq_le, hcoef]
-      have hpart2 : (16 * (3 * (4 * (K_top : ℝ)) + 3) + 3 * (r₀ : ℝ) + 11) ≤
-          (200 * (k : ℝ) + 500) * (Real.log (n : ℝ)) ^ 2 := by
-        have h1sq : (1 : ℝ) ≤ (Real.log (n : ℝ)) ^ 2 := by nlinarith only [hlogn_gt1]
-        have hk0 : (0 : ℝ) ≤ (k : ℝ) := Nat.cast_nonneg k
-        nlinarith only [hKtop_le_log, hr0_le_log, hlog_sq_le, h1sq, hk0]
-      have hpart2' : (16 * (3 * (4 * (K_top : ℝ)) + 3) + 3 * (r₀ : ℝ) + 11) ≤
-          ((200 * (k : ℝ) + 500) * (Real.log (n : ℝ)) ^ 2) * (n : ℝ) ^ ((7 / 16 : ℝ) * ε) :=
-        le_mul_of_one_le_right (by positivity) (hnrpow_ge1 _ (by positivity)) |> le_trans hpart2
-      have hsum_nat : ((r₀ + j₀ + 1 : ℕ) : ℝ) =
-          2 * (E_A : ℝ) * (((Nat.log 2 n : ℕ) : ℝ) + 1) +
-            (16 * (3 * (4 * (K_top : ℝ)) + 3) + 3 * (r₀ : ℝ) + 11) := by
-        dsimp only [j₀]; push_cast; ring
-      rw [hsum_nat]
-      calc _ ≤ (C_A * (Real.log (n : ℝ)) ^ 2) * (n : ℝ) ^ ((7 / 16 : ℝ) * ε) := by
-            dsimp only [C_A]; linarith only [hpart1, hpart2']
-        _ ≤ (n : ℝ) ^ (ε / 16) * (n : ℝ) ^ ((7 / 16 : ℝ) * ε) :=
-            mul_le_mul_of_nonneg_right hNA_n (Real.rpow_nonneg hn_pos.le _)
-        _ = (n : ℝ) ^ ((1 / 2 : ℝ) * ε) := by rw [← Real.rpow_add hn_pos]; congr 1; ring
-    have hj0_rpow : (j₀ : ℝ) ≤ (n : ℝ) ^ ((1 / 2 : ℝ) * ε) :=
-      le_trans (by exact_mod_cast (by omega : j₀ ≤ r₀ + j₀ + 1)) hj0_le_rpow
-    have hsqrt_le_n : (n : ℝ) ^ (1 / 2 : ℝ) ≤ (n : ℝ) := by
-      conv_rhs => rw [← Real.rpow_one (n : ℝ)]
-      exact Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast (by omega : 1 ≤ n)) (by norm_num)
-    have h16d : 16 * d ≤ n := by
-      have hR : 16 * (d : ℝ) ≤ (n : ℝ) := by
-        have hCB : (16 : ℝ) ≤ C_B := by dsimp only [C_B]; linarith only [show (0 : ℝ) ≤ 64 * (k : ℝ) * (4 + 4 * (qK K : ℝ)) + 20000 * (1 / Real.log 2 + 2) by positivity]
-        have h1 : 16 * Real.log (n : ℝ) ≤ C_B * (Real.log (n : ℝ)) ^ 2 := by nlinarith only [hCB, hlogn_gt1]
-        linarith only [hd_le_logn, h1, hNB_n, hsqrt_le_n]
-      exact_mod_cast hR
-    have h16r0 : 16 * r₀ ≤ n := by
-      have hR : 16 * (r₀ : ℝ) ≤ (n : ℝ) := by
-        have hCB : (1000 : ℝ) ≤ C_B := by dsimp only [C_B]; linarith only [show (0 : ℝ) ≤ 64 * (k : ℝ) * (4 + 4 * (qK K : ℝ)) + 20000 * (1 / Real.log 2 + 2) by positivity]
-        have h1 : 16 * (r₀ : ℝ) ≤ 1000 * (Real.log (n : ℝ)) ^ 2 := by nlinarith only [hr0_le_log, hlogn_gt1]
-        have hsq0 : (0 : ℝ) ≤ (Real.log (n : ℝ)) ^ 2 := sq_nonneg _
-        nlinarith only [h1, hCB, hNB_n, hsqrt_le_n, hsq0]
-      exact_mod_cast hR
-    have hnrpow_half : (n : ℝ) ^ ((1 / 2 : ℝ) * ε) ≤ (n : ℝ) ^ (1 / 2 : ℝ) :=
-      Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast (by omega : 1 ≤ n)) (by linarith only [hε10])
-    have hnrpow_eps : (n : ℝ) ^ ε ≤ (n : ℝ) ^ (1 / 2 : ℝ) :=
-      Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast (by omega : 1 ≤ n)) (by linarith only [hε10])
-    have hsqrt_sq : (n : ℝ) ^ (1 / 2 : ℝ) * (n : ℝ) ^ (1 / 2 : ℝ) = (n : ℝ) := by
-      rw [← Real.rpow_add hn_pos]; norm_num
-    have h32dj0 : 32 * d * j₀ ≤ n := by
-      have hR : 32 * (d : ℝ) * (j₀ : ℝ) ≤ (n : ℝ) := calc
-        _ ≤ (32 * Real.log (n : ℝ)) * (n : ℝ) ^ ((1 / 2 : ℝ) * ε) :=
-          mul_le_mul (mul_le_mul_of_nonneg_left hd_le_logn (by norm_num)) hj0_rpow (Nat.cast_nonneg _) (by positivity)
-        _ ≤ (C_B * (Real.log (n : ℝ)) ^ 2) * (n : ℝ) ^ (1 / 2 : ℝ) :=
-          mul_le_mul (by
-            have hCB : (32 : ℝ) ≤ C_B := by dsimp only [C_B]; linarith only [show (0 : ℝ) ≤ 64 * (k : ℝ) * (4 + 4 * (qK K : ℝ)) + 20000 * (1 / Real.log 2 + 2) by positivity]
-            exact mul_le_mul hCB hlog_sq_le hlogn_pos.le (by dsimp only [C_B]; positivity)) hnrpow_half (Real.rpow_nonneg hn_pos.le _) (by positivity)
-        _ ≤ (n : ℝ) ^ (1 / 2 : ℝ) * (n : ℝ) ^ (1 / 2 : ℝ) :=
-          mul_le_mul_of_nonneg_right hNB_n (Real.rpow_nonneg hn_pos.le _)
-        _ = (n : ℝ) := hsqrt_sq
-      exact_mod_cast hR
-    have h32R : 32 * K_top * (4 * j₀ + 4 * qK K * j₀ ^ 2) ≤ n := by
-      have hj0sq : (j₀ : ℝ) ^ 2 ≤ (n : ℝ) ^ ε := by
-        calc (j₀ : ℝ) ^ 2 ≤ ((n : ℝ) ^ ((1 / 2 : ℝ) * ε)) ^ 2 := pow_le_pow_left₀ (Nat.cast_nonneg _) hj0_rpow 2
-          _ = (n : ℝ) ^ ε := by
-              rw [← Real.rpow_natCast ((n : ℝ) ^ _) 2, ← Real.rpow_mul hn_pos.le]; congr 1; push_cast; ring
-      have hR : 32 * (K_top : ℝ) * (4 * (j₀ : ℝ) + 4 * (qK K : ℝ) * (j₀ : ℝ) ^ 2) ≤ (n : ℝ) := calc
-        _ ≤ 32 * ((k : ℝ) * Real.log (n : ℝ)) * ((4 + 4 * (qK K : ℝ)) * (n : ℝ) ^ ε) := by
-          refine mul_le_mul (mul_le_mul_of_nonneg_left hKtop_le_log (by norm_num)) ?_ (by positivity) (by positivity)
-          have hj01 : (j₀ : ℝ) ≤ (n : ℝ) ^ ε :=
-            hj0_rpow.trans (Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast (by omega : 1 ≤ n)) (by linarith only [hεpos]))
-          have hq0 : (0 : ℝ) ≤ (qK K : ℝ) := by positivity
-          nlinarith only [hj01, hj0sq, hq0]
-        _ = (32 * (k : ℝ) * (4 + 4 * (qK K : ℝ)) * Real.log (n : ℝ)) * (n : ℝ) ^ ε := by ring
-        _ ≤ (C_B * (Real.log (n : ℝ)) ^ 2) * (n : ℝ) ^ (1 / 2 : ℝ) :=
-          mul_le_mul (by
-            have hCB : 32 * (k : ℝ) * (4 + 4 * (qK K : ℝ)) ≤ C_B := by
-              dsimp only [C_B]; linarith only [show (0 : ℝ) ≤ 32 * (k : ℝ) * (4 + 4 * (qK K : ℝ)) + 20000 * (1 / Real.log 2 + 2) + 1000 by positivity]
-            exact mul_le_mul hCB hlog_sq_le hlogn_pos.le (by dsimp only [C_B]; positivity)) hnrpow_eps (Real.rpow_nonneg hn_pos.le _) (by positivity)
-        _ ≤ (n : ℝ) ^ (1 / 2 : ℝ) * (n : ℝ) ^ (1 / 2 : ℝ) :=
-          mul_le_mul_of_nonneg_right hNB_n (Real.rpow_nonneg hn_pos.le _)
-        _ = (n : ℝ) := hsqrt_sq
-      exact_mod_cast hR
-    have h1024E : 1024 * E_A * (Nat.log 2 n + 1) ≤ n := by
-      have hnl : ((Nat.log 2 n : ℕ) : ℝ) + 1 ≤ (1 / Real.log 2 + 2) * Real.log (n : ℝ) := by
-        have hnat := nat_log2_le_real_log_35 (n := n) (by omega)
-        have heq : Real.log (n : ℝ) / Real.log 2 = (1 / Real.log 2) * Real.log (n : ℝ) := by ring
-        linarith only [hnat, heq, hlogn_gt1]
-      have hR : 1024 * (E_A : ℝ) * (((Nat.log 2 n : ℕ) : ℝ) + 1) ≤ (n : ℝ) := calc
-        _ ≤ 1024 * (16 * (n : ℝ) ^ ((7 / 16 : ℝ) * ε)) * ((1 / Real.log 2 + 2) * Real.log (n : ℝ)) :=
-          mul_le_mul (mul_le_mul_of_nonneg_left hEA_le_rpow (by norm_num)) hnl (by positivity) (by positivity)
-        _ = (16384 * (1 / Real.log 2 + 2) * Real.log (n : ℝ)) * (n : ℝ) ^ ((7 / 16 : ℝ) * ε) := by ring
-        _ ≤ (C_B * (Real.log (n : ℝ)) ^ 2) * (n : ℝ) ^ (1 / 2 : ℝ) :=
-          mul_le_mul (by
-            have hCB : 16384 * (1 / Real.log 2 + 2) ≤ C_B := by
-              dsimp only [C_B]; linarith only [show (0 : ℝ) ≤ 64 * (k : ℝ) * (4 + 4 * (qK K : ℝ)) + 3616 * (1 / Real.log 2 + 2) + 1000 by positivity]
-            exact mul_le_mul hCB hlog_sq_le hlogn_pos.le (by dsimp only [C_B]; positivity))
-            (Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast (by omega : 1 ≤ n)) (by linarith only [hε10]))
-            (Real.rpow_nonneg hn_pos.le _) (by positivity)
-        _ ≤ (n : ℝ) ^ (1 / 2 : ℝ) * (n : ℝ) ^ (1 / 2 : ℝ) :=
-          mul_le_mul_of_nonneg_right hNB_n (Real.rpow_nonneg hn_pos.le _)
-        _ = (n : ℝ) := hsqrt_sq
-      exact_mod_cast hR
-    have hclean := abs_fullSpaceWalshCorrK_le_clean_unif (K := K) hk hd1 h hinj hh_lt γ
-      h4096 h16d h16r0 (by dsimp only [j₀, E_A, K_top, A]; omega) h32dj0 h32R h1024E
-    have h4_le_neps : (4 : ℝ) ≤ (n : ℝ) ^ ε := by
-      have hL3 : Real.log 4 / ε ≤ Real.log (n : ℝ) :=
-        le_trans (le_trans (le_max_left _ _) (le_trans (le_max_right _ _) (le_max_right _ _))) hlogn_ge_L
-      have h1 : Real.log 4 ≤ ε * Real.log (n : ℝ) := by linarith only [(div_le_iff₀ hεpos).mp hL3]
-      rw [Real.rpow_def_of_pos hn_pos, mul_comm (Real.log (n : ℝ))]
-      calc (4 : ℝ) = Real.exp (Real.log 4) := (Real.exp_log (by norm_num)).symm
-        _ ≤ Real.exp (ε * Real.log (n : ℝ)) := Real.exp_le_exp.mpr h1
-    have hbd1 : ((d : ℝ) * (2 : ℝ) ^ (24 * k + 11) + 13 * (d : ℝ) * (k : ℝ)) * (4 / (n : ℝ)) ^ (2 * d) ≤
-        (n : ℝ) ^ (-(1 - ε) * (d : ℝ)) := by
-      have hpref : (d : ℝ) * (2 : ℝ) ^ (24 * k + 11) + 13 * (d : ℝ) * (k : ℝ) ≤ (n : ℝ) ^ (1 / 2 : ℝ) := by
-        have h1 : (d : ℝ) * (2 : ℝ) ^ (24 * k + 11) + 13 * (d : ℝ) * (k : ℝ) ≤ C_D * (Real.log (n : ℝ)) ^ 2 := by
-          have hCD : (2 : ℝ) ^ (24 * k + 11) + 13 * (k : ℝ) ≤ C_D := by
-            dsimp only [C_D]
-            have hpow : (2 : ℝ) ^ (24 * k + 11) ≤ (2 : ℝ) ^ (24 * k + 12) := pow_le_pow_right₀ (by norm_num) (by omega)
-            linarith only [hpow]
-          calc (d : ℝ) * (2 : ℝ) ^ (24 * k + 11) + 13 * (d : ℝ) * (k : ℝ)
-              = ((2 : ℝ) ^ (24 * k + 11) + 13 * (k : ℝ)) * (d : ℝ) := by ring
-            _ ≤ C_D * (Real.log (n : ℝ)) ^ 2 :=
-                mul_le_mul hCD (hd_le_logn.trans hlog_sq_le) (Nat.cast_nonneg d) (by dsimp only [C_D]; positivity)
-        exact h1.trans hND_n
-      have h4sq : (4 : ℝ) ^ (2 * d) ≤ ((n : ℝ) ^ ε) ^ (2 * d) := pow_le_pow_left₀ (by norm_num) h4_le_neps (2 * d)
-      have h2d_eq : (4 / (n : ℝ)) ^ (2 * d) ≤ (n : ℝ) ^ (-2 * (1 - ε) * (d : ℝ)) := by
-        rw [div_pow]
-        calc (4 : ℝ) ^ (2 * d) / (n : ℝ) ^ (2 * d)
-            ≤ ((n : ℝ) ^ ε) ^ (2 * d) / (n : ℝ) ^ (2 * d) :=
-              div_le_div_of_nonneg_right h4sq (pow_nonneg hn_pos.le _)
-          _ = (n : ℝ) ^ (-2 * (1 - ε) * (d : ℝ)) := by
-              rw [← Real.rpow_natCast ((n : ℝ) ^ ε), ← Real.rpow_mul hn_pos.le,
-                ← Real.rpow_natCast (n : ℝ) (2 * d), ← Real.rpow_sub hn_pos]
-              congr 1; push_cast; ring
-      have hexp_le : (1 / 2 : ℝ) + (-2 * (1 - ε) * (d : ℝ)) ≤ -(1 - ε) * (d : ℝ) := by
-        have hd1R : (1 : ℝ) ≤ (d : ℝ) := by exact_mod_cast hd1
-        nlinarith only [hε10, hd1R]
-      calc ((d : ℝ) * (2 : ℝ) ^ (24 * k + 11) + 13 * (d : ℝ) * (k : ℝ)) * (4 / (n : ℝ)) ^ (2 * d)
-          ≤ (n : ℝ) ^ (1 / 2 : ℝ) * (n : ℝ) ^ (-2 * (1 - ε) * (d : ℝ)) :=
-            mul_le_mul hpref h2d_eq (by positivity) (Real.rpow_nonneg hn_pos.le _)
-        _ = (n : ℝ) ^ ((1 / 2 : ℝ) + (-2 * (1 - ε) * (d : ℝ))) := (Real.rpow_add hn_pos _ _).symm
-        _ ≤ (n : ℝ) ^ (-(1 - ε) * (d : ℝ)) :=
-            Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast (by omega : 1 ≤ n)) hexp_le
-    set jMin := Nat.log 2 (2 * d) + 1
-    set B_det := d ^ 3 * k ^ 3 * (5 * r₀ + n + 1)
-    set T_det := max jMin (Nat.log 2 (B_det + 1) + 1)
-    have hTdet_le : (T_det : ℝ) ≤ 9 * (1 / Real.log 2 + 2) * Real.log (n : ℝ) := by
-      have hjM : (jMin : ℝ) ≤ (1 / Real.log 2 + 2) * Real.log (n : ℝ) := by
-        have h1 : 2 * d ≤ n := by omega
-        have h2 : Nat.log 2 (2 * d) ≤ Nat.log 2 n := Nat.log_mono_right h1
-        have h3 : ((Nat.log 2 n : ℕ) : ℝ) + 1 ≤ (1 / Real.log 2 + 2) * Real.log (n : ℝ) := by
-          have hnat := nat_log2_le_real_log_35 (n := n) (by omega)
-          have heq : Real.log (n : ℝ) / Real.log 2 = (1 / Real.log 2) * Real.log (n : ℝ) := by ring
-          linarith only [hnat, heq, hlogn_gt1]
-        dsimp only [jMin]; exact le_trans (by exact_mod_cast (by omega : Nat.log 2 (2 * d) + 1 ≤ Nat.log 2 n + 1)) h3
-      have hB_le : B_det + 1 ≤ n ^ 8 := by
-        have ha : d ^ 3 ≤ n ^ 3 := Nat.pow_le_pow_left hd_le_n 3
-        have hb : k ^ 3 ≤ n ^ 3 := Nat.pow_le_pow_left hk_le_n 3
-        have hc : 5 * r₀ + n + 1 < n ^ 2 := by nlinarith
-        have hmul : d ^ 3 * k ^ 3 * (5 * r₀ + n + 1) < n ^ 3 * n ^ 3 * n ^ 2 :=
-          Nat.lt_of_le_of_lt (Nat.mul_le_mul_right _ (Nat.mul_le_mul ha hb))
-            (Nat.mul_lt_mul_of_pos_left hc (by positivity))
-        have h8 : n ^ 3 * n ^ 3 * n ^ 2 = n ^ 8 := by ring
-        dsimp only [B_det]; omega
-      have hlogB : ((Nat.log 2 (B_det + 1) + 1 : ℕ) : ℝ) ≤ 9 * (1 / Real.log 2 + 2) * Real.log (n : ℝ) := by
-        have h1 := nat_log2_le_real_log_35 (n := B_det + 1) (by omega)
-        have h2 : Real.log ((B_det + 1 : ℕ) : ℝ) ≤ Real.log ((n ^ 8 : ℕ) : ℝ) :=
-          Real.log_le_log (by positivity) (by exact_mod_cast hB_le)
-        rw [Nat.cast_pow, Real.log_pow] at h2
-        have h3 := div_le_div_of_nonneg_right h2 hlog2_pos.le
-        push_cast at h1 h3 ⊢; rw [mul_div_assoc] at h3
-        have heq : Real.log (n : ℝ) / Real.log 2 = (1 / Real.log 2) * Real.log (n : ℝ) := by ring
-        have hinv0 : (0 : ℝ) ≤ 1 / Real.log 2 := by positivity
-        nlinarith only [h1, h3, heq, hlogn_gt1, hinv0]
-      dsimp only [T_det]
-      push_cast at hlogB ⊢
-      have hterm0 : (0 : ℝ) ≤ (1 / Real.log 2 + 2) * Real.log (n : ℝ) := by positivity
-      exact max_le (hjM.trans (by linarith only [hterm0])) hlogB
-    have hbd2 : 2 * (16 * Real.exp 9 * (k : ℝ) * (d : ℝ) * (T_det : ℝ) * ((r₀ + j₀ + 1 : ℕ) : ℝ) / (n : ℝ)) ^ d ≤
-        2 * (n : ℝ) ^ (-(1 - ε) * (d : ℝ)) := by
-      have hnum : 16 * Real.exp 9 * (k : ℝ) * (d : ℝ) * (T_det : ℝ) * ((r₀ + j₀ + 1 : ℕ) : ℝ) ≤ (n : ℝ) ^ ε := by
-        have hpref : 16 * Real.exp 9 * (k : ℝ) * (d : ℝ) * (T_det : ℝ) ≤ C_C * (Real.log (n : ℝ)) ^ 3 := by
-          have h1 : (d : ℝ) * (T_det : ℝ) ≤ 9 * (1 / Real.log 2 + 2) * (Real.log (n : ℝ)) ^ 2 := by
-            have := mul_le_mul hd_le_logn hTdet_le (Nat.cast_nonneg _) hlogn_pos.le
-            linarith only [this]
-          have h2 : 16 * Real.exp 9 * (k : ℝ) * ((d : ℝ) * (T_det : ℝ)) ≤
-              (144 * Real.exp 9 * (k : ℝ) * (1 / Real.log 2 + 2)) * (Real.log (n : ℝ)) ^ 2 := by
-            have := mul_le_mul_of_nonneg_left h1 (by positivity : (0 : ℝ) ≤ 16 * Real.exp 9 * (k : ℝ))
-            linarith only [this]
-          have hsq3 : (Real.log (n : ℝ)) ^ 2 ≤ (Real.log (n : ℝ)) ^ 3 := by nlinarith only [hlogn_gt1]
-          have h1le : (1 : ℝ) ≤ (1 / Real.log 2 + 2) := by linarith only [show (0 : ℝ) ≤ 1 / Real.log 2 by positivity]
-          have hCC : 144 * Real.exp 9 * (k : ℝ) * (1 / Real.log 2 + 2) ≤ C_C := by
-            dsimp only [C_C]
-            have hsq_ge : (1 / Real.log 2 + 2) ≤ (1 / Real.log 2 + 2) ^ 2 := by nlinarith only [h1le]
-            have hmul := mul_le_mul_of_nonneg_left hsq_ge (by positivity : (0 : ℝ) ≤ 144 * Real.exp 9 * (k : ℝ))
-            have hpos := (by positivity : (0 : ℝ) ≤ 112 * Real.exp 9 * (k : ℝ) * (1 / Real.log 2 + 2) ^ 2)
-            linarith only [hmul, hpos]
-          calc 16 * Real.exp 9 * (k : ℝ) * (d : ℝ) * (T_det : ℝ)
-              = 16 * Real.exp 9 * (k : ℝ) * ((d : ℝ) * (T_det : ℝ)) := by ring
-            _ ≤ C_C * (Real.log (n : ℝ)) ^ 3 :=
-                h2.trans (mul_le_mul hCC hsq3 (sq_nonneg _) (by positivity))
-        calc _ ≤ (C_C * (Real.log (n : ℝ)) ^ 3) * (n : ℝ) ^ ((1 / 2 : ℝ) * ε) :=
-              mul_le_mul hpref hj0_le_rpow (Nat.cast_nonneg _) (by positivity)
-          _ ≤ (n : ℝ) ^ (ε / 2) * (n : ℝ) ^ ((1 / 2 : ℝ) * ε) :=
-              mul_le_mul_of_nonneg_right hNC_n (Real.rpow_nonneg hn_pos.le _)
-          _ = (n : ℝ) ^ ε := by rw [← Real.rpow_add hn_pos]; congr 1; ring
-      have hbase : 16 * Real.exp 9 * (k : ℝ) * (d : ℝ) * (T_det : ℝ) * ((r₀ + j₀ + 1 : ℕ) : ℝ) / (n : ℝ) ≤
-          (n : ℝ) ^ (-(1 - ε)) := by
-        calc _ ≤ (n : ℝ) ^ ε / (n : ℝ) := div_le_div_of_nonneg_right hnum hn_pos.le
-          _ = (n : ℝ) ^ (-(1 - ε)) := by
-              rw [show (n : ℝ) ^ ε / (n : ℝ) = (n : ℝ) ^ ε / (n : ℝ) ^ (1 : ℝ) by rw [Real.rpow_one],
-                ← Real.rpow_sub hn_pos]; congr 1; ring
-      calc _ ≤ 2 * ((n : ℝ) ^ (-(1 - ε))) ^ d :=
-            mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) hbase d) (by norm_num)
-        _ = 2 * (n : ℝ) ^ (-(1 - ε) * (d : ℝ)) := by
-            rw [← Real.rpow_natCast ((n : ℝ) ^ _) d, ← Real.rpow_mul hn_pos.le]
+    have hdepth := uniform_walsh_at_depth (K := K) hk hd1 h hinj hh_lt γ hεpos hε10
+      h4096 hlogn_gt1 ((le_max_left _ _).trans hlogn_ge_L)
+      ((le_max_left _ _).trans ((le_max_right _ _).trans ((le_max_right _ _).trans hlogn_ge_L)))
+      hd_le_logn h2d_le_X hNA_n hNB_n hNC_n hND_n
     have hexp_final : (n : ℝ) ^ (-(1 - ε) * (d : ℝ)) ≤
         Real.exp (-c * Real.log (n : ℝ) * Real.log (Real.log (n : ℝ))) := by
       rw [Real.rpow_def_of_pos hn_pos]
@@ -1205,9 +1238,7 @@ theorem thm_uniform_moving_shift_walsh_superpoly_Fq {k : ℕ} (hk : 1 ≤ k)
       nlinarith only [hd_comb, hlogn_pos]
     have h3_le : (3 : ℝ) ≤ C := le_max_left _ _
     calc |fullSpaceWalshCorrK K h n γ|
-        ≤ (n : ℝ) ^ (-(1 - ε) * (d : ℝ)) + 2 * (n : ℝ) ^ (-(1 - ε) * (d : ℝ)) :=
-          hclean.trans (add_le_add hbd1 hbd2)
-      _ = 3 * (n : ℝ) ^ (-(1 - ε) * (d : ℝ)) := by ring
+        ≤ 3 * (n : ℝ) ^ (-(1 - ε) * (d : ℝ)) := hdepth
       _ ≤ C * Real.exp (-c * Real.log (n : ℝ) * Real.log (Real.log (n : ℝ))) :=
           mul_le_mul h3_le hexp_final (Real.rpow_nonneg hn_pos.le _) (by linarith only [h3_le])
   · push Not at hbig

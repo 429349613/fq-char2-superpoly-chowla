@@ -234,9 +234,9 @@ Given a fixed shift tuple `us` and base point `x` such that every dilated shifte
 the `K_j`-fibre average of `deltaListR us (dilCorrIntegrandK c a n') (x + v)` is bounded by
 `vdcPowConst (4 * K_eff) 1 (2 * K_eff) / mW^A`, calling `Part32b.genLam_vdc_avg_le_of_params_pow`
 directly with `Λ_r ∈ {c_i, π_j * c_i}`! -/
-theorem good_fibre_avg_le_genLam_dil {L n' j r₀ dD mW δ hstar j₀ D₀ Wstar y_min A E_A : ℕ}
-    (hL : 1 ≤ L) (hodd : n' + r₀ = 2 * dD + 1) (hmW : dD + mW = n') (hmW48 : 48 ≤ mW)
-    (hj01 : 1 ≤ j₀) (hr0j0 : r₀ ≤ j₀) (hδj0 : δ ≤ j₀)
+theorem good_fibre_avg_le_genLam_dil_of_row_degrees {L n' j r₀ dD mW δ hstar j₀ D₀ Wstar y_min A E_A : ℕ}
+    (hL : 1 ≤ L) (hpar : n' + r₀ = 2 * dD + 1 ∨ n' + r₀ = 2 * dD) (hmW : dD + mW = n') (hmW48 : 48 ≤ mW)
+    (hj01 : 1 ≤ j₀) (hr0j0 : r₀ ≤ j₀)
     (hDrem_lo : (mW + 1) / 2 + hstar + D₀ + 3 * δ + 1 ≤ mW)
     (hslack : 2 * (dD + δ) + 6 * j₀ < 3 * mW)
     (hj0_qtr : j₀ ≤ mW / 4)
@@ -251,11 +251,18 @@ theorem good_fibre_avg_le_genLam_dil {L n' j r₀ dD mW δ hstar j₀ D₀ Wstar
       (mW : ℝ) ^ (-(E_A : ℤ)))
     (hmW16_m : (qK K : ℝ) ^ (-((mW / 16 : ℕ) : ℤ)) ≤ (mW : ℝ) ^ (-(E_A : ℤ)))
     (πj : K[X]) (hπm : πj.Monic) (hπi : Irreducible πj) (hπd : πj.natDegree = r₀)
-    (c a : Fin L → K[X]) (hcm : ∀ i, (c i).Monic) (hcδ : ∀ i, (c i).natDegree ≤ δ)
-    (ha_lt : ∀ i, (a i).natDegree < n')
+    (c a : Fin L → K[X]) (hcδ : ∀ i, (c i).natDegree ≤ δ)
+    (hrows : ∀ G : MonicDegK K n', ∀ i,
+      (axisD πj ((c i)^2 * G.1 + a i)).Monic ∧
+      (axisD πj ((c i)^2 * G.1 + a i)).natDegree = dD + (c i).natDegree ∧
+      (axisE πj ((c i)^2 * G.1 + a i)).natDegree ≤ dD + (c i).natDegree)
     (us : List (degreeLT K n')) (hus : us.length = j) (x : degreeLT K n')
     (hgood : ∀ ε : Fin j → Bool,
       ¬ isDilAxisBadK πj c a hstar j₀ D₀ Wstar y_min δ (monicOfDegLT (K := K) n' (x + bitShiftSum us (ε ∘ Fin.cast hus))).1)
+    (hlarge_coprime : ∀ (ε : Fin j → Bool) (i : Fin L) (P : K[X]),
+      P.Monic → Irreducible P → j₀ < P.natDegree →
+      P ∣ axisD πj ((c i) ^ 2 * (monicOfDegLT (K := K) n' (x + bitShiftSum us (ε ∘ Fin.cast hus))).1 + a i) →
+      ¬ P ∣ c i)
     (hnocoll : ¬ hasDilCrossCollK πj c a j₀ us hus x) :
     let hdeg : πj.natDegree + 2 * mW ≤ n' + 1 := by rw [hπd]; omega
     let K_eff := L * 2 ^ j
@@ -278,7 +285,7 @@ theorem good_fibre_avg_le_genLam_dil {L n' j r₀ dD mW δ hstar j₀ D₀ Wstar
   let E_of : Idx → K[X] := fun r => axisE πj (F_of r)
   have hDE_deg : ∀ r : Idx, (D_of r).Monic ∧ (D_of r).natDegree = dD + (c r.2).natDegree ∧
       (E_of r).natDegree ≤ dD + (c r.2).natDegree := fun r =>
-    dil_axisD_monic_and_deg hπm hπd hodd (hcm r.2) (G_of r).2.1 (G_of r).2.2 (ha_lt r.2)
+    hrows (G_of r) r.2
   have hgood_r : ∀ r : Idx,
       (sqfullPartK (D_of r)).natDegree ≤ hstar + 2 * δ ∧
       (j0SmoothSqfK j₀ (D_of r)).natDegree ≤ D₀ + δ ∧
@@ -293,7 +300,7 @@ theorem good_fibre_avg_le_genLam_dil {L n' j r₀ dD mW δ hstar j₀ D₀ Wstar
   let caff_of : Idx → K[X] × K[X] := fun r =>
     if πj ∣ D_of r then splitPairK (E_of r /ₘ πj) else splitPairK (E_of r)
   let eps_of : Idx → ℤ := fun r =>
-    if πj ∣ D_of r then -(oddInfSignK K (mW - 1 + (c r.2).natDegree))
+    if πj ∣ D_of r then -(oddInfSignK K ((dD - r₀) + (c r.2).natDegree))
     else -(oddInfSignK K (dD + (c r.2).natDegree))
   let ind_of : Idx → (K[X] × K[X]) → ℤ := fun r y =>
     if πj ∣ D_of r then case2IndicatorK πj (E_of r /ₘ πj) (D_of r /ₘ πj) (c r.2 * frobNormMapK y) else 1
@@ -313,7 +320,7 @@ theorem good_fibre_avg_le_genLam_dil {L n' j r₀ dD mW δ hstar j₀ D₀ Wstar
         rw [Polynomial.Monic]
         have hlc := congrArg Polynomial.leadingCoeff hmul
         rw [Polynomial.leadingCoeff_mul, hπm.leadingCoeff, one_mul, hD.1.leadingCoeff] at hlc; exact hlc
-      have hqd : (D_of r /ₘ πj).natDegree = mW - 1 + (c r.2).natDegree := by
+      have hqd : (D_of r /ₘ πj).natDegree = (dD - r₀) + (c r.2).natDegree := by
         have hd := congrArg Polynomial.natDegree hmul
         rw [Polynomial.natDegree_mul hπm.ne_zero hqm.ne_zero, hπd, hD.2.1] at hd; omega
       have hsum_deg := sqfull_mul_j0smooth_deg_le_of_div_34 (j₀ := j₀) hD.1 hπm hπD
@@ -342,7 +349,7 @@ theorem good_fibre_avg_le_genLam_dil {L n' j r₀ dD mW δ hstar j₀ D₀ Wstar
       have hEmul : πj * (E_of r /ₘ πj) = E_of r := by
         have h1 := Polynomial.modByMonic_add_div (E_of r) πj
         rw [(Polynomial.modByMonic_eq_zero_iff_dvd hπm).mpr (axis_case2_dvd_E hπi hπD), zero_add] at h1; exact h1
-      have hEdeg : (E_of r /ₘ πj).natDegree ≤ mW - 1 + (c r.2).natDegree := by
+      have hEdeg : (E_of r /ₘ πj).natDegree ≤ (dD - r₀) + (c r.2).natDegree := by
         by_cases h0 : E_of r /ₘ πj = 0
         · rw [h0, Polynomial.natDegree_zero]; exact Nat.zero_le _
         · have hd := congrArg Polynomial.natDegree hEmul
@@ -350,10 +357,10 @@ theorem good_fibre_avg_le_genLam_dil {L n' j r₀ dD mW δ hstar j₀ D₀ Wstar
       have hGeq : E_of r /ₘ πj + c r.2 * frobNormMapK y =
           frobNormMapK (genLamAffineK (c r.2) (splitPairK (E_of r /ₘ πj)) y) + 0 := by
         rw [add_zero]; exact dil_case2_frobNorm_eq πj (c r.2) (F_of r) y
-      have hcWdeg : (c r.2 * frobNormMapK y).natDegree ≤ mW - 1 + (c r.2).natDegree :=
+      have hcWdeg : (c r.2 * frobNormMapK y).natDegree ≤ (dD - r₀) + (c r.2).natDegree :=
         Polynomial.natDegree_mul_le.trans (by omega)
       have hGdeg : (frobNormMapK (genLamAffineK (c r.2) (splitPairK (E_of r /ₘ πj)) y) + 0).natDegree ≤
-          mW - 1 + (c r.2).natDegree := by
+          (dD - r₀) + (c r.2).natDegree := by
         rw [← hGeq]; exact (Polynomial.natDegree_add_le _ _).trans (max_le hEdeg hcWdeg)
       have hDmul : πj * (D_of r /ₘ πj) = D_of r := by
         have h1 := Polynomial.modByMonic_add_div (D_of r) πj
@@ -362,14 +369,14 @@ theorem good_fibre_avg_le_genLam_dil {L n' j r₀ dD mW δ hstar j₀ D₀ Wstar
         rw [Polynomial.Monic]
         have hlc := congrArg Polynomial.leadingCoeff hDmul
         rw [Polynomial.leadingCoeff_mul, hπm.leadingCoeff, one_mul, hD.1.leadingCoeff] at hlc; exact hlc
-      have hDd' : (D_of r /ₘ πj).natDegree = mW - 1 + (c r.2).natDegree := by
+      have hDd' : (D_of r /ₘ πj).natDegree = (dD - r₀) + (c r.2).natDegree := by
         have hd := congrArg Polynomial.natDegree hDmul
         rw [Polynomial.natDegree_mul hπm.ne_zero hDm'.ne_zero, hπd, hD.2.1] at hd; omega
       change -case2IndicatorK πj (E_of r /ₘ πj) (D_of r /ₘ πj) (c r.2 * frobNormMapK y) *
           muK ((E_of r /ₘ πj + c r.2 * frobNormMapK y) ^ 2 + Polynomial.X * (D_of r /ₘ πj) ^ 2) = _
       rw [hGeq]
       have hcrt := single_crt_split_of_sign_K (M := D_of r /ₘ πj) (u := 0) hDm'
-        (genLamAffineK (c r.2) (splitPairK (E_of r /ₘ πj)) y) (oddInfSignK K (mW - 1 + (c r.2).natDegree))
+        (genLamAffineK (c r.2) (splitPairK (E_of r /ₘ πj)) y) (oddInfSignK K ((dD - r₀) + (c r.2).natDegree))
         (fun W hcop hW => muK_frob_single_odd (by omega) hGdeg hDm' hDd' hcop hW)
       rw [hcrt]; unfold chiMultiPK_genLam; ring
     · rw [muK_dil_axis_case1 hπi hπD (frobNormMapK y)]
@@ -392,19 +399,19 @@ theorem good_fibre_avg_le_genLam_dil {L n' j r₀ dD mW δ hstar j₀ D₀ Wstar
   let r0_idx : Idx := (fun _ => false, ⟨0, hL⟩)
   let S_lg : Idx → Finset K[X] := fun r => (irredSuppK (sqfreePartK (M_of r))).filter (fun P => j₀ < P.natDegree)
   let S_sm : Idx → Finset K[X] := fun r => (irredSuppK (sqfreePartK (M_of r))).filter (fun P => P.natDegree ≤ j₀)
+  have hP_D : ∀ r (P : K[X]), P ∈ S_lg r → P ∣ D_of r := fun r P hPr => by
+    have hm := (Finset.mem_filter.mp hPr).1
+    have h1' : P ∣ sqfreePartK (M_of r) := ((mem_irredSuppK_iff (sqfreePartK_monic _).ne_zero).mp hm).2.2
+    have h2' : sqfreePartK (M_of r) ∣ M_of r :=
+      ⟨sqfullPartK (M_of r), monic_eq_sqfreePartK_mul_sqfullPartK (hM_props r).1⟩
+    exact dvd_trans (dvd_trans h1' h2') (hM_props r).2.1
   have hSlg_disj : ∀ r₁ r₂ : Idx, r₁ ≠ r₂ → Disjoint (S_lg r₁) (S_lg r₂) := by
     intro r₁ r₂ hne
     rw [Finset.disjoint_left]; intro P hP1 hP2
     have h1 := Finset.mem_filter.mp hP1
     have hPm := monic_of_mem_irredSuppK h1.1
     have hPi := irreducible_of_mem_irredSuppK h1.1
-    have hP_D : ∀ r, P ∈ S_lg r → P ∣ D_of r := fun r hPr => by
-      have hm := (Finset.mem_filter.mp hPr).1
-      have h1' : P ∣ sqfreePartK (M_of r) := ((mem_irredSuppK_iff (sqfreePartK_monic _).ne_zero).mp hm).2.2
-      have h2' : sqfreePartK (M_of r) ∣ M_of r :=
-        ⟨sqfullPartK (M_of r), monic_eq_sqfreePartK_mul_sqfullPartK (hM_props r).1⟩
-      exact dvd_trans (dvd_trans h1' h2') (hM_props r).2.1
-    exact hnocoll ⟨r₁, r₂, hne, P, hPm, hPi, h1.2, hP_D r₁ hP1, hP_D r₂ hP2⟩
+    exact hnocoll ⟨r₁, r₂, hne, P, hPm, hPi, h1.2, hP_D r₁ P hP1, hP_D r₂ P hP2⟩
   have hSlg_deg_le : ∀ r : Idx, ∀ P ∈ S_lg r, P.natDegree ≤ mW - j₀ := by
     intro r P hP
     by_contra hgt; push Not at hgt
@@ -654,8 +661,9 @@ theorem good_fibre_avg_le_genLam_dil {L n' j r₀ dD mW δ hstar j₀ D₀ Wstar
   have hnd_Lam : ∀ (r : Idx) (P : K[X]), P ∈ S_lg r → ¬ (P ∣ Lam_of r) := fun r P hPr => by
     have hPgt : j₀ < P.natDegree := (Finset.mem_filter.mp hPr).2
     have hPpr : Prime P := prime_of_mem_irredSuppK (Finset.mem_filter.mp hPr).1
-    have hnd_c : ¬ (P ∣ c r.2) := fun hd => by
-      have hle := Polynomial.natDegree_le_of_dvd hd (hcm r.2).ne_zero; have := hcδ r.2; omega
+    have hnd_c : ¬ (P ∣ c r.2) :=
+      hlarge_coprime r.1 r.2 P (monic_of_mem_irredSuppK (Finset.mem_filter.mp hPr).1)
+        hPpr.irreducible hPgt (hP_D r P hPr)
     have hnd_π : ¬ (P ∣ πj) := fun hd => by
       have hle := Polynomial.natDegree_le_of_dvd hd hπm.ne_zero; rw [hπd] at hle; omega
     dsimp only [Lam_of]; split_ifs
@@ -916,5 +924,102 @@ theorem good_fibre_avg_le_genLam_dil {L n' j r₀ dD mW δ hstar j₀ D₀ Wstar
   have hmB : data.mBox = mW := hαβ
   have hL1 : data.L = 1 := rfl
   rwa [hmB, hL1] at hvdc
+
+
+/-- The even ambient parity gives the same conductor row degree when the monic
+shift is one degree above the product. -/
+theorem dil_axisD_monic_and_deg_moving {n r d : ℕ} {π c G a : K[X]}
+    (hπm : π.Monic) (hπd : π.natDegree = r) (heven : n + r = 2*d)
+    (hcm : c.Monic) (hGm : G.Monic) (hGd : G.natDegree = n)
+    (ham : a.Monic) (had : a.natDegree = n + 2*c.natDegree + 1) :
+    (axisD π (c^2*G+a)).Monic ∧
+    (axisD π (c^2*G+a)).natDegree = d + c.natDegree ∧
+    (axisE π (c^2*G+a)).natDegree ≤ d + c.natDegree := by
+  have hleft : (c^2*G).natDegree < n + 2*c.natDegree + 1 := by
+    rw [Polynomial.natDegree_mul (hcm.pow 2).ne_zero hGm.ne_zero, hcm.natDegree_pow, hGd]
+    omega
+  obtain ⟨hm,hd⟩ := monic_add_shift_of_lt ham had hleft
+  rw [add_comm a (c^2*G)] at hm hd
+  apply axisD_monic_and_deg_of_odd_prod hπm hm
+  rw [Polynomial.natDegree_mul hπm.ne_zero hm.ne_zero, hπd, hd]
+  omega
+
+/-- The odd-degree case, with the row shape supplied by the lower-degree shifts. -/
+theorem good_fibre_avg_le_genLam_dil_of_large_coprime {L n' j r₀ dD mW δ hstar j₀ D₀ Wstar y_min A E_A : ℕ}
+    (hL : 1 ≤ L) (hodd : n' + r₀ = 2 * dD + 1) (hmW : dD + mW = n') (hmW48 : 48 ≤ mW)
+    (hj01 : 1 ≤ j₀) (hr0j0 : r₀ ≤ j₀)
+    (hDrem_lo : (mW + 1) / 2 + hstar + D₀ + 3 * δ + 1 ≤ mW)
+    (hslack : 2 * (dD + δ) + 6 * j₀ < 3 * mW)
+    (hj0_qtr : j₀ ≤ mW / 4)
+    (hWstar : r₀ + δ + j₀ ≤ Wstar) (hymin : y_min ≤ mW / 2 - j₀) (hymin_hi : y_min ≤ mW - j₀)
+    (hRdeg_bd : r₀ + (L * 2 ^ j) * (hstar + D₀ + 3 * δ) ≤ mW / 2)
+    (hpack_bd : 2 * (L * 2 ^ j) * (dD + δ) < (4 * (L * 2 ^ j) + 1) * (mW - j₀ + 1))
+    (hdDδ_le : dD + δ ≤ 2 * mW)
+    (hE_thresh : vdcExpThreshold (4 * (L * 2 ^ j)) A ≤ E_A)
+    (hB2_gap : 16 * (3 * (4 * (L * 2 ^ j)) + 3) ≤ j₀)
+    (hj0_m : (qK K : ℝ) ^ (-(j₀ : ℤ)) ≤ (mW : ℝ) ^ (-(E_A : ℤ)))
+    (hR_m : (qK K : ℝ) ^ (-((mW - 2 * (r₀ + (L * 2 ^ j) * (hstar + D₀ + 3 * δ)) : ℕ) : ℤ)) ≤
+      (mW : ℝ) ^ (-(E_A : ℤ)))
+    (hmW16_m : (qK K : ℝ) ^ (-((mW / 16 : ℕ) : ℤ)) ≤ (mW : ℝ) ^ (-(E_A : ℤ)))
+    (πj : K[X]) (hπm : πj.Monic) (hπi : Irreducible πj) (hπd : πj.natDegree = r₀)
+    (c a : Fin L → K[X]) (hcm : ∀ i, (c i).Monic) (hcδ : ∀ i, (c i).natDegree ≤ δ)
+    (ha_lt : ∀ i, (a i).natDegree < n')
+    (us : List (degreeLT K n')) (hus : us.length = j) (x : degreeLT K n')
+    (hgood : ∀ ε : Fin j → Bool,
+      ¬ isDilAxisBadK πj c a hstar j₀ D₀ Wstar y_min δ (monicOfDegLT (K := K) n' (x + bitShiftSum us (ε ∘ Fin.cast hus))).1)
+    (hlarge_coprime : ∀ (ε : Fin j → Bool) (i : Fin L) (P : K[X]),
+      P.Monic → Irreducible P → j₀ < P.natDegree →
+      P ∣ axisD πj ((c i) ^ 2 * (monicOfDegLT (K := K) n' (x + bitShiftSum us (ε ∘ Fin.cast hus))).1 + a i) →
+      ¬ P ∣ c i)
+    (hnocoll : ¬ hasDilCrossCollK πj c a j₀ us hus x) :
+    let hdeg : πj.natDegree + 2 * mW ≤ n' + 1 := by rw [hπd]; omega
+    let K_eff := L * 2 ^ j
+    |(1 / (subgroupCard (axisSubgroupK πj hdeg) : ℝ)) *
+      ∑ v ∈ (univ : Finset (degreeLT K n')).filter (· ∈ axisSubgroupK πj hdeg),
+        deltaListR us (dilCorrIntegrandK c a n') (x + v)| ≤
+      vdcPowConst (4 * K_eff) 1 (2 * K_eff) / (mW : ℝ) ^ A := by
+  apply good_fibre_avg_le_genLam_dil_of_row_degrees hL (Or.inl hodd) hmW hmW48 hj01 hr0j0
+    hDrem_lo hslack hj0_qtr hWstar hymin hymin_hi hRdeg_bd hpack_bd hdDδ_le
+    hE_thresh hB2_gap hj0_m hR_m hmW16_m πj hπm hπi hπd c a hcδ _ us hus x hgood
+    hlarge_coprime hnocoll
+  intro G i
+  exact dil_axisD_monic_and_deg hπm hπd hodd (hcm i) G.2.1 G.2.2 (ha_lt i)
+
+/-- The small-slope specialization of the good-fibre estimate. -/
+theorem good_fibre_avg_le_genLam_dil {L n' j r₀ dD mW δ hstar j₀ D₀ Wstar y_min A E_A : ℕ}
+    (hL : 1 ≤ L) (hodd : n' + r₀ = 2 * dD + 1) (hmW : dD + mW = n') (hmW48 : 48 ≤ mW)
+    (hj01 : 1 ≤ j₀) (hr0j0 : r₀ ≤ j₀) (hδj0 : δ ≤ j₀)
+    (hDrem_lo : (mW + 1) / 2 + hstar + D₀ + 3 * δ + 1 ≤ mW)
+    (hslack : 2 * (dD + δ) + 6 * j₀ < 3 * mW)
+    (hj0_qtr : j₀ ≤ mW / 4)
+    (hWstar : r₀ + δ + j₀ ≤ Wstar) (hymin : y_min ≤ mW / 2 - j₀) (hymin_hi : y_min ≤ mW - j₀)
+    (hRdeg_bd : r₀ + (L * 2 ^ j) * (hstar + D₀ + 3 * δ) ≤ mW / 2)
+    (hpack_bd : 2 * (L * 2 ^ j) * (dD + δ) < (4 * (L * 2 ^ j) + 1) * (mW - j₀ + 1))
+    (hdDδ_le : dD + δ ≤ 2 * mW)
+    (hE_thresh : vdcExpThreshold (4 * (L * 2 ^ j)) A ≤ E_A)
+    (hB2_gap : 16 * (3 * (4 * (L * 2 ^ j)) + 3) ≤ j₀)
+    (hj0_m : (qK K : ℝ) ^ (-(j₀ : ℤ)) ≤ (mW : ℝ) ^ (-(E_A : ℤ)))
+    (hR_m : (qK K : ℝ) ^ (-((mW - 2 * (r₀ + (L * 2 ^ j) * (hstar + D₀ + 3 * δ)) : ℕ) : ℤ)) ≤
+      (mW : ℝ) ^ (-(E_A : ℤ)))
+    (hmW16_m : (qK K : ℝ) ^ (-((mW / 16 : ℕ) : ℤ)) ≤ (mW : ℝ) ^ (-(E_A : ℤ)))
+    (πj : K[X]) (hπm : πj.Monic) (hπi : Irreducible πj) (hπd : πj.natDegree = r₀)
+    (c a : Fin L → K[X]) (hcm : ∀ i, (c i).Monic) (hcδ : ∀ i, (c i).natDegree ≤ δ)
+    (ha_lt : ∀ i, (a i).natDegree < n')
+    (us : List (degreeLT K n')) (hus : us.length = j) (x : degreeLT K n')
+    (hgood : ∀ ε : Fin j → Bool,
+      ¬ isDilAxisBadK πj c a hstar j₀ D₀ Wstar y_min δ (monicOfDegLT (K := K) n' (x + bitShiftSum us (ε ∘ Fin.cast hus))).1)
+    (hnocoll : ¬ hasDilCrossCollK πj c a j₀ us hus x) :
+    let hdeg : πj.natDegree + 2 * mW ≤ n' + 1 := by rw [hπd]; omega
+    let K_eff := L * 2 ^ j
+    |(1 / (subgroupCard (axisSubgroupK πj hdeg) : ℝ)) *
+      ∑ v ∈ (univ : Finset (degreeLT K n')).filter (· ∈ axisSubgroupK πj hdeg),
+        deltaListR us (dilCorrIntegrandK c a n') (x + v)| ≤
+      vdcPowConst (4 * K_eff) 1 (2 * K_eff) / (mW : ℝ) ^ A := by
+  refine good_fibre_avg_le_genLam_dil_of_large_coprime hL hodd hmW hmW48 hj01 hr0j0
+    hDrem_lo hslack hj0_qtr hWstar hymin hymin_hi hRdeg_bd hpack_bd hdDδ_le
+    hE_thresh hB2_gap hj0_m hR_m hmW16_m πj hπm hπi hπd c a hcm hcδ ha_lt us hus x hgood ?_ hnocoll
+  intro _ i P _ _ hPgt _ hPc
+  exact (not_lt_of_ge ((Polynomial.natDegree_le_of_dvd hPc (hcm i).ne_zero).trans
+    ((hcδ i).trans hδj0))) hPgt
 
 end SuperPolyChar2.Part34

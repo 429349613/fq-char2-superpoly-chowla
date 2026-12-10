@@ -557,7 +557,7 @@ theorem meanSqProdMuK_single_eq {n : ℕ} (hn2 : 2 ≤ n) :
 
 /-! ## §3. Super-Polynomial & Arbitrary-Polynomial Level-1 BDH Variance & Exact Asymptotics -/
 
-private theorem bdh_variance_le_of_walsh_bound_K {L n D : ℕ} (hL : 1 ≤ L) (hD1 : 1 ≤ D) (hDn : D < n)
+theorem bdh_variance_le_of_walsh_bound_K {L n D : ℕ} (hL : 1 ≤ L) (hD1 : 1 ≤ D) (hDn : D < n)
     {h : Fin L → K[X]} (hinj : Function.Injective h) (hdeg : ∀ i, (h i).natDegree < n)
     {B : ℝ} (hB_nn : 0 ≤ B)
     (hB : ∀ shifts : Fin (L * 2) → K[X], Function.Injective shifts →
@@ -654,7 +654,7 @@ private theorem bdh_variance_le_of_walsh_bound_K {L n D : ℕ} (hL : 1 ≤ L) (h
   rw [hsplitH, mul_add]
   linarith only [hdiag, hBad_le, hGood_le]
 
-private theorem bdh_variance_single_abs_sub_le_of_walsh_bound_K {n D : ℕ} (hn2 : 2 ≤ n)
+theorem bdh_variance_single_abs_sub_le_of_walsh_bound_K {n D : ℕ} (hn2 : 2 ≤ n)
     (hD1 : 1 ≤ D) (hDn : D < n) {B : ℝ} (hB_nn : 0 ≤ B)
     (hB : ∀ shifts : Fin 2 → K[X], Function.Injective shifts →
       (∀ i, (shifts i).natDegree < n) → |fullSpaceWalshCorrK K shifts n 0| ≤ B) :

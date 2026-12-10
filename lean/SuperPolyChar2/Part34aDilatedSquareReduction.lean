@@ -779,43 +779,36 @@ private theorem exists_gcd_coprime_factor {c b : K[X]} (hcm : c.Monic) :
     rw [mul_one]; linear_combination hmul
   exact ⟨g, c', b', hgm, hc'm, hc_eq.symm, hb_eq.symm, hcop⟩
 
-/-- **Zero-`q^δ`-Loss Dilated Axis Squarefull Tail** (combining `prob_axisD_le`, Lemma 1.3(1),
-and `card_monicDegK_ap_sqfull_tail_le`). -/
-theorem prob_axisD_dil_sqfull_tail {n' r₀ dD mW δ hstar : ℕ} {π c a : K[X]}
-    (hπm : π.Monic) (hπi : Irreducible π) (hπd : π.natDegree = r₀)
-    (hodd : n' + r₀ = 2 * dD + 1) (hmW : dD + mW = n') (hn'pos : 0 < n')
+/-- The sqfull AP tail, prior to pulling it back along a Frobenius axis. -/
+theorem monicAP_sqfull_tail {dD δ hstar : ℕ} {c v : K[X]}
     (hcm : c.Monic) (hcδ : c.natDegree ≤ δ) (hδdD : δ ≤ dD)
-    (ha_deg : (axisD π a).natDegree < dD) :
-    probMonicDegK K n' (fun G => hstar + 2 * δ < (sqfullPartK (axisD π (c ^ 2 * G + a))).natDegree) ≤
-      12 * (qK K : ℝ) ^ (-(hstar : ℝ) / 2) + 12 * (δ : ℝ) * (qK K : ℝ) ^ (-((dD - δ : ℕ) : ℝ) / 2) := by
+    (hdpos : 0 < dD) (hv : v.natDegree < c.natDegree + dD) :
+    probMonicDegK K dD (fun U => hstar + 2*δ < (sqfullPartK (c*U+v)).natDegree) ≤
+      12*(qK K : ℝ)^(-(hstar : ℝ)/2) +
+      12*(δ : ℝ)*(qK K : ℝ)^(-((dD-δ : ℕ) : ℝ)/2) := by
   have hqpos : (0 : ℝ) < (qK K : ℝ) := qK_cast_pos (K := K)
-  obtain ⟨g, c', b', hgm, hc'm, hc_eq, hb_eq, hcop⟩ := exists_gcd_coprime_factor (b := axisD π a) hcm
+  obtain ⟨g, c', b', hgm, hc'm, hc_eq, hb_eq, hcop⟩ := exists_gcd_coprime_factor (b := v) hcm
   have hg_le : g.natDegree ≤ δ := by
     have hd := congrArg Polynomial.natDegree hc_eq
     rw [Polynomial.natDegree_mul hgm.ne_zero hc'm.ne_zero] at hd; omega
   have hc'_le : c'.natDegree ≤ δ := by
     have hd := congrArg Polynomial.natDegree hc_eq
     rw [Polynomial.natDegree_mul hgm.ne_zero hc'm.ne_zero] at hd; omega
+  have hcd := congrArg Polynomial.natDegree hc_eq
+  rw [Polynomial.natDegree_mul hgm.ne_zero hc'm.ne_zero] at hcd
   have hb'_lt : b'.natDegree < c'.natDegree + dD := by
     by_cases hb0 : b' = 0
     · rw [hb0, Polynomial.natDegree_zero]; omega
     · have hd := congrArg Polynomial.natDegree hb_eq
       rw [Polynomial.natDegree_mul hgm.ne_zero hb0] at hd; omega
-  have h1 : probMonicDegK K n' (fun G => hstar + 2 * δ < (sqfullPartK (axisD π (c ^ 2 * G + a))).natDegree) =
-      probMonicDegK K n' (fun G => hstar + 2 * δ < (sqfullPartK (c * axisD π (G + 0) + axisD π a)).natDegree) := by
-    unfold probMonicDegK; congr 3; ext G
-    simp only [add_zero, axisD_dil]
-  rw [h1]
-  have h2 := prob_axisD_le (h_s := 0) hπm hπi hπd hodd hmW (by simp [hn'pos])
-    (fun U => hstar + 2 * δ < (sqfullPartK (c * U + axisD π a)).natDegree)
-  have h3 : probMonicDegK K dD (fun U => hstar + 2 * δ < (sqfullPartK (c * U + axisD π a)).natDegree) ≤
+  have h3 : probMonicDegK K dD (fun U => hstar + 2 * δ < (sqfullPartK (c * U + v)).natDegree) ≤
       probMonicDegK K dD (fun U => hstar < (sqfullPartK (c' * U + b')).natDegree) := by
     rw [probMonicDegK_eq_div, probMonicDegK_eq_div]
     refine div_le_div_of_nonneg_right ?_ (by positivity)
     refine Nat.cast_le.mpr (Finset.card_le_card (fun U hU => ?_))
     refine Finset.mem_filter.mpr ⟨Finset.mem_univ U, ?_⟩
     have hgt := (Finset.mem_filter.mp hU).2
-    have hfac : c * U.1 + axisD π a = g * (c' * U.1 + b') := by rw [hc_eq, hb_eq]; ring
+    have hfac : c * U.1 + v = g * (c' * U.1 + b') := by rw [hc_eq, hb_eq]; ring
     have hne : c' * U.1 + b' ≠ 0 := by
       have hcm' := hc'm.mul U.2.1
       have hcd' : (c' * U.1).natDegree = c'.natDegree + dD := by
@@ -833,45 +826,55 @@ theorem prob_axisD_dil_sqfull_tail {n' r₀ dD mW δ hstar : ℕ} {π c a : K[X]
     exact card_monicDegK_ap_sqfull_tail_le (K := K) (d := dD) (k := δ) (hstar := hstar)
       hc'm hc'_le hcop hb'_lt hδdD
   have hC12 : (1 - (qK K : ℝ) ^ (-(1 / 2 : ℝ)))⁻¹ ^ 2 ≤ 12 := Csqf_le_twelve (K := K)
-  refine (h2.trans (h3.trans h4)).trans ?_
+  refine (h3.trans h4).trans ?_
   refine add_le_add
     (mul_le_mul_of_nonneg_right hC12 (Real.rpow_nonneg hqpos.le _))
     (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hC12 (Nat.cast_nonneg δ))
       (Real.rpow_nonneg hqpos.le _))
 
-/-- **Zero-`q^δ`-Loss Dilated Axis Rankin `j₀`-Smooth Tail** (combining `prob_axisD_le`, Lemma 1.3(2),
-and `card_monicDegK_ap_rankin_tail_le`). -/
-theorem prob_axisD_dil_smooth_tail {n' r₀ dD mW δ j₀ D₀ : ℕ} {π c a : K[X]}
-    (hj0 : 1 ≤ j₀) (hπm : π.Monic) (hπi : Irreducible π) (hπd : π.natDegree = r₀)
+/-- **Zero-`q^δ`-Loss Dilated Axis Squarefull Tail** (combining `prob_axisD_le`, Lemma 1.3(1),
+and `card_monicDegK_ap_sqfull_tail_le`). -/
+theorem prob_axisD_dil_sqfull_tail {n' r₀ dD mW δ hstar : ℕ} {π c a : K[X]}
+    (hπm : π.Monic) (hπi : Irreducible π) (hπd : π.natDegree = r₀)
     (hodd : n' + r₀ = 2 * dD + 1) (hmW : dD + mW = n') (hn'pos : 0 < n')
-    (hcm : c.Monic) (hcδ : c.natDegree ≤ δ) (hD0j0 : D₀ + j₀ ≤ dD)
+    (hcm : c.Monic) (hcδ : c.natDegree ≤ δ) (hδdD : δ ≤ dD)
     (ha_deg : (axisD π a).natDegree < dD) :
-    probMonicDegK K n' (fun G => D₀ + δ < (j0SmoothSqfK j₀ (axisD π (c ^ 2 * G + a))).natDegree) ≤
-      (qK K : ℝ) ^ (-(D₀ : ℝ) / (j₀ : ℝ)) * Real.exp ((j₀ : ℝ) * (qK K : ℝ)) := by
+    probMonicDegK K n' (fun G => hstar + 2 * δ < (sqfullPartK (axisD π (c ^ 2 * G + a))).natDegree) ≤
+      12 * (qK K : ℝ) ^ (-(hstar : ℝ) / 2) + 12 * (δ : ℝ) * (qK K : ℝ) ^ (-((dD - δ : ℕ) : ℝ) / 2) := by
+  have h1 : probMonicDegK K n' (fun G => hstar + 2 * δ < (sqfullPartK (axisD π (c ^ 2 * G + a))).natDegree) =
+      probMonicDegK K n' (fun G => hstar + 2 * δ < (sqfullPartK (c * axisD π (G + 0) + axisD π a)).natDegree) := by
+    unfold probMonicDegK; congr 3; ext G
+    simp only [add_zero, axisD_dil]
+  rw [h1]
+  have h2 := prob_axisD_le (h_s := 0) hπm hπi hπd hodd hmW (by simp [hn'pos])
+    (fun U => hstar + 2 * δ < (sqfullPartK (c * U + axisD π a)).natDegree)
+  exact h2.trans (monicAP_sqfull_tail hcm hcδ hδdD (by omega) (by omega))
+
+/-- The smooth AP tail, prior to pulling it back along a Frobenius axis. -/
+theorem monicAP_smooth_tail {dD δ j₀ D₀ : ℕ} {c v : K[X]} (hj0 : 1 ≤ j₀)
+    (hcm : c.Monic) (hcδ : c.natDegree ≤ δ) (hD0j0 : D₀+j₀ ≤ dD) (hv : v.natDegree < c.natDegree+dD) :
+    probMonicDegK K dD (fun U => D₀+δ < (j0SmoothSqfK j₀ (c*U+v)).natDegree) ≤
+      (qK K : ℝ)^(-(D₀ : ℝ)/(j₀ : ℝ))*Real.exp ((j₀ : ℝ)*(qK K : ℝ)) := by
   have hj0pos : (0 : ℝ) < (j₀ : ℝ) := by exact_mod_cast (by omega : 0 < j₀)
-  obtain ⟨g, c', b', hgm, hc'm, hc_eq, hb_eq, hcop⟩ := exists_gcd_coprime_factor (b := axisD π a) hcm
+  obtain ⟨g, c', b', hgm, hc'm, hc_eq, hb_eq, hcop⟩ := exists_gcd_coprime_factor (b := v) hcm
   have hg_le : g.natDegree ≤ δ := by
     have hd := congrArg Polynomial.natDegree hc_eq
     rw [Polynomial.natDegree_mul hgm.ne_zero hc'm.ne_zero] at hd; omega
+  have hcd := congrArg Polynomial.natDegree hc_eq
+  rw [Polynomial.natDegree_mul hgm.ne_zero hc'm.ne_zero] at hcd
   have hb'_lt : b'.natDegree < c'.natDegree + dD := by
     by_cases hb0 : b' = 0
     · rw [hb0, Polynomial.natDegree_zero]; omega
     · have hd := congrArg Polynomial.natDegree hb_eq
       rw [Polynomial.natDegree_mul hgm.ne_zero hb0] at hd; omega
-  have h1 : probMonicDegK K n' (fun G => D₀ + δ < (j0SmoothSqfK j₀ (axisD π (c ^ 2 * G + a))).natDegree) =
-      probMonicDegK K n' (fun G => D₀ + δ < (j0SmoothSqfK j₀ (c * axisD π (G + 0) + axisD π a)).natDegree) := by
-    unfold probMonicDegK; congr 3; ext G; simp only [add_zero, axisD_dil]
-  rw [h1]
-  have h2 := prob_axisD_le (h_s := 0) hπm hπi hπd hodd hmW (by simp [hn'pos])
-    (fun U => D₀ + δ < (j0SmoothSqfK j₀ (c * U + axisD π a)).natDegree)
-  have h3 : probMonicDegK K dD (fun U => D₀ + δ < (j0SmoothSqfK j₀ (c * U + axisD π a)).natDegree) ≤
+  have h3 : probMonicDegK K dD (fun U => D₀ + δ < (j0SmoothSqfK j₀ (c * U + v)).natDegree) ≤
       probMonicDegK K dD (fun U => D₀ < (j0SmoothSqfK j₀ (c' * U + b')).natDegree) := by
     rw [probMonicDegK_eq_div, probMonicDegK_eq_div]
     refine div_le_div_of_nonneg_right ?_ (by positivity)
     refine Nat.cast_le.mpr (Finset.card_le_card (fun U hU => ?_))
     refine Finset.mem_filter.mpr ⟨Finset.mem_univ U, ?_⟩
     have hgt := (Finset.mem_filter.mp hU).2
-    have hfac : c * U.1 + axisD π a = g * (c' * U.1 + b') := by rw [hc_eq, hb_eq]; ring
+    have hfac : c * U.1 + v = g * (c' * U.1 + b') := by rw [hc_eq, hb_eq]; ring
     have hne : c' * U.1 + b' ≠ 0 := by
       have hcm' := hc'm.mul U.2.1
       have hcd' : (c' * U.1).natDegree = c'.natDegree + dD := by
@@ -888,10 +891,27 @@ theorem prob_axisD_dil_smooth_tail {n' r₀ dD mW δ j₀ D₀ : ℕ} {π c a : 
     rw [probMonicDegK_eq_div]
     exact card_monicDegK_ap_rankin_tail_le (K := K) (d := dD) (j₀ := j₀) (D₀ := D₀)
       hc'm hcop hb'_lt hD0j0 (α := 1 / (j₀ : ℝ)) (by positivity)
-  refine (h2.trans (h3.trans h4)).trans_eq ?_
+  refine (h3.trans h4).trans_eq ?_
   have hmul1 : -(1 / (j₀ : ℝ)) * (D₀ : ℝ) = -(D₀ : ℝ) / (j₀ : ℝ) := by ring
   have hmul2 : 1 / (j₀ : ℝ) * (j₀ : ℝ) = 1 := one_div_mul_cancel hj0pos.ne'
   rw [hmul1, hmul2, Real.rpow_one]
+
+/-- **Zero-`q^δ`-Loss Dilated Axis Rankin `j₀`-Smooth Tail** (combining `prob_axisD_le`, Lemma 1.3(2),
+and `card_monicDegK_ap_rankin_tail_le`). -/
+theorem prob_axisD_dil_smooth_tail {n' r₀ dD mW δ j₀ D₀ : ℕ} {π c a : K[X]}
+    (hj0 : 1 ≤ j₀) (hπm : π.Monic) (hπi : Irreducible π) (hπd : π.natDegree = r₀)
+    (hodd : n' + r₀ = 2 * dD + 1) (hmW : dD + mW = n') (hn'pos : 0 < n')
+    (hcm : c.Monic) (hcδ : c.natDegree ≤ δ) (hD0j0 : D₀ + j₀ ≤ dD)
+    (ha_deg : (axisD π a).natDegree < dD) :
+    probMonicDegK K n' (fun G => D₀ + δ < (j0SmoothSqfK j₀ (axisD π (c ^ 2 * G + a))).natDegree) ≤
+      (qK K : ℝ) ^ (-(D₀ : ℝ) / (j₀ : ℝ)) * Real.exp ((j₀ : ℝ) * (qK K : ℝ)) := by
+  have h1 : probMonicDegK K n' (fun G => D₀ + δ < (j0SmoothSqfK j₀ (axisD π (c ^ 2 * G + a))).natDegree) =
+      probMonicDegK K n' (fun G => D₀ + δ < (j0SmoothSqfK j₀ (c * axisD π (G + 0) + axisD π a)).natDegree) := by
+    unfold probMonicDegK; congr 3; ext G; simp only [add_zero, axisD_dil]
+  rw [h1]
+  have h2 := prob_axisD_le (h_s := 0) hπm hπi hπd hodd hmW (by simp [hn'pos])
+    (fun U => D₀ + δ < (j0SmoothSqfK j₀ (c * U + axisD π a)).natDegree)
+  exact h2.trans (monicAP_smooth_tail hj0 hcm hcδ hD0j0 (by omega))
 
 omit [CharP K 2] in
 /-- Subadditivity of `detMertensSum` on polynomial products. -/
