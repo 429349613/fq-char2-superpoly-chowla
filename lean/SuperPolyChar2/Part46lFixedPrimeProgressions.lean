@@ -159,26 +159,24 @@ private theorem cesaro_modes {ι : Type*} [Fintype ι] (z : ι→ℂ) (hz : ∀ 
 /-- A finite reciprocal-root realization of the genuine Euler traces has
 spectral radius at most q. This follows from elementary prime-power
 counting and does not require a Riemann-hypothesis input. -/
-theorem reciprocal_norm_le [CharP K 2] {m : K[X]} (χ : PolynomialCharacter m)
-    {ι : Type*} [Fintype ι] (α : ι→ℂ)
-    (trace : ∀ n:ℕ, 0<n → χ.eulerTrace n = -(∑ i, (α i)^n)) (i : ι) :
-    ‖α i‖ ≤ (qK K:ℝ) := by
+theorem reciprocal_norm_le_of_trace_bound {ι : Type*} [Fintype ι]
+    {q : ℝ} (qpos : 0 < q) (α : ι → ℂ)
+    (bound : ∀ n : ℕ, 0 < n → ‖∑ i, (α i)^n‖ ≤ q^n) (i : ι) :
+    ‖α i‖ ≤ q := by
   classical
   by_contra! fail
   obtain ⟨j,_,maxj⟩ := univ.exists_max_image (fun t => ‖α t‖) ⟨i,mem_univ _⟩
   have large := fail.trans_le (maxj i (mem_univ _))
-  have pos := (qK_cast_pos (K:=K)).trans large
+  have pos := qpos.trans large
   have nz : α j≠0 := norm_pos_iff.mp pos
   let z (t : ι) := α t/α j
   have small (t : ι) : ‖z t‖≤1 := by
     change ‖α t/α j‖≤1
     rw [norm_div,div_le_one pos];exact maxj t (mem_univ _)
-  have rate : (qK K:ℝ)/‖α j‖ < 1 := (div_lt_one pos).mpr large
-  have hn (n:ℕ) (h : 0<n) : ‖∑ t,(z t)^n‖ ≤ ((qK K:ℝ)/‖α j‖)^n := by
+  have rate : q/‖α j‖ < 1 := (div_lt_one pos).mpr large
+  have hn (n:ℕ) (h : 0<n) : ‖∑ t,(z t)^n‖ ≤ (q/‖α j‖)^n := by
     simp only [z,div_pow,←sum_div,norm_div,norm_pow]
-    have ht := χ.norm_eulerTrace_le h
-    rw [trace n h,norm_neg] at ht
-    exact div_le_div_of_nonneg_right ht (by positivity)
+    exact div_le_div_of_nonneg_right (bound n h) (by positivity)
   have vanish : Tendsto (fun n:ℕ => (∑ t,(z t)^(n+1)).re) atTop (𝓝 0) := by
     rw [tendsto_zero_iff_abs_tendsto_zero]
     apply squeeze_zero (fun _ => abs_nonneg _) (fun n =>
@@ -193,6 +191,15 @@ theorem reciprocal_norm_le [CharP K 2] {m : K[X]} (χ : PolynomialCharacter m)
       (fun t _ => by split_ifs <;> norm_num) (mem_univ j)
     simpa only [zj,ite_true] using H
   linarith
+
+theorem reciprocal_norm_le [CharP K 2] {m : K[X]} (χ : PolynomialCharacter m)
+    {ι : Type*} [Fintype ι] (α : ι→ℂ)
+    (trace : ∀ n:ℕ, 0<n → χ.eulerTrace n = -(∑ i, (α i)^n)) (i : ι) :
+    ‖α i‖ ≤ (qK K:ℝ) := by
+  apply reciprocal_norm_le_of_trace_bound (qK_cast_pos (K:=K)) α _ i
+  intro n hn
+  simpa only [trace n hn,norm_neg] using χ.norm_eulerTrace_le hn
+
 
 private noncomputable def rotated {m : K[X]} (χ : PolynomialCharacter m) (w : ℂ) (n : ℕ) : ℝ :=
   (w^n*χ.eulerTrace n).re/(qK K:ℝ)^n

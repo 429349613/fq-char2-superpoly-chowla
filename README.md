@@ -6,7 +6,18 @@ This Lean 4.36 library studies correlations on monic polynomials and bilinear su
 
 本库研究固定特征二有限域上的莫比乌斯与刘维尔函数。v0.6.0 对每个固定非零移位 $h$，在次数恰为 $n$ 的全部首一不可约多项式 $P$ 上，证明两个移位均值均以 $O_{q,h}((\log n)^2/(n\log\log n))$ 趋于零。证明复用三分之一带宽的 Type II 估计和两步 Buchstab 恒等式，无需 Weil 倒根界。
 
-## Results in v0.7.0 / 本版结果
+## Results in v0.8.0 / 本版结果
+
+- **Part52:** zero-Weil prime progression estimates and cancellation on sublinear rough layers over fixed finite fields of characteristic two. [Main theorem](lean/SuperPolyChar2/Part52Main.lean)
+- **Part53:** over `F₂[X]`, zero-Weil true `1+1` for almost all admissible binary even targets, with the actual infinite singular series; separately, the signed rough-layer ratios for every fixed `u>1`. This is not an unconditional assertion for a prescribed shift. [Prime pairs](lean/SuperPolyChar2/Part53BinaryTwins.lean) · [All fixed roughness ratios](lean/SuperPolyChar2/Part53BinaryGeneralRatio.lean)
+- **Part55:** the complete **conditional** `0.5207` fixed-shift true `1+1` theorem. The two analytic conditions are the ordinary `.5207` discrepancy budget and the same-shift signed Liouville bound for the actual Chen sieve weight. [Exact Lean statement](lean/SuperPolyChar2/Part55ThresholdOrdinaryFinal.lean)
+- **Part56:** native `2√q` Kloosterman and elementary `30√q` three-pole scalar bounds, including prime quotients. These are local estimates, not a distribution theorem. [Native bound](lean/SuperPolyChar2/Part56NativeHasseSharp.lean) · [Three-pole prime quotient](lean/SuperPolyChar2/Part56StepanovRescale.lean)
+
+本版的 Part53 只对 `F₂[X]` 绝大多数可容许偶靶给出零 Weil 的真 `1+1`；全 `u>1` 是另外的粗糙层有符号比率定理。Part55 给出完整的 `0.5207` 固定移位**条件**真 `1+1`，并未证明无条件固定移位 `1+1`。Part54B 和 Part56 色散预研未纳入本版。
+
+[Release notes](RELEASE-NOTES-v0.8.0.md) · [Visio-Vanitas / Apache-2.0 attribution](THIRD_PARTY_NOTICES.md)
+
+## Earlier results (v0.7.0) / v0.7.0 结果
 
 Frontier 10A adds exact local phase identities and cancellation estimates for quadratic and linearized polynomial families over every fixed finite field of characteristic two, including the field with two elements.
 

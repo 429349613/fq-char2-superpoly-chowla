@@ -1394,3 +1394,22 @@ and `FrobRankNullityObstruction`. The expected axioms are `propext`,
 #print axioms SuperPolyChar2.Part51Quadratic.quadratic_mu_rough_tendsto_zero
 #print axioms SuperPolyChar2.Part51Quadratic.quadratic_lambda_typeI
 #print axioms SuperPolyChar2.Part51Quadratic.quadratic_lambda_rough_tendsto_zero
+
+#print axioms SuperPolyChar2.Part52Main.full_cancellation_q_ge_four
+#print axioms SuperPolyChar2.Part52Main.full_cancellation_binary
+#print axioms SuperPolyChar2.Part52.squarefree_prime_bv
+#print axioms SuperPolyChar2.Part53BinaryTwins.strict_u3_almost_all_twins
+#print axioms SuperPolyChar2.Part53BinaryTwins.strict_u3_almost_all_twins_infinite
+#print axioms SuperPolyChar2.Part53BinaryTwins.almost_all_even_goldbach
+#print axioms SuperPolyChar2.Part53BinaryGeneralRatio.actual_binary_strict_mu_ratio
+#print axioms SuperPolyChar2.Part53BinaryGeneralRatio.actual_binary_strict_lambda_ratio
+#print axioms SuperPolyChar2.Part55OrdinaryRIProfile.profile_limits
+#print axioms SuperPolyChar2.Part55ActualSwitched.actual_switched_budget
+#print axioms SuperPolyChar2.Part55ThresholdOrdinaryFinal.fixed_shift_twin_at_5207
+#print axioms SuperPolyChar2.Part56NativeHasse.sharp
+#print axioms SuperPolyChar2.Part56PrimeHasse.prime_complete_bound
+#print axioms SuperPolyChar2.Part56PrimeHasse.prime_complete_bound_or_one_zero
+#print axioms SuperPolyChar2.Part56SquarefreeHasseCRT.squarefree_complete_bound
+#print axioms SuperPolyChar2.Part56StepanovTheorem.three_pole_stepanov
+#print axioms SuperPolyChar2.Part56StepanovRescale.unscaled_bound
+#print axioms SuperPolyChar2.Part56StepanovRescale.prime_quotient_bound

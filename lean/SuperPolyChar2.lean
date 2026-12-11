@@ -436,3 +436,17 @@ import SuperPolyChar2.Part51Main
 import SuperPolyChar2.Part51LambdaUniform
 import SuperPolyChar2.Part51EndToEnd
 import SuperPolyChar2.Part51Quadratic
+
+import SuperPolyChar2.Part52Main
+import SuperPolyChar2.Part52PrimeBV
+import SuperPolyChar2.Part52MixedPrimeBV
+import SuperPolyChar2.Part53BinaryTwins
+import SuperPolyChar2.Part53BinaryTwinsInfinite
+import SuperPolyChar2.Part53BinaryGoldbach
+import SuperPolyChar2.Part53BinaryGeneralRatio
+import SuperPolyChar2.Part55ThresholdOrdinaryFinal
+import SuperPolyChar2.Part56NativeHasseSharp
+import SuperPolyChar2.Part56PrimeHasse
+import SuperPolyChar2.Part56PrimeHasseDegenerate
+import SuperPolyChar2.Part56SquarefreeHasseCRT
+import SuperPolyChar2.Part56StepanovRescale

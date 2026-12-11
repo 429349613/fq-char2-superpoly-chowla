@@ -30,7 +30,7 @@ theorem coeff_lPolynomial {m : K[X]} (hm : m.Monic) (χ : PolynomialCharacter m)
   · rw [Part46l.monic_sum_zero hm χ hnp (by omega)]
     simp [PolynomialCharacter.lPolynomial,coeff_monomial,Finsupp.single_apply,h]
 
-private theorem factor_unit_constant (n : ℕ) (p : ℂ[X]) (dn : p.natDegree=n) (h0 : p.coeff 0=1) :
+theorem factor_unit_constant (n : ℕ) (p : ℂ[X]) (dn : p.natDegree=n) (h0 : p.coeff 0=1) :
     ∃ α : Fin n → ℂ, p=∏ i, (1-C (α i)*X) := by
   classical
   induction n using Nat.strong_induction_on generalizing p with
@@ -84,7 +84,7 @@ private theorem geometric_coeff (p b : ℂ[X]) (a : ℂ) (eq : p=(1-C a*X)*b) (n
     rw [factor,ih,eq',coeff_sub,coeff_C_mul,coeff_mul_X]
     ring
 
-private theorem root_recurrence {d : ℕ} (a : Fin d→ℂ) (p : ℂ[X])
+theorem root_recurrence {d : ℕ} (a : Fin d→ℂ) (p : ℂ[X])
     (hp : p=∏ i, (1-C (a i)*X)) (n : ℕ) :
     ((n+1:ℕ):ℂ)*p.coeff (n+1) =
       ∑ k ∈ range (n+1), (-(∑ i, (a i)^(k+1)))*p.coeff (n-k) := by
