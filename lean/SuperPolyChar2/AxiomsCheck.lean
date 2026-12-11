@@ -1413,3 +1413,10 @@ and `FrobRankNullityObstruction`. The expected axioms are `propext`,
 #print axioms SuperPolyChar2.Part56StepanovTheorem.three_pole_stepanov
 #print axioms SuperPolyChar2.Part56StepanovRescale.unscaled_bound
 #print axioms SuperPolyChar2.Part56StepanovRescale.prime_quotient_bound
+
+-- Part54C: actual signed Chen transition for X^2+X
+#print axioms SuperPolyChar2.Part54CStripPolynomialError.hyperbola_error
+#print axioms SuperPolyChar2.Part54CStripConcreteMain.weighted_zero_mode_eq
+#print axioms SuperPolyChar2.Part54CStripConcreteMain.weighted_zero_mode_upper
+#print axioms SuperPolyChar2.Part54CStripErrorComplete.eventual_box_error
+#print axioms SuperPolyChar2.Part54CActualTransitionEnd.actual_chen_transition

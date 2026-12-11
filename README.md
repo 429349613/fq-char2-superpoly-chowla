@@ -6,6 +6,14 @@ This Lean 4.36 library studies correlations on monic polynomials and bilinear su
 
 本库研究固定特征二有限域上的莫比乌斯与刘维尔函数。v0.6.0 对每个固定非零移位 $h$，在次数恰为 $n$ 的全部首一不可约多项式 $P$ 上，证明两个移位均值均以 $O_{q,h}((\log n)^2/(n\log\log n))$ 趋于零。证明复用三分之一带宽的 Type II 估计和两步 Buchstab 恒等式，无需 Weil 倒根界。
 
+## New in v0.8.1: the signed Chen transition over `F₂[X]`
+
+For the fixed shift `h = X² + X`, the actual signed Chen weight has Buchstab transition error `o(2^n/n²)`. This is an unconditional, zero-Weil transition estimate: it assumes no Weil reciprocal-root bound and uses the existing native finite-field Hasse theorem. It compares the degree-`n` prime sum with the scheduled sieve sum and controls their difference. It covers the balanced semiprime strip and the rough triple correction. It does not bound the remaining linearly supported weighted signed main term, break the parity barrier, or cross the ordinary prime distribution level `0.5207n`.
+
+[Lean theorem](lean/SuperPolyChar2/Part54CActualTransitionEnd.lean) · [v0.8.1 release notes](RELEASE-NOTES-v0.8.1.md)
+
+v0.8.1 新增固定移位 `X²+X` 的实际陈氏带符号权过渡误差定理：误差是 `o(2^n/n²)`。此过渡定理无条件，不假设 Weil 倒根界，只用已有原生 Hasse 界。它控制平衡半素数条带与粗糙三素因子修正；线性支撑的带权主项仍未解决，未破奇偶障碍，也未突破普通素数 `0.5207n` 分布水平。
+
 ## Results in v0.8.0 / 本版结果
 
 - **Part52:** zero-Weil prime progression estimates and cancellation on sublinear rough layers over fixed finite fields of characteristic two. [Main theorem](lean/SuperPolyChar2/Part52Main.lean)

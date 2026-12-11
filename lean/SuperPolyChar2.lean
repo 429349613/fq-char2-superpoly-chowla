@@ -450,3 +450,5 @@ import SuperPolyChar2.Part56PrimeHasse
 import SuperPolyChar2.Part56PrimeHasseDegenerate
 import SuperPolyChar2.Part56SquarefreeHasseCRT
 import SuperPolyChar2.Part56StepanovRescale
+
+import SuperPolyChar2.Part54CActualTransitionEnd
