@@ -6,7 +6,19 @@ This Lean 4.36 library studies correlations on monic polynomials and bilinear su
 
 本库研究固定特征二有限域上的莫比乌斯与刘维尔函数。v0.6.0 对每个固定非零移位 $h$，在次数恰为 $n$ 的全部首一不可约多项式 $P$ 上，证明两个移位均值均以 $O_{q,h}((\log n)^2/(n\log\log n))$ 趋于零。证明复用三分之一带宽的 Type II 估计和两步 Buchstab 恒等式，无需 Weil 倒根界。
 
-## Results in v0.6.0 / 本版结果
+## Results in v0.7.0 / 本版结果
+
+Frontier 10A adds exact local phase identities and cancellation estimates for quadratic and linearized polynomial families over every fixed finite field of characteristic two, including the field with two elements.
+
+**Exact local phases.** Part 50 identifies the actual Möbius sign of `E² + T D²` with explicit phases at finite prime powers and at infinity. It proves local length-three Witt-vector Hensel and norm identities, treats the even and odd infinity cases separately, and records the logarithmic bounds on the binary algebraic degree of the phase. [Arithmetic phase bridge](lean/SuperPolyChar2/Part50SwanBridge.lean) · [Local Witt norms](lean/SuperPolyChar2/Part50CompanionTrace.lean)
+
+**Cancellation.** Let `G(F) = Q_C Σ_j c_j² F^(2^j) + AF + B`, where `Q_C` is monic and squarefree, `A ≠ 0`, and the leading linearized coefficient is nonzero. The normalized Möbius and Liouville averages over degree-`n` monic polynomials are `O_{G,q}(√(log n/n))` and tend to zero. On the monic multiples of a monic modulus `M`, the corresponding uniform Type I bound is `O_{G,q}((deg M + √(n log n))/n)`. The averages normalized over the rough monics with minimum irreducible-factor degree greater than `n^(1/4)/(log n)^2` tend to zero as well. This includes all quadratic families `CF² + AF + B` with `C,A ≠ 0`. [Main endpoints](lean/SuperPolyChar2/Part51EndToEnd.lean) · [Quadratic endpoints](lean/SuperPolyChar2/Part51Quadratic.lean)
+
+**Scope and verification.** The new endpoints require no Weil Riemann hypothesis or external analytic input. Part 51 also records the exact quadratic Type II kernel criterion and a cubic-fibre obstruction. [Obstructions](lean/SuperPolyChar2/Part51Obstruction.lean) · [Axiom audit](lean/SuperPolyChar2/AxiomsCheck.lean)
+
+本版新增特征二有限域上的局部相位公式，以及二次和线性化多项式族的 Möbius、Liouville 抵消；包括一致 Type I 估计和粗糙多项式上的归一化抵消，不依赖 Weil RH。
+
+## Earlier results (v0.6.0) / v0.6.0 结果
 
 Fix a finite field $K$ of characteristic two, write $q=|K|$, and fix a nonzero $h\in K[T]$. Let $\mathcal I_n$ consist of all monic irreducibles of degree $n$ and let $I_q(n)$ denote its cardinality. For $f=\mu$ and $f=\lambda$, v0.6.0 proves
 
