@@ -6,6 +6,28 @@ This Lean 4.36 library studies correlations on monic polynomials and bilinear su
 
 本库研究固定特征二有限域上的莫比乌斯与刘维尔函数。v0.6.0 对每个固定非零移位 $h$，在次数恰为 $n$ 的全部首一不可约多项式 $P$ 上，证明两个移位均值均以 $O_{q,h}((\log n)^2/(n\log\log n))$ 趋于零。证明复用三分之一带宽的 Type II 估计和两步 Buchstab 恒等式，无需 Weil 倒根界。
 
+## Extensions to v0.8.1
+
+The following results are part of this branch. The versioned sections below describe the earlier releases.
+
+- [Uniform thresholds](lean/SuperPolyChar2/ExtensionThreshold.lean) and [affine restrictions](lean/SuperPolyChar2/ExtensionAffine.lean). For each fixed positive correlation order, one degree threshold works simultaneously for every finite field of characteristic two. The Walsh estimates transfer to affine subspaces, with loss equal to their index.
+- [Signs at shifted primes](lean/SuperPolyChar2/ExtensionSigns.lean) and [reciprocal roots](lean/SuperPolyChar2/ExtensionWeakRoots.lean). For a fixed nonzero shift, the two Möbius signs occur with equal limiting proportions on the squarefree support. The two Liouville signs each have limiting proportion one half on the full prime layer. The one-point Walsh estimate gives a weak reciprocal-root bound for nonprincipal characters of arbitrary monic modulus.
+- [Linearized values](lean/SuperPolyChar2/ExtensionLinearized.lean). Normalization treats any nonzero common multiplier of the nonlinear coefficients. The family is `Q (Σ_{j=0}^d c_j F^(2^j))² + AF + B`, with `Q A c_d ≠ 0`.
+- [Binary correlations](lean/SuperPolyChar2/ExtensionDigits.lean). For the shift one the valuation-two count through degree `N ≥ 4` differs from `3N/π²` by at most [`12√N`](lean/SuperPolyChar2/ExtensionDensity.lean). The [third-digit and signed correlation series](lean/SuperPolyChar2/ExtensionSeries.lean) are transcendental over `F₂(z)` and `ℚ(z)`, respectively.
+- [Strict rough layers](lean/SuperPolyChar2/ExtensionRough.lean). For fixed `u > 1`, the unsigned, Möbius and Liouville sums over shifted binary primes, divided by `S(h) 2^n/n²`, converge in probability to `u ω(u)`, `−ρ(u−1)` and `−ρ(u−1)`, respectively. The probability space consists of the nonzero shifts of degree below `n` divisible by `X(X+1)`. These three limits use no external analytic hypotheses.
+
+### Quantitative comparison with explicit analytic inputs
+
+The [finite Fourier and residue identities](lean/SuperPolyChar2/ExtensionTransfer.lean), [nonunit estimates](lean/SuperPolyChar2/ExtensionNonunit.lean), [ratio comparison](lean/SuperPolyChar2/ExtensionRatio.lean) and [degree-pattern bounds](lean/SuperPolyChar2/ExtensionPatterns.lean) separate the elementary steps from the external results. The quantitative endpoints in [ExtensionEstimates](lean/SuperPolyChar2/ExtensionEstimates.lean) have explicit hypotheses.
+
+| Input | Scope |
+| --- | --- |
+| [HayesInput](lean/SuperPolyChar2/ExtensionHayes.lean) | Binary rational-frequency approximation and denominator estimate from [Pollack, Lemmas 2.2 and 2.3](https://www.pollack-math.net/gcremarks-ijnt.pdf) |
+| [GorodetskyInput](lean/SuperPolyChar2/ExtensionTwist.lean) | Dirichlet specialization of the factorization-function estimate in [Gorodetsky, Theorem 2.1, (2.2)](https://arxiv.org/pdf/1810.00483#page=5) |
+| [PollackInput](lean/SuperPolyChar2/ExtensionPollack.lean) | The prime-pair mean square in [Pollack, Theorem 1.1](https://www.pollack-math.net/gcremarks-ijnt.pdf), with both leading coefficients equal to one |
+
+The first two inputs suffice for `rough_centered_bound`. All three enter `rough_ratio_bound` and `pattern_bound`, the latter via [a maximum over degree patterns before averaging](lean/SuperPolyChar2/ExtensionPatternLimit.lean). The exponential error concerns the comparison with the finite population for fixed `u` and `0 < η < min(1/2,2/u)`. Passage to the Dickman–Buchstab limit is separate. These implications leave the three cited estimates as propositions in the theorem statements. No prescribed-shift prime-pair asymptotic follows from an average over shifts.
+
 ## New in v0.8.1: the signed Chen transition over `F₂[X]`
 
 For the fixed shift `h = X² + X`, the actual signed Chen weight has Buchstab transition error `o(2^n/n²)`. This is an unconditional, zero-Weil transition estimate: it assumes no Weil reciprocal-root bound and uses the existing native finite-field Hasse theorem. It compares the degree-`n` prime sum with the scheduled sieve sum and controls their difference. It covers the balanced semiprime strip and the rough triple correction. It does not bound the remaining linearly supported weighted signed main term, break the parity barrier, or cross the ordinary prime distribution level `0.5207n`.
@@ -17,11 +39,11 @@ v0.8.1 新增固定移位 `X²+X` 的实际陈氏带符号权过渡误差定理�
 ## Results in v0.8.0 / 本版结果
 
 - **Part52:** zero-Weil prime progression estimates and cancellation on sublinear rough layers over fixed finite fields of characteristic two. [Main theorem](lean/SuperPolyChar2/Part52Main.lean)
-- **Part53:** over `F₂[X]`, zero-Weil true `1+1` for almost all admissible binary even targets, with the actual infinite singular series; separately, the signed rough-layer ratios for every fixed `u>1`. This is not an unconditional assertion for a prescribed shift. [Prime pairs](lean/SuperPolyChar2/Part53BinaryTwins.lean) · [All fixed roughness ratios](lean/SuperPolyChar2/Part53BinaryGeneralRatio.lean)
+- **Part53:** over `F₂[X]`, for every fixed real `u>1`, the [Möbius and Liouville ratios](lean/SuperPolyChar2/Part53BinaryGeneralRatio.lean) on the layer with all prime factors of `P+h` of degree greater than `n/u` converge in probability to `−ρ(u−1)/(u·ω(u))` on admissible shifts. The [ordered prime-pair count](lean/SuperPolyChar2/Part53BinaryGoldbach.lean) has main term `S(h) I₂(n)/n` for almost all nonzero `h` of degree below `n` divisible by `X(X+1)`. [Pollack (2011), Theorems 1.1–1.2](https://www.pollack-math.net/gcremarks-ijnt.pdf) already covers this prime-pair asymptotic with stronger mean-square and exceptional-set bounds. The formal proof here avoids a Weil reciprocal-root bound. Neither almost-all statement gives a result for a prescribed shift.
 - **Part55:** the complete **conditional** `0.5207` fixed-shift true `1+1` theorem. The two analytic conditions are the ordinary `.5207` discrepancy budget and the same-shift signed Liouville bound for the actual Chen sieve weight. [Exact Lean statement](lean/SuperPolyChar2/Part55ThresholdOrdinaryFinal.lean)
 - **Part56:** native `2√q` Kloosterman and elementary `30√q` three-pole scalar bounds, including prime quotients. These are local estimates, not a distribution theorem. [Native bound](lean/SuperPolyChar2/Part56NativeHasseSharp.lean) · [Three-pole prime quotient](lean/SuperPolyChar2/Part56StepanovRescale.lean)
 
-本版的 Part53 只对 `F₂[X]` 绝大多数可容许偶靶给出零 Weil 的真 `1+1`；全 `u>1` 是另外的粗糙层有符号比率定理。Part55 给出完整的 `0.5207` 固定移位**条件**真 `1+1`，并未证明无条件固定移位 `1+1`。Part54B 和 Part56 色散预研未纳入本版。
+Part53 证明了每个固定 `u>1` 的粗糙层带符号比率定理。对二元域几乎所有可容许移位的素数对渐近式，Pollack（2011，定理 1.1–1.2）已给出更强的均方估计和例外集界。本库的形式化证明无需 Weil 倒根界。Part55 给出完整的 `0.5207` 固定移位**条件**真 `1+1`，并未证明无条件固定移位 `1+1`。Part54B 和 Part56 色散预研未纳入本版。
 
 [Release notes](RELEASE-NOTES-v0.8.0.md) · [Visio-Vanitas / Apache-2.0 attribution](THIRD_PARTY_NOTICES.md)
 
@@ -31,7 +53,7 @@ Frontier 10A adds exact local phase identities and cancellation estimates for qu
 
 **Exact local phases.** Part 50 identifies the actual Möbius sign of `E² + T D²` with explicit phases at finite prime powers and at infinity. It proves local length-three Witt-vector Hensel and norm identities, treats the even and odd infinity cases separately, and records the logarithmic bounds on the binary algebraic degree of the phase. [Arithmetic phase bridge](lean/SuperPolyChar2/Part50SwanBridge.lean) · [Local Witt norms](lean/SuperPolyChar2/Part50CompanionTrace.lean)
 
-**Cancellation.** Let `G(F) = Q_C Σ_j c_j² F^(2^j) + AF + B`, where `Q_C` is monic and squarefree, `A ≠ 0`, and the leading linearized coefficient is nonzero. The normalized Möbius and Liouville averages over degree-`n` monic polynomials are `O_{G,q}(√(log n/n))` and tend to zero. On the monic multiples of a monic modulus `M`, the corresponding uniform Type I bound is `O_{G,q}((deg M + √(n log n))/n)`. The averages normalized over the rough monics with minimum irreducible-factor degree greater than `n^(1/4)/(log n)^2` tend to zero as well. This includes all quadratic families `CF² + AF + B` with `C,A ≠ 0`. [Main endpoints](lean/SuperPolyChar2/Part51EndToEnd.lean) · [Quadratic endpoints](lean/SuperPolyChar2/Part51Quadratic.lean)
+**Cancellation.** Let `G(F) = Q_C Σ_{j=0}^d c_j² F^(2^(j+1)) + AF + B`, where `Q_C` is monic and squarefree, `A ≠ 0`, and `c_d ≠ 0`. The index starts at zero as in [the definition and its expansion](lean/SuperPolyChar2/Part51.lean). The normalized Möbius and Liouville averages over degree-`n` monic polynomials are `O_{G,q}(√(log n/n))` and tend to zero. On the monic multiples of a monic modulus `M`, the corresponding uniform Type I bound is `O_{G,q}((deg M + √(n log n))/n)`. The averages normalized over the rough monics with minimum irreducible-factor degree greater than `n^(1/4)/(log n)^2` tend to zero as well. This includes all quadratic families `CF² + AF + B` with `C,A ≠ 0`. [Main endpoints](lean/SuperPolyChar2/Part51EndToEnd.lean) · [Quadratic endpoints](lean/SuperPolyChar2/Part51Quadratic.lean)
 
 **Scope and verification.** The new endpoints require no Weil Riemann hypothesis or external analytic input. Part 51 also records the exact quadratic Type II kernel criterion and a cubic-fibre obstruction. [Obstructions](lean/SuperPolyChar2/Part51Obstruction.lean) · [Axiom audit](lean/SuperPolyChar2/AxiomsCheck.lean)
 

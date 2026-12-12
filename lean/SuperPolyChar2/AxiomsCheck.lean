@@ -1420,3 +1420,153 @@ and `FrobRankNullityObstruction`. The expected axioms are `propext`,
 #print axioms SuperPolyChar2.Part54CStripConcreteMain.weighted_zero_mode_upper
 #print axioms SuperPolyChar2.Part54CStripErrorComplete.eventual_box_error
 #print axioms SuperPolyChar2.Part54CActualTransitionEnd.actual_chen_transition
+
+-- ExtensionAffine
+#print axioms SuperPolyChar2.ExtensionAffine.walsh_inversion
+#print axioms SuperPolyChar2.ExtensionAffine.extensionWeight_eq
+#print axioms SuperPolyChar2.ExtensionAffine.extensionWeight_sum
+#print axioms SuperPolyChar2.ExtensionAffine.affine_walsh_formula
+#print axioms SuperPolyChar2.ExtensionAffine.affine_walsh_le
+#print axioms SuperPolyChar2.ExtensionAffine.mobius_spectrum
+#print axioms SuperPolyChar2.ExtensionAffine.affine_exponent
+#print axioms SuperPolyChar2.ExtensionAffine.subspace_index
+#print axioms SuperPolyChar2.ExtensionAffine.subspace_exponent
+#print axioms SuperPolyChar2.ExtensionAffine.moving_spectra
+#print axioms SuperPolyChar2.ExtensionAffine.moving_affine_walsh
+#print axioms SuperPolyChar2.ExtensionAffine.moving_subspace_exponential
+#print axioms SuperPolyChar2.ExtensionAffine.phase_cube_le
+#print axioms SuperPolyChar2.ExtensionAffine.mobius_cube_le
+#print axioms SuperPolyChar2.ExtensionAffine.jointRate_pos
+#print axioms SuperPolyChar2.ExtensionAffine.uniform_spectra
+#print axioms SuperPolyChar2.ExtensionAffine.uniform_affine_walsh
+#print axioms SuperPolyChar2.ExtensionAffine.uniform_subspace_exponential
+#print axioms SuperPolyChar2.ExtensionAffine.uniform_cube_power
+-- ExtensionDensity
+#print axioms SuperPolyChar2.ExtensionDensity.squarefree_count_error
+#print axioms SuperPolyChar2.ExtensionDensity.count_union_offsets
+#print axioms SuperPolyChar2.ExtensionDensity.offset_error
+#print axioms SuperPolyChar2.ExtensionDensity.exact_count_aux
+#print axioms SuperPolyChar2.ExtensionDensity.error_of_count
+#print axioms SuperPolyChar2.ExtensionDensity.valuation_two_count
+#print axioms SuperPolyChar2.ExtensionDensity.valuation_two_error
+-- ExtensionDigits
+#print axioms SuperPolyChar2.ExtensionDigits.initial_values
+#print axioms SuperPolyChar2.ExtensionDigits.valuation_two_iff
+#print axioms SuperPolyChar2.ExtensionDigits.correlationBitSeries_coeff_exact
+#print axioms SuperPolyChar2.ExtensionDigits.denominator_iff
+#print axioms SuperPolyChar2.ExtensionDigits.denominator_ideal
+#print axioms SuperPolyChar2.ExtensionDigits.correlationBitSeries_eq
+#print axioms SuperPolyChar2.ExtensionDigits.correlationResidueSeries_eq
+-- ExtensionEstimates
+#print axioms SuperPolyChar2.ExtensionEstimates.assemble
+#print axioms SuperPolyChar2.ExtensionEstimates.layer_inputs
+#print axioms SuperPolyChar2.ExtensionEstimates.pattern_inputs
+#print axioms SuperPolyChar2.ExtensionEstimates.rough_centered_bound
+#print axioms SuperPolyChar2.ExtensionEstimates.rough_ratio_bound
+#print axioms SuperPolyChar2.ExtensionEstimates.pattern_bound
+-- ExtensionHayes
+#print axioms SuperPolyChar2.ExtensionHayes.mem_layer
+#print axioms SuperPolyChar2.ExtensionHayes.mem_denominators
+#print axioms SuperPolyChar2.ExtensionHayes.transform_prime
+#print axioms SuperPolyChar2.ExtensionHayes.rational_approximation
+#print axioms SuperPolyChar2.ExtensionHayes.denominator_cost
+#print axioms SuperPolyChar2.ExtensionHayes.hayes_error_identity
+#print axioms SuperPolyChar2.ExtensionHayes.prime_input
+-- ExtensionLinearized
+#print axioms SuperPolyChar2.ExtensionLinearized.infinity_degree
+#print axioms SuperPolyChar2.ExtensionLinearized.value_eq_linearized
+#print axioms SuperPolyChar2.ExtensionLinearized.normalize_value
+#print axioms SuperPolyChar2.ExtensionLinearized.height_uniform
+#print axioms SuperPolyChar2.ExtensionLinearized.height_uniform_multiples
+#print axioms SuperPolyChar2.ExtensionLinearized.uniform_typeI
+#print axioms SuperPolyChar2.ExtensionLinearized.uniform_mean
+#print axioms SuperPolyChar2.ExtensionLinearized.rough_means
+#print axioms SuperPolyChar2.ExtensionLinearized.large_prime_first_moment
+-- ExtensionNonunit
+#print axioms SuperPolyChar2.ExtensionNonunit.mass_bound
+#print axioms SuperPolyChar2.ExtensionNonunit.residual_bound
+#print axioms SuperPolyChar2.ExtensionNonunit.E_rate
+#print axioms SuperPolyChar2.ExtensionNonunit.weight_input
+#print axioms SuperPolyChar2.ExtensionNonunit.normalization
+#print axioms SuperPolyChar2.ExtensionNonunit.weight_input_normalized
+-- ExtensionPatternLimit
+#print axioms SuperPolyChar2.ExtensionPatternLimit.count_eq
+#print axioms SuperPolyChar2.ExtensionPatternLimit.worst_le_sum
+#print axioms SuperPolyChar2.ExtensionPatternLimit.relative_sq_le_worst
+#print axioms SuperPolyChar2.ExtensionPatternLimit.simultaneous
+-- ExtensionPatterns
+#print axioms SuperPolyChar2.ExtensionPatterns.patterns_spec
+#print axioms SuperPolyChar2.ExtensionPatterns.patterns_card
+#print axioms SuperPolyChar2.ExtensionPatterns.pattern_rough
+#print axioms SuperPolyChar2.ExtensionPatterns.weight_sum
+#print axioms SuperPolyChar2.ExtensionPatterns.row_count
+#print axioms SuperPolyChar2.ExtensionPatterns.fixed_length_size
+#print axioms SuperPolyChar2.ExtensionPatterns.pattern_size
+#print axioms SuperPolyChar2.ExtensionPatterns.uniform_size
+-- ExtensionPollack
+#print axioms SuperPolyChar2.ExtensionPollack.normalize_pair_sum
+#print axioms SuperPolyChar2.ExtensionPollack.cubic_loss_bound
+#print axioms SuperPolyChar2.ExtensionPollack.normalized_pair_bound
+-- ExtensionRatio
+#print axioms SuperPolyChar2.ExtensionRatio.ratio_square
+#print axioms SuperPolyChar2.ExtensionRatio.mass_lower
+#print axioms SuperPolyChar2.ExtensionRatio.pointwise
+#print axioms SuperPolyChar2.ExtensionRatio.slice_card
+#print axioms SuperPolyChar2.ExtensionRatio.variance_bound
+#print axioms SuperPolyChar2.ExtensionRatio.centered_of_total
+#print axioms SuperPolyChar2.ExtensionRatio.mass_centered
+#print axioms SuperPolyChar2.ExtensionRatio.layer_transfer
+#print axioms SuperPolyChar2.ExtensionRatio.ratio_transfer
+-- ExtensionRough
+#print axioms SuperPolyChar2.ExtensionRough.strict_profile_limit
+#print axioms SuperPolyChar2.ExtensionRough.strict_unsigned_limit
+#print axioms SuperPolyChar2.ExtensionRough.strict_moebius_limit
+#print axioms SuperPolyChar2.ExtensionRough.strict_liouville_limit
+-- ExtensionSeries
+#print axioms SuperPolyChar2.ExtensionSeries.correlationBitSeries_independent
+#print axioms SuperPolyChar2.ExtensionSeries.correlationBitSeries_transcendental
+#print axioms SuperPolyChar2.ExtensionSeries.algebraic_mod_two
+#print axioms SuperPolyChar2.ExtensionSeries.correlationSeries_transcendental
+#print axioms SuperPolyChar2.ExtensionSeries.rationalCorrelationSeries_transcendental
+#print axioms SuperPolyChar2.ExtensionSeries.bit_transcendental_over_ratFunc
+#print axioms SuperPolyChar2.ExtensionSeries.correlation_transcendental_over_ratFunc
+-- ExtensionSigns
+#print axioms SuperPolyChar2.ExtensionSigns.squarefree_density
+#print axioms SuperPolyChar2.ExtensionSigns.mobius_sign_density
+#print axioms SuperPolyChar2.ExtensionSigns.mobius_conditional_sign
+#print axioms SuperPolyChar2.ExtensionSigns.liouville_sign_density
+#print axioms SuperPolyChar2.ExtensionSigns.rough_prime_asymptotic
+-- ExtensionThreshold
+#print axioms SuperPolyChar2.ExtensionThreshold.absorb_uniform
+#print axioms SuperPolyChar2.ExtensionThreshold.uniform_mobius_walsh
+#print axioms SuperPolyChar2.ExtensionThreshold.uniform_mobius_chowla
+#print axioms SuperPolyChar2.ExtensionThreshold.uniform_dilated_walsh
+#print axioms SuperPolyChar2.ExtensionThreshold.chowlaRate_pos
+#print axioms SuperPolyChar2.ExtensionThreshold.uniform_liouville_chowla
+#print axioms SuperPolyChar2.ExtensionThreshold.walshRate_pos
+#print axioms SuperPolyChar2.ExtensionThreshold.uniform_liouville_walsh
+#print axioms SuperPolyChar2.ExtensionThreshold.absorb_uniform_offset
+#print axioms SuperPolyChar2.ExtensionThreshold.uniform_mobius_explicit
+#print axioms SuperPolyChar2.ExtensionThreshold.uniform_mobius_optimized
+#print axioms SuperPolyChar2.ExtensionThreshold.uniform_liouville_optimized
+-- ExtensionTransfer
+#print axioms SuperPolyChar2.ExtensionTransfer.rational_retained
+#print axioms SuperPolyChar2.ExtensionTransfer.residue_energy
+#print axioms SuperPolyChar2.ExtensionTransfer.fourier_transfer
+#print axioms SuperPolyChar2.ExtensionTransfer.correlation_residual
+#print axioms SuperPolyChar2.ExtensionTransfer.prime_shift_transfer
+#print axioms SuperPolyChar2.ExtensionTransfer.collision_bound
+#print axioms SuperPolyChar2.ExtensionTransfer.congruenceMoment_bound
+#print axioms SuperPolyChar2.ExtensionTransfer.transfer_finite
+#print axioms SuperPolyChar2.ExtensionTransfer.transfer_uniform
+#print axioms SuperPolyChar2.ExtensionTransfer.transfer_exponential
+-- ExtensionTwist
+#print axioms SuperPolyChar2.ExtensionTwist.layer_good
+#print axioms SuperPolyChar2.ExtensionTwist.pattern_good
+#print axioms SuperPolyChar2.ExtensionTwist.twist_input
+-- ExtensionWeakRoots
+#print axioms SuperPolyChar2.ExtensionWeakRoots.reciprocal_root_bound
+#print axioms SuperPolyChar2.ExtensionWeakRoots.euler_trace_bound
+#print axioms SuperPolyChar2.ExtensionWeakRoots.prime_trace_bound
+#print axioms SuperPolyChar2.ExtensionWeakRoots.prime_class_bound
+#print axioms SuperPolyChar2.ExtensionWeakRoots.uniform_prime_progressions

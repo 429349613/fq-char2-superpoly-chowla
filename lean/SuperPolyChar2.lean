@@ -452,3 +452,22 @@ import SuperPolyChar2.Part56SquarefreeHasseCRT
 import SuperPolyChar2.Part56StepanovRescale
 
 import SuperPolyChar2.Part54CActualTransitionEnd
+
+import SuperPolyChar2.ExtensionAffine
+import SuperPolyChar2.ExtensionDensity
+import SuperPolyChar2.ExtensionDigits
+import SuperPolyChar2.ExtensionEstimates
+import SuperPolyChar2.ExtensionHayes
+import SuperPolyChar2.ExtensionLinearized
+import SuperPolyChar2.ExtensionNonunit
+import SuperPolyChar2.ExtensionPatternLimit
+import SuperPolyChar2.ExtensionPatterns
+import SuperPolyChar2.ExtensionPollack
+import SuperPolyChar2.ExtensionRatio
+import SuperPolyChar2.ExtensionRough
+import SuperPolyChar2.ExtensionSeries
+import SuperPolyChar2.ExtensionSigns
+import SuperPolyChar2.ExtensionThreshold
+import SuperPolyChar2.ExtensionTransfer
+import SuperPolyChar2.ExtensionTwist
+import SuperPolyChar2.ExtensionWeakRoots
