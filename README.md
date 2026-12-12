@@ -6,6 +6,18 @@ This Lean 4.36 library studies correlations on monic polynomials and bilinear su
 
 本库研究固定特征二有限域上的莫比乌斯与刘维尔函数。v0.6.0 对每个固定非零移位 $h$，在次数恰为 $n$ 的全部首一不可约多项式 $P$ 上，证明两个移位均值均以 $O_{q,h}((\log n)^2/(n\log\log n))$ 趋于零。证明复用三分之一带宽的 Type II 估计和两步 Buchstab 恒等式，无需 Weil 倒根界。
 
+## New in v0.9.0: one strict wall for fixed-shift prime pairs
+
+Over $\mathbb F_2[T]$, for $h=T^2+T$ and $L=\lfloor 9n/20\rfloor$, **Part58** proves the zero-Weil reduction to one strict signed condition. If $\liminf_{n\to\infty} T_>(n)/2^n>-S$, then every sufficiently large degree has a monic irreducible $P$ with $P+h$ also irreducible. The singular-series main term, ordinary von Mangoldt progression estimates through $L$ for squarefree moduli, the low-triangle estimate, and the removal of proper prime powers are unconditional. Lean proves $S>0$; an independent rational calculation gives $3.3315135397<S<3.3315135398$.
+
+**Part58B** proves elementary binary bounds for named arithmetic exceptions, including the modulus-averaged collision-energy estimate, the binary differential kernel, the continuous exponent cover with margin $-0.003n$, and the weighted eight-screen majorant. It also proves an exponential bound for fourth-power activity failures under explicit whole-orbit support, unit, and codimension hypotheses.
+
+**What is not proved.** Neither the signed cancellation on surviving good fourth-power fibres nor the strict lower-limit condition has been proved. This is not an unconditional fixed-shift $1+1$ theorem. The activity estimate has not been linked to Conn’s final pole freezing and cancellation in a single unconditional all-exception theorem.
+
+v0.9.0 在二元多项式环上形式化了固定移位的单墙约化和初等算术例外筛查。主项、低三角、素数幂误差与 0.45n 的普通分布估计是无条件的；良好纤维的带符号抵消及严格单侧条件仍未证明，不能据此宣布固定移位 $1+1$。
+
+[Part58](lean/SuperPolyChar2/Part58SingleWallReduction.lean) · [Part58B](lean/SuperPolyChar2/Part58BExceptions.lean) · [Release notes](RELEASE_NOTES_v0.9.0.md) · [Non-Lean diagnostics](docs/V090_DIAGNOSTIC_NOTES.md)
+
 ## New in v0.8.1: the signed Chen transition over `F₂[X]`
 
 For the fixed shift `h = X² + X`, the actual signed Chen weight has Buchstab transition error `o(2^n/n²)`. This is an unconditional, zero-Weil transition estimate: it assumes no Weil reciprocal-root bound and uses the existing native finite-field Hasse theorem. It compares the degree-`n` prime sum with the scheduled sieve sum and controls their difference. It covers the balanced semiprime strip and the rough triple correction. It does not bound the remaining linearly supported weighted signed main term, break the parity barrier, or cross the ordinary prime distribution level `0.5207n`.
