@@ -1443,3 +1443,11 @@ and `FrobRankNullityObstruction`. The expected axioms are `propext`,
 #print axioms SuperPolyChar2.Part57UniformBox.cover_le_boxes
 #print axioms SuperPolyChar2.Part57UniformBox.uniform_shell_upper
 #print axioms SuperPolyChar2.Part57UniformBox.thin_shell
+
+-- Part57: complementary monic divisors in the high direct sum
+#print axioms SuperPolyChar2.Part57ComplementPairing.high_eq_sign_low
+#print axioms SuperPolyChar2.Part57ComplementPairing.direct_identity
+#print axioms SuperPolyChar2.Part57ComplementPairing.odd_identity
+#print axioms SuperPolyChar2.Part57ComplementPairing.total_zero_of_small
+#print axioms SuperPolyChar2.Part57ComplementPairing.even_identity
+#print axioms SuperPolyChar2.Part57ComplementPairing.even_shell
