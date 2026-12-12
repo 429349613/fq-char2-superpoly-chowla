@@ -6,6 +6,16 @@ This Lean 4.36 library studies correlations on monic polynomials and bilinear su
 
 本库研究固定特征二有限域上的莫比乌斯与刘维尔函数。v0.6.0 对每个固定非零移位 $h$，在次数恰为 $n$ 的全部首一不可约多项式 $P$ 上，证明两个移位均值均以 $O_{q,h}((\log n)^2/(n\log\log n))$ 趋于零。证明复用三分之一带宽的 Type II 估计和两步 Buchstab 恒等式，无需 Weil 倒根界。
 
+## Fixed quadratic shift over fields of size at least 4096
+
+For each fixed power of two $q\ge4096$, let $N_n$ count the monic irreducibles $P$ of degree $n$ over $\mathbb F_q$ such that $P+T^2+T$ is irreducible. The [mathematical argument](docs/part61/README.md) gives, for all sufficiently large $n$,
+
+$$
+\left|n^2N_n-q^n\mathfrak S_q(T^2+T)\right|\le 4q^{(1-1/100000)n}.
+$$
+
+The [Lean endpoint](lean/SuperPolyChar2/Part61GraphVolume.lean) takes three explicit hypotheses. The [implementation guide](docs/PART61_GRAPH_VOLUME.md) describes the arithmetic verified in Lean. The proofs of the [two progression estimates](docs/part61/PROGRESSIONS.md), the [sign and vanishing calculation](docs/part61/PHASE_SUPPORT.md) and the [graph bound](docs/part61/GRAPH_BOUND.md) use external results. The fixed-shift problem over $\mathbb F_2$ remains open.
+
 ## New in v0.9.0: one strict wall for fixed-shift prime pairs
 
 Over $\mathbb F_2[T]$, for $h=T^2+T$ and $L=\lfloor 9n/20\rfloor$, **Part58** proves the zero-Weil reduction to one strict signed condition. If $\liminf_{n\to\infty} T_>(n)/2^n>-S$, then every sufficiently large degree has a monic irreducible $P$ with $P+h$ also irreducible. The singular-series main term, ordinary von Mangoldt progression estimates through $L$ for squarefree moduli, the low-triangle estimate, and the removal of proper prime powers are unconditional. Lean proves $S>0$; an independent rational calculation gives $3.3315135397<S<3.3315135398$.

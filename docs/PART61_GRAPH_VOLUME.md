@@ -1,5 +1,7 @@
 # Part 61. Exterior powers and the rational phase graph
 
+For the prescribed shift $h=T^2+T$, the [mathematical argument](part61/README.md) includes separate derivations of all three inputs using external results.
+
 [The arithmetic reduction](../lean/SuperPolyChar2/Part61GraphVolume.lean) gives an ordered count conditional on three explicit estimates. For a finite field of characteristic two with $q\ge4096$ and a monic squarefree quadratic $h$, the conclusion of `graph_count_of_inputs` is
 $$
  \exists S\ge\tfrac12,\qquad
