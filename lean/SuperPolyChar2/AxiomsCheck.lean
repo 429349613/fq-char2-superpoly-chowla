@@ -1431,3 +1431,8 @@ and `FrobRankNullityObstruction`. The expected axioms are `propext`,
 #print axioms SuperPolyChar2.Part57JointDebit.binary_twins_at_55ppm
 #print axioms SuperPolyChar2.Part57JointDebit.joint_debit_of_separate_budgets
 #print axioms SuperPolyChar2.Part57JointDebit.binary_twins_at_16ppm
+
+-- Part57: unconditional binary transition for the unsigned Chen table
+#print axioms SuperPolyChar2.Part57UnsignedTransition.normalized_support_masses
+#print axioms SuperPolyChar2.Part57UnsignedTransition.dominated_transition
+#print axioms SuperPolyChar2.Part57UnsignedTransition.unsigned_chen_transition
