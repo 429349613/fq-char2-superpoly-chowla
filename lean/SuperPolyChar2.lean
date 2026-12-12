@@ -452,3 +452,4 @@ import SuperPolyChar2.Part56SquarefreeHasseCRT
 import SuperPolyChar2.Part56StepanovRescale
 
 import SuperPolyChar2.Part54CActualTransitionEnd
+import SuperPolyChar2.Part57JointDebit

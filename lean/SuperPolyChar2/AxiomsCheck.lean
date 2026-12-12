@@ -1420,3 +1420,14 @@ and `FrobRankNullityObstruction`. The expected axioms are `propext`,
 #print axioms SuperPolyChar2.Part54CStripConcreteMain.weighted_zero_mode_upper
 #print axioms SuperPolyChar2.Part54CStripErrorComplete.eventual_box_error
 #print axioms SuperPolyChar2.Part54CActualTransitionEnd.actual_chen_transition
+
+-- Part57: joint ordinary and scheduled signed debit for X^2+X
+#print axioms SuperPolyChar2.Part57JointDebit.transition_eq
+#print axioms SuperPolyChar2.Part57JointDebit.finite_debit_bound
+#print axioms SuperPolyChar2.Part57JointDebit.scale_eventually_pos
+#print axioms SuperPolyChar2.Part57JointDebit.transition_small
+#print axioms SuperPolyChar2.Part57JointDebit.eventual_debit_bound
+#print axioms SuperPolyChar2.Part57JointDebit.binary_twins_of_joint_debit
+#print axioms SuperPolyChar2.Part57JointDebit.binary_twins_at_55ppm
+#print axioms SuperPolyChar2.Part57JointDebit.joint_debit_of_separate_budgets
+#print axioms SuperPolyChar2.Part57JointDebit.binary_twins_at_16ppm
