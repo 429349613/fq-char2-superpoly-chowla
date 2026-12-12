@@ -461,3 +461,4 @@ import SuperPolyChar2.Part58BExceptions
 import SuperPolyChar2.Part59RelativeSign
 import SuperPolyChar2.Part60MarkedDivisors
 import SuperPolyChar2.Part61GraphVolume
+import SuperPolyChar2.Part62Composite

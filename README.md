@@ -6,6 +6,17 @@ This Lean 4.36 library studies correlations on monic polynomials and bilinear su
 
 本库研究固定特征二有限域上的莫比乌斯与刘维尔函数。v0.6.0 对每个固定非零移位 $h$，在次数恰为 $n$ 的全部首一不可约多项式 $P$ 上，证明两个移位均值均以 $O_{q,h}((\log n)^2/(n\log\log n))$ 趋于零。证明复用三分之一带宽的 Type II 估计和两步 Buchstab 恒等式，无需 Weil 倒根界。
 
+## Signed prime shifts over the binary field
+
+Let $P$ be uniform among the monic irreducibles of degree $n$ in $\mathbf F_2[T]$ and let $h=T^2+T$. **Part 62** proves in Lean, without additional hypotheses,
+
+$$
+\left|\mathbb E_P\mu(P+h)\right|+\left|\mathbb E_P\lambda(P+h)\right|
+\ll\frac{(\log n)^{15}}{n^2}=o(1/n).
+$$
+
+The [proof guide](docs/PART62_BINARY_PRIME_SHIFT.md) explains the new bound for the central divisor layers. The [Lean endpoint](lean/SuperPolyChar2/Part62BinaryPrimeShift.lean) gives both the rate and the limit after multiplication by $n$. The [comparison with the prime-pair count](lean/SuperPolyChar2/Part62Composite.lean) identifies the remaining question. We still need a positive lower bound for the signed contribution from composite shifts. The binary twin-prime problem remains open.
+
 ## Fixed quadratic shift over fields of size at least 4096
 
 For each fixed power of two $q\ge4096$, let $N_n$ count the monic irreducibles $P$ of degree $n$ over $\mathbb F_q$ such that $P+T^2+T$ is irreducible. The [mathematical argument](docs/part61/README.md) gives, for all sufficiently large $n$,
