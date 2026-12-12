@@ -1,3 +1,4 @@
+import SuperPolyChar2.Part58BExceptions
 /-
 Copyright (c) 2026 Changlong Du. All rights reserved.
 Released under the MIT license as described in the file LICENSE.
@@ -1494,3 +1495,15 @@ and `FrobRankNullityObstruction`. The expected axioms are `propext`,
 #print axioms SuperPolyChar2.Part58WallProduct.mixed_limit
 #print axioms SuperPolyChar2.Part58WallProduct.pair_bound
 #print axioms SuperPolyChar2.Part58WallProduct.pair_limit
+
+
+-- Part 58B: elementary arithmetic exceptions and the orbit activity screen.
+#print axioms SuperPolyChar2.Part58BExceptionDivisors.divisor_count_subexponential
+#print axioms SuperPolyChar2.Part58BExceptionDivisors.powerful_tail_monic
+#print axioms SuperPolyChar2.Part58BExceptionWronskian.WLinear_rank
+#print axioms SuperPolyChar2.Part58BExceptionWronskian.W_event_card
+#print axioms SuperPolyChar2.Part58BExceptionOrbits.whole_orbit_card
+#print axioms SuperPolyChar2.Part58BExceptionOrbits.fourth_power_activity_decay
+#print axioms SuperPolyChar2.Part58BExceptions.actual_square_estimates
+#print axioms SuperPolyChar2.Part58BExceptions.actual_square_all_reductions
+#print axioms SuperPolyChar2.Part58BExceptions.weighted_arithmetic_exception_screens
