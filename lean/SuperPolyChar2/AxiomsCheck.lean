@@ -1436,3 +1436,10 @@ and `FrobRankNullityObstruction`. The expected axioms are `propext`,
 #print axioms SuperPolyChar2.Part57UnsignedTransition.normalized_support_masses
 #print axioms SuperPolyChar2.Part57UnsignedTransition.dominated_transition
 #print axioms SuperPolyChar2.Part57UnsignedTransition.unsigned_chen_transition
+
+-- Part57: uniform covered divisor shells for the actual binary table
+#print axioms SuperPolyChar2.Part54CStripError.eventual_box_error_uniform
+#print axioms SuperPolyChar2.Part57UniformBox.uniform_box_upper
+#print axioms SuperPolyChar2.Part57UniformBox.cover_le_boxes
+#print axioms SuperPolyChar2.Part57UniformBox.uniform_shell_upper
+#print axioms SuperPolyChar2.Part57UniformBox.thin_shell

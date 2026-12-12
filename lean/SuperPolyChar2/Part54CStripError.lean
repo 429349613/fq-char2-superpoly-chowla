@@ -328,3 +328,99 @@ end SuperPolyChar2.Part54CStripError
 
 #print axioms SuperPolyChar2.Part54CStripError.compatible_mixed_error
 #print axioms SuperPolyChar2.Part54CStripError.eventual_box_error
+
+namespace SuperPolyChar2.Part54CStripError
+
+open Polynomial Finset Filter UniqueFactorizationMonoid
+open Char2Chowla.Part27a1 Char2Chowla.Part27b2A
+open Part54CStripOuterReindex Part54CStripBinaryBox Part54CStripBoxes Part54CStripZeroMode
+open Part54CStripAux Part54CMajorantRows Part54CStripAggregation Part54CCompletionTariff
+open scoped Classical Topology
+attribute [local instance] fintypeMonicDegK
+noncomputable local instance : DecidableEq F := Classical.decEq F
+
+/-- The same completion estimate is uniform throughout the open-quarter
+to closed-half range. No transition window is assumed; the tariff uses
+only the two stated degree inequalities. -/
+theorem eventual_box_error_uniform (short : ShortRowEstimate) :
+    ∃ C : ℝ, 0≤C ∧ ∀ᶠ n : ℕ in atTop, ∀ A : ℕ, A≤n/2 ∧ n<4*A →
+      |boxMass shift n A-mainMass n| ≤ C*(2:ℝ)^((95/100:ℝ)*n) := by
+  let C : ℝ := 16*3*(2:ℝ)^(2*((Part36b1b.monicDegLeFinsetK F 200).card:ℝ))
+  refine ⟨C,by positivity,?_⟩
+  filter_upwards [eventual_budget_95 (K:=F) (L:=3) (by norm_num),
+    eventually_ge_atTop (100:ℕ)] with n tariff nn
+  intro A A0
+  have nh : shift.natDegree<n := by rw [shift_natDegree]; omega
+  have nz : shift.natDegree<Part55ChenThreshold.zDegree n := by
+    rw [shift_natDegree]
+    unfold Part55ChenThreshold.zDegree
+    omega
+  let Da := auxLevel n
+  let Dc := Part55ChenThreshold.ordinaryLevelDegree n
+  let B := n-A+Da
+  let S := auxSupport shift n
+  let T := majorSupport shift n
+  let wE (r : F[X]×F[X]×F[X]) := if shortFlag n A r then rowAbs n A r else 0
+  let wM (r : F[X]×F[X]×F[X]) := if shortFlag n A r then 0 else rowAbs n A r
+  let E (a b c : ℕ) (x : MonicDegK F a) (y : MonicDegK F b) (z : MonicDegK F c) : ℝ :=
+    if x.1∈S ∧ y.1∈S ∧ z.1∈T then wE (x.1,y.1,z.1) else 0
+  let M (a b c : ℕ) (x : MonicDegK F a) (y : MonicDegK F b) (z : MonicDegK F c) : ℝ :=
+    if x.1∈S ∧ y.1∈S ∧ z.1∈T then wM (x.1,y.1,z.1) else 0
+  have fitA : 20*Da≤n := by unfold Da auxLevel; omega
+  have fitC : 10000*Dc≤5207*n := by unfold Dc Part55ChenThreshold.ordinaryLevelDegree; omega
+  have fitB : 5*B≤4*n := by unfold B; omega
+  have q : (qK F:ℝ)=2 := by rfl
+  have massS : ∀ x∈S, x.Monic ∧ x.natDegree≤Da := by
+    intro x hx
+    have h := aux_support_bound shift nn hx
+    exact ⟨h.1,h.2.2.2.le⟩
+  have massT : ∀ x∈T, x.Monic ∧ x.natDegree≤Dc := by
+    intro x hx
+    have h := majorant_support_bound shift nn shift_monic.ne_zero nz x hx
+    exact ⟨h.1,h.2.2.2⟩
+  have EE : (∑ r∈S ×ˢ (S ×ˢ T), wE r)=gradedSum Da Da Dc E :=
+    row_sum_eq_graded S S T Da Da Dc massS massS massT wE
+  have MM : (∑ r∈S ×ˢ (S ×ˢ T), wM r)=gradedSum Da Da Dc M :=
+    row_sum_eq_graded S S T Da Da Dc massS massS massT wM
+  have bounds := tariff Da Da Dc B fitA fitA fitC fitB E M
+  rw [q] at bounds
+  have estE : ∀ a≤Da, ∀ b≤Da, ∀ c≤Dc, ∀ x y (z : MonicDegK F c), E a b c x y z ≤
+      if Squarefree z.1 then 3*(4:ℝ)^(normalizedFactors z.1).toFinset.card*(2:ℝ)^((c:ℝ)/2) else 0 := by
+    intro a _ b _ c _ x y z
+    by_cases hz : x.1∈S ∧ y.1∈S ∧ z.1∈T
+    · have sf := (majorant_support_bound shift nn shift_monic.ne_zero nz z.1 hz.2.2).2.1
+      simpa only [E,ite_eq_left hz,ite_eq_left sf,wE,z.2.2] using
+        (rowEnvelope short nn A0.1 A0.2 nz hz.1 hz.2.1 hz.2.2).1
+    · unfold E
+      rw [ite_eq_right hz]
+      split <;> positivity
+  have estM : ∀ a≤Da, ∀ b≤Da, ∀ c≤Dc, ∀ x y (z : MonicDegK F c), M a b c x y z ≤
+      if Squarefree z.1 ∧ b+c≤B then
+        3*(4:ℝ)^(normalizedFactors z.1).toFinset.card*(2:ℝ)^(B-b-c) else 0 := by
+    intro a _ b _ c _ x y z
+    by_cases hz : x.1∈S ∧ y.1∈S ∧ z.1∈T
+    · have sf := (majorant_support_bound shift nn shift_monic.ne_zero nz z.1 hz.2.2).2.1
+      simpa only [M,ite_eq_left hz,wM,sf,true_and,y.2.2,z.2.2,B,Da] using
+        (rowEnvelope short nn A0.1 A0.2 nz hz.1 hz.2.1 hz.2.2).2
+    · unfold M
+      rw [ite_eq_right hz]
+      split <;> positivity
+  have HE := bounds estE estM
+  rw [actual_box_expanded nn nh (by omega : A≤n)]
+  unfold mainMass
+  have E0 := error_le S S T (auxCoeff shift n) (auxCoeff shift n) (majorCoeff shift n)
+    (rowCount shift n A) (balancedMain n) (fun r=>|rowCount shift n A r-balancedMain n r|)
+    (fun _ _=>le_rfl)
+  refine E0.trans ?_
+  change ∑ r∈S ×ˢ (S ×ˢ T), rowAbs n A r ≤ _
+  have sumEq : (∑ r∈S ×ˢ (S ×ˢ T), rowAbs n A r) =
+      ∑ r∈S ×ˢ (S ×ˢ T), (wE r+wM r) := by
+    apply sum_congr rfl
+    intro r _
+    by_cases hr : shortFlag n A r <;> simp [wE,wM,hr]
+  rw [sumEq,sum_add_distrib,EE,MM]
+  exact HE
+
+end SuperPolyChar2.Part54CStripError
+
+#print axioms SuperPolyChar2.Part54CStripError.eventual_box_error_uniform
