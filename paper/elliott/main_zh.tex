@@ -1,0 +1,463 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[no-math]{fontspec}
+\usepackage{xeCJK}
+\IfFontExistsTF{SimSun}{
+  \setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi,BoldItalicFont=SimHei,SmallCapsFont=SimSun]{SimSun}
+  \setCJKsansfont{SimHei}
+  \setCJKmonofont{FangSong}
+}{
+  \setCJKmainfont[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf,BoldItalicFont=FandolSong-Bold.otf]{FandolSong-Regular.otf}
+  \setCJKsansfont{FandolHei-Regular.otf}
+  \setCJKmonofont{FandolFang-Regular.otf}
+}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip = 0pt plus 1pt
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,top=28mm,bottom=29mm,left=30mm,right=30mm]{geometry}
+\usepackage{xurl}
+\usepackage[unicode,hidelinks,pdfauthor={Changlong Du},pdfcreator={}]{hyperref}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\datename}{日期}
+\renewcommand{\proofname}{证明}
+\renewcommand{\refname}{参考文献}
+\providecommand{\keywordsname}{}
+\renewcommand{\keywordsname}{关键词}
+\newtheoremstyle{zhplain}{\topsep}{\topsep}{\normalfont\itshape}{\parindent}{\bfseries}{.}{.5em}{}
+\theoremstyle{zhplain}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{definition}
+\newtheorem*{example}{例}
+\newcommand{\F}{\mathbb F}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Norm}[1]{\lvert#1\rvert}
+\newcommand{\loc}{\mathcal I}
+\newcommand{\A}{\mathcal A}
+\newcommand{\dd}{\mathrm d}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\lcm}{lcm}
+\title[特征二有限域上的乘性相关和]{特征二有限域上乘性相关和的最佳阶}
+\author[Changlong Du]{Changlong Du}
+\address{Independent Researcher \textup{(ORCID \href{https://orcid.org/0000-0002-2506-2270}{0000-0002-2506-2270})}}
+\date{2026 年 12 月 13 日}
+\keywords{乘性函数，Elliott 相关和，有限域，M\"obius 函数，Liouville 函数，加性特征}
+\begin{document}
+\hypersetup{pdftitle={特征二有限域上乘性相关和的最佳阶}}
+\begin{abstract}
+考察全体 $n$ 次首一多项式上模不超过 $1$ 的乘性函数与 $k$ 个移位 M\"obius 函数或 Liouville 函数之积的相关和。当各移位非零、两两互异且次数均小于 $n$ 时，归一化相关和为 $O_k(1/n)$，此界对所有特征二有限域和所有加性特征一致。若对应于 M\"obius 函数的移位不在任何素多项式平方模下覆盖全部剩余类，则存在取值为 $\pm1$ 的完全乘性函数达到此阶。证明的关键是借助非负筛权，使柯西不等式两因子中各保留一次筛余集的密度。对移位因子，只要它们的模不超过 $1$，且在次数充分大的素多项式上取值为 $-1$，上界仍然成立。
+\end{abstract}
+\maketitle
+\section{极值问题}
+乘性函数能在多大程度上吻合多项式平移后的符号？在给定次数的不可约多项式上，函数值可以逐个指定。一旦考虑两个互素多项式的乘积，乘性便对这些值施加了约束。本文证明，即使让底域、移位和权函数都随次数而变，相关和的均值至多与不可约多项式所占的比例同阶。
+
+设 $q$ 为 $2$ 的幂，记 $\A=\F_q[T]$。除另有说明外，所有因子均取首一多项式。用 $\M_n$ 表示所有 $n$ 次首一多项式组成的集合，用 $\Pp_n$ 表示 $\M_n$ 中的不可约多项式所成的集合，称其中的元素为素式。对非零多项式记 $\Norm{R}=q^{\deg R}$。设 $\lambda(F)=(-1)^{\Omega(F)}$，其中素因子的个数按重数计算。又令 $\mu(F)=\lambda(F)\ind_{F\ \text{无平方因子}}$，即在无平方因子的多项式上取刘维尔函数值，其余取零。
+
+固定 $k\ge1$。设 $h_1,\ldots,h_k\ne0$ 两两不同，次数均小于 $n$，又设 $\psi$ 为 $\A$ 上的加性特征。对定义在首一多项式上的乘性函数，记
+\begin{equation}\label{sum}
+ C_n(g)=q^{-n}\sum_{F\in\M_n}g(F)\psi(F)\prod_{i=1}^k f_i(F+h_i).
+\end{equation}
+本文只要求乘性函数对互素的自变量满足乘法公式。函数 $g,f_i$ 的模均不超过 $1$。除另有规定外，上述各量均可随 $n$ 而变。由于底域的特征为 $2$，加性特征的取值属于 $\{1,-1\}$。
+
+先看单个移位 $h$，取平凡特征。对每个 $P\in\Pp_n$ 令 $g(P)=\lambda(P+h)$，在其余素式上令 $g$ 取零，再按完全乘性延拓。记 $I_q(n)=\#\Pp_n$，即得
+\[
+ q^{-n}\sum_{F\in\M_n}g(F)\lambda(F+h)=\frac{I_q(n)}{q^n}\sim\frac1n.
+\]
+这里所有可约多项式的贡献都为零。若只许取正负两种符号，能否仍然达到这一数量级？若移位后的乘积在所有 $n$ 次素式上都消失，又该如何选权？下面的局部判据同时回答这两个问题。
+
+
+\begin{theorem}[最佳阶]\label{sharp}
+设每个 $f_i$ 取 $\mu$ 或 $\lambda$，记 $\loc=\{i:f_i=\mu\}$。对每个素式 $R$，令
+\[
+ b_R=\#\{-h_i\bmod R^2:i\in\loc\}.
+\]
+若 $b_R=\Norm{R}^2$ 对某个素式 $R$ 成立，则 $C_n(g)=0$ 对一切 $g$ 均成立。否则，当 $n\ge n_0(k)$ 时，有
+\begin{equation}\label{both}
+ \frac{c_k}{n}\le
+ \max_{g\ \text{完全乘性},\ g=\pm1}|C_n(g)|
+ \le \sup_{g\ \text{乘性},\ |g|\le1}|C_n(g)|\le\frac{C_k}{n}
+\end{equation}
+其中 $c_k>0$。上、下界中的常数及起始次数均与 $q$、各个移位、$\mu,\lambda$ 的选取以及加性特征无关。
+\end{theorem}
+当 $k=1$ 时，不会出现上述局部障碍。移位非零和互异这两个条件都不能省去。若 $h_1=0$，则取 $g=f_1=\lambda$ 和 $\psi=1$，所得均值为 $1$。若 $k=2$ 且 $h_1=h_2$，则取 $f_1=f_2=\lambda$ 和 $g=\psi=1$，均值也为 $1$。
+
+\section{上界的适用范围}
+
+\begin{theorem}[只规定大次数素式上的值]\label{large}
+存在常数 $a_k>0$，使得当 $1\le b\le a_k n\log\log(2n)/\log(2n)$ 且
+\[
+ f_i(R)=-1\qquad (\deg R>b,\ R\text{ 为素式},\ 1\le i\le k).
+\]
+时，有 $|C_n(g)|\ll_k 1/n$。在其余素式以及指数至少为 $2$ 的素式幂上，函数值可在闭单位圆盘内任取。
+\end{theorem}
+特别地，可以取 $b=\lfloor n^{1-\eta}\rfloor$，只要 $0<\eta<1$ 固定且 $n$ 充分大。由于 $\mu$ 和 $\lambda$ 在 $b=1$ 时均满足上述条件，故由定理~\ref{large} 即得定理~\ref{sharp} 的上界。
+
+\paragraph{与已有结果的比较}
+Klurman、Mangerel 与 Ter\"av\"ainen 在文献 \cite[Theorem 1.4]{KMT} 中研究二点相关的对数平均，其中一个因子可以是一般的非拟态乘性函数。该平均涉及多个次数。本文对移位后的因子加以限制，在每个给定次数上估计相关和，并允许移位随次数而变。整数情形下，Hughes 在文献 \cite[Theorem 1]{Hughes} 中研究固定仿射式的相关和，其中一个乘性函数在大素数上的取值预先给定。定理中的次数限制起着类似的作用。受 Du \cite{Du} 关于带加性特征的相关和的结果启发，我们采用平方斜率下的莫比乌斯乘积估计。本文多出的因子 $g$ 可以在同一次数的全部素式上逐个配合移位后的符号取值。
+
+\paragraph{证明概要}
+将 $F=PA$ 代入乘性权 $g$，便可将两个变量分离，但须另行处理 $P\mid A$ 的情形。若应用双线性估计前先舍去次数不超过对数级的所有小素式，所得上界可能损失一个对数因子。我们把次数上限定为 $n$ 的一个小比例，从不超过此上限的素因子中选出次数最大的一个加以标记。标记的次数给余因子 $A$ 附加了筛选条件。我们在 Cauchy--Schwarz 不等式右端的\emph{两个}因子中都利用筛后集合的密度。为此，在第二个因子中用一个平方作上界，从而仍可应用带加性特征的相关和估计。
+
+非对角项涉及两个素式 $P,Q$。除去平方因子后，原来互异的有理截距仍然互异。不同移位对应的两行若有相同截距，必有 $P/Q=h_i/h_j$，故需另行估计的项数有界。为求下界，单取素式有时不足以得到非零贡献。我们改取余因子次数有界的乘积 $AP$，对完全乘性的符号函数取平均，从中分离出这些乘积的贡献。
+
+\begin{example}
+在 $\F_2$ 上，取莫比乌斯函数的两个移位 $1,T+1$。这两个移位覆盖模 $T^2$ 的两个可逆类。于是每个次数大于 $1$ 的素式 $P$ 所对应的乘积均为零，而 \eqref{both} 的局部条件仍然成立。小次数的例子还说明下界需要限制起始次数。当 $n=2$ 时，移位 $1,T$ 不造成局部全覆盖，但对四个首一二次式中的任一个，至少有一个移位后的多项式等于 $T^2$ 或 $(T+1)^2$。
+\end{example}
+
+\section{非负筛权及其加性特征展开}\label{sec:sieve}
+若一个函数能写成有限个加性特征的线性组合，且系数的绝对值之和不超过 $V$，就称它有上界为 $V$ 的特征展开。两函数相乘时，可取两上界之积为展开的上界。与加性映射及平移作复合，展开的上界仍可沿用。由有限群的特征正交关系，模任意首一多项式的一个同余类的指示函数都有上界为 $1$ 的特征展开。
+
+给定有限素式集 $\mathcal S$ 及整数 $D\ge1$，设 $\mathcal L$ 为由这些素式组成、次数不超过 $D$ 的无平方因子乘积所成的集合，其中包括 $1$。对 $\ell\in\mathcal L$，记 $\phi(\ell)=\prod_{R\mid\ell}(\Norm{R}-1)$，这里及下文的同类乘积均取遍素因子。令
+\[
+ G=\sum_{\ell\in\mathcal L}\frac1{\phi(\ell)},\qquad
+ W(A)=\left(\frac1G\sum_{\ell\in\mathcal L}
+ \frac1{\phi(\ell)}\prod_{R\mid\ell}(1-\Norm{R}\ind_{R\mid A})\right)^2 .
+\]
+\begin{lemma}\label{sieve}
+有 $W\ge0$。当 $A$ 不含 $\mathcal S$ 中的素因子时，$W(A)=1$。此筛权有上界为 $q^{2D}$ 的特征展开，并且 $W(A)\le\tau(A)^2$，其中 $\tau$ 表示首一因子的个数。在 $\M_m$ 上，当 $m\ge2D$ 时，$W$ 的均值为 $1/G$。在模 $V$ 的任一指定剩余类中，只要 $V$ 不含 $\mathcal S$ 中的素因子且 $2D+\deg V\le m$，均值仍为上述数值。
+\end{lemma}
+\begin{proof}
+每个局部因子等于模 $R$ 的全体非平凡加性特征之和的相反数。故相应乘积有上界为 $\phi(\ell)\le q^D$ 的特征展开，而括号中是这些乘积的凸组合。再来证明逐点估计。乘积的绝对值至多为 $\sum_{M\mid(\ell,A)}\phi(M)$。对其中的每个 $M$，有
+\[
+ \sum_{\ell\in\mathcal L,\ M\mid\ell}\frac1{\phi(\ell)}
+ \le \frac{G}{\phi(M)}.
+\]
+从而括号内的绝对值不超过 $\tau(A)$。为求均值，展开平方。每一对 $\ell_1,\ell_2$ 所涉及的模的次数至多为 $2D$。由中国剩余定理，模各个素因子的余类彼此独立且均匀分布，即使预先指定模 $V$ 的同余类也是如此。每个局部因子的均值为零，二阶矩为 $\Norm R-1$。故仅有对角项有贡献，所求均值为 $G/G^2$。
+\end{proof}
+
+下面用到初等恒等式
+\begin{equation}\label{rad}
+ \sum_{\rad F=\ell}\Norm F^{-1}=\frac1{\phi(\ell)}
+\end{equation}
+其中 $\ell$ 无平方因子。对它的各个素因子分别求几何级数的和即得此式。又记 $I_q(j)=\#\Pp_j$。将 $X^{q^j}-X$ 分解为次数整除 $j$ 的互异首一素式之积，得
+\[
+ \sum_{e\mid j}eI_q(e)=q^j
+\]
+参见 \cite[Theorems 3.20 and 3.25]{LidlNiederreiter}。特别地，有 $jI_q(j)\le q^j$。又有 $I_q(j)\ge q^j/(2j)$，此式对充分大的 $j$ 及一切 $q$ 成立。事实上，上式中对应于真因子的各项之和不超过 $\sum_{e\le j/2}q^e$。
+
+\section{低次数素因子的选取}\label{sec:mark}
+先说明从对数级次数开始标记会损失多少。固定 $q$，取 $u=\lceil 2\log_q n\rceil$。若只标记次数介于 $u$ 与 $D<n/2$ 之间的素因子，则凡形如 $AP$、$\deg A=j<u$ 且 $P\in\Pp_{n-j}$ 的多项式都会漏掉。当 $n$ 充分大时，次数大于 $n/2$ 的素因子唯一。故不同次数所得的各族两两不交，其总密度满足
+\[
+ q^{-n}\sum_{0\le j<u}q^j I_q(n-j)\ge \frac{u}{2n}.
+\]
+若仅按个数估计漏掉的多项式，单是这部分就要多付一个对数因子。因此标记从一次素式开始，并须保留选取标记时对余因子的限制。
+
+设 $0\le d\le D$。在第~\ref{sec:sieve} 节的筛法中取 $\mathcal S=\{R:d<\deg R\le D\}$，用 $H_d$ 表示不含这些素因子这一条件的指示函数，记相应的筛权和归一化因子为 $W_d,G_d$。
+
+\begin{lemma}\label{density}
+当 $m\ge2D$ 时，设 $A$ 在 $\M_m$ 上均匀分布，则
+\[
+ \E H_d(A)\le\E W_d(A)=G_d^{-1}
+ \le\frac{8d+2}{D+1}.
+\]
+\end{lemma}
+\begin{proof}
+记 $S$ 为 $\Norm F^{-1}$ 的和，其中求和遍及次数至多为 $D$ 且各素因子次数均不超过 $d$ 的首一多项式。将和中各项再乘以相应的次数，所得的和不超过
+\[
+ S\sum_{\deg R\le d,\ R\ \text{ 为素式}}\frac{\deg R}{\Norm R-1}
+ \le 2dS,
+\]
+这是因为每要求含有一个因子 $R^e$，权中便可提出 $\Norm R^{-e}$。当 $d>0$ 时，次数大于 $4d$ 的多项式所占的权至多为总权的一半。故 $S\le2(4d+1)$，此式对 $d=0$ 也成立。另一方面，由 \eqref{rad}，所有素因子的次数均大于 $d$ 且总次数不超过 $D$ 的多项式的倒范数之和至多为 $G_d$。将每个首一多项式按这两部分分解，便得 $D+1\le S G_d$。
+\end{proof}
+
+记 $r=2k$，并取下列参数
+\begin{equation}\label{params}
+ \sigma=\frac1{8000(r+1)^2 8^{r+1}},\qquad
+ \delta=\frac{\sigma}{256(k+1)^2},\qquad
+ D=\lfloor\delta n\rfloor,\qquad B=8(k+1)D .
+\end{equation}
+以下都设 $n$ 相对于 $k$ 充分大。记 $\rho_d=(d+1)/D$ 及 $K(F)=\psi(F)\prod_i f_i(F+h_i)$。
+
+由引理~\ref{density}，没有次数不超过 $D$ 的素因子的多项式对 \eqref{sum} 的贡献为 $O(1/D)$。对其余每个 $F$，在给定上限内取最大的素因子次数 $d\le D$。把权均分给各个\emph{不同}的素因子 $P\in\Pp_d$。令 $F=PA$，以 $v_d(A)$ 表示 $A$ 中这类素因子的个数。若 $P\nmid A$，则权 $g$ 在每个标记上所分配的份额恰为 $g(P)g(A)/(1+v_d(A))$。
+
+若 $P\mid A$，仍用同一公式，每个标记所引入的误差至多为 $2$。商 $F/P^2$ 仍不含次数在禁用区间内的素因子。对次数 $n-2d$ 应用引理~\ref{density}，所得的归一化总误差至多为
+\[
+ 2\sum_{d=1}^D I_q(d)q^{-2d}\E_{\M_{n-2d}}H_d
+ \ll \sum_{d=1}^D \rho_d q^{-d}\ll D^{-1}.
+\]
+
+\section{二阶矩与截距互异的条件}
+
+取 $m=n-d$。由以上讨论得 $C_n(g)=\sum_{d=1}^D S_d+O(1/D)$，其中
+\[
+ S_d=\E_{A\in\M_m}H_d(A)\frac{g(A)}{1+v_d(A)}
+       \left(q^{-d}\sum_{P\in\Pp_d}g(P)K(PA)\right).
+\]
+在 $H_d$ 的支集上应用 Cauchy--Schwarz 不等式。利用模平方的非负性，在展开第二个因子之前，先将其中的 $H_d$ 放大为 $W_d$。于是
+\begin{equation}\label{cs}
+ |S_d|^2\ll\rho_d q^{-2d}\sum_{P,Q\in\Pp_d}g(P)\overline{g(Q)}
+ \E_A W_d(A)K(PA)\overline{K(QA)} .
+\end{equation}
+
+若 $P=Q$，或等式 $h_i/P=h_j/Q$ 对某些 $i,j$ 成立，便称此有序对为例外。除对角项外，例外的有序对至多有 $k(k-1)$ 个，这里已对所有 $d$ 合计。事实上，既约分式 $P/Q=h_i/h_j$ 唯一确定互异的首一素式 $P,Q$，此时必有 $i\ne j$。因此，连同对角项，例外项在 \eqref{cs} 右端的总贡献为
+\begin{equation}\label{diag}
+ \ll \rho_d^2 q^{-2d}\big(I_q(d)+k(k-1)\big)\ll_k \rho_d^2 q^{-d}.
+\end{equation}
+这里第二个密度因子来自 $W_d$ 的均值。
+若在第二个因子中仅用 $H_d\le1$，开平方后对角项只能估到 $\rho_d^{1/2}q^{-d/2}$。当次数固定且较小时，此量为 $D^{-1/2}$ 阶。利用平方筛权的均值后，对角项降为 $\rho_d q^{-d/2}$，求和即得所需的 $D^{-1}$ 阶。
+
+
+\paragraph{所用的解析估计}
+我们采用特征 $2$ 下 Chowla 相关和的一致估计 \cite{Du}。第~\ref{sec:verification} 节列出所用定理的确切表述。当 $s$ 相对于 $r$ 充分大时，设 $c_j$ 首一，且有
+\[
+ \deg c_j\le\frac{s}{1000(r+1)^2},\qquad
+ \deg z_j<s+2\deg c_j,\qquad
+ z_j/c_j^2\ \text{两两互异}\quad(1\le j\le r).
+\]
+则对任一加性特征 $\chi$，有
+\begin{equation}\label{walsh}
+ \left|\E_{Y\in\M_s}\chi(Y)\prod_{j=1}^r\mu(c_j^2Y+z_j)\right|
+ \le q^{-\sigma s}.
+\end{equation}
+我们约定 $\deg0=-\infty$。有理截距取值于 $\F_q(T)$。上述估计对底域、各行的参数和加性特征一致。
+
+对非例外的素式对，将 $r$ 行依次编号为 $j=(U,i)$，其中 $U=P,Q$，$1\le i\le k$。令 $Y_j=UA+h_i$。在 $Q$ 所对应的各行中，权须取复共轭，而 $\mu,\lambda$ 都取实值。我们先估计所有行均为刘维尔函数时的乘积，再处理一般的乘性权。
+
+\section{从平方斜率到刘维尔函数}\label{sec:rows}
+\begin{lemma}\label{lambda}
+对每一非例外的素式对及任一加性特征 $\chi$，有
+\[
+ \left|\E_{A\in\M_m}\chi(A)\prod_{j=1}^r\lambda(Y_j)\right|
+ \ll_k q^{-B}.
+\]
+\end{lemma}
+\begin{proof}
+对第 $j=(U,i)$ 行，取 $(c_j,z_j)=(U,Uh_i)$（当 $U\nmid h_i$ 时），否则取 $(1,h_i/U)$。于是 $L_j=c_j^2 A+z_j$ 等于 $UY_j$ 或 $Y_j/U$。两种情形下均有 $\lambda(Y_j)=-\lambda(L_j)$，$z_j/c_j^2=h_i/U$，且 $\deg z_j<m+2\deg c_j$。在第一种情形下，$U$ 在 $L_j$ 中的重数恰为 $1$。所以对任意 $E$，若 $E^2\mid L_j$，必有 $E$ 与 $c_j$ 互素。
+
+恒等式
+\[
+ \lambda(L)=\sum_{E^2\mid L}\mu(L/E^2)
+\]
+右端恰有一个非零项。事实上，各素式在 $E$ 中的重数必须等于它在 $L$ 中的重数除以 $2$ 后向下取整所得的数。因此只取 $\deg E\le B$ 的项，所得函数的绝对值仍至多为 $1$。当 $\deg E=t$ 时，整除条件将 $A$ 限制在模 $E^2$ 的至多一个同余类中。若 $2t>m$，则这样的首一多项式 $A$ 至多有一个。因此 $r$ 行截断所引入的平均误差之和至多为
+\[
+ r\sum_{B<t\le m/2+d}q^t q^{-\min(2t,m)}
+ \ll_k q^{-B}+q^{-m/2+d}.
+\]
+
+对截断后留下的每组平方因子，记 $M=\lcm_j E_j$。当同余条件相容时，全部解可写成 $A=a+M^2 Z$，其中 $\deg a<2\deg M$，$Z\in\M_s$，$s=m-2\deg M$。即使各 $E_j$ 有公共素因子，这一结论仍然成立。若 $M=1$，则取 $a=0$。各商均可写成 $\widetilde c_j^2Z+\widetilde z_j$，其中
+\[
+ \widetilde c_j=c_j M/E_j,\qquad
+ \widetilde z_j=(c_j^2a+z_j)/E_j^2,\qquad
+ \frac{\widetilde z_j}{\widetilde c_j^2}
+ =\frac{a+h_i/U}{M^2}.
+\]
+因此所有截距经同一个一一仿射变换后仍两两不同。又有 $\deg\widetilde z_j<s+2\deg\widetilde c_j$，这是由 $a,z_j$ 的次数限制得到的。原来的加性特征经此代换后只比一个加性特征多出一个模为 $1$ 的常数因子。
+
+由 \eqref{params} 知，$s\ge n-D-2rB\ge n/2$，且 $\deg\widetilde c_j\le D+rB\le s/(1000(r+1)^2)$。事实上，$D+rB\le17(k+1)^2D\le17\sigma n/256$。截断范围内共有至多 $(2q^B)^r$ 组平方因子。对每组应用 \eqref{walsh}，将同余类的密度 $q^{-2\deg M}$ 以 $1$ 为上界，得到总贡献为 $O_k(q^{rB-\sigma n/2})$。此量为 $O_k(q^{-B})$，因为 $(r+1)B\le\sigma n/2$。上述截尾误差的第二项也满足这一估计。
+\end{proof}
+
+\section{改变小次数素式上的函数值}\label{sec:weights}
+对每个移位因子，令 $u_i=\lambda f_i$ 及 $w_i=\mu*u_i$，这里的卷积为首一多项式上的狄利克雷卷积。于是 $u_i(Y)=\sum_{E\mid Y}w_i(E)$。若有一个因子恒为零，上界显然成立，故不妨设 $f_i(1)=1$。我们有
+\[
+ w_i(R)=0\quad(\deg R>b),\qquad
+ |w_i(R^a)|\le2\quad(a\ge1).
+\]
+记 $U_i(Y)=\sum_{E\mid Y,\ \deg E\le D}w_i(E)$。若 $U_i(Y)\ne u_i(Y)$，则称 $Y$ 为第 $i$ 行的例外多项式。代入 $Y=UA+h_i$ 后，截断权的加性特征展开系数的绝对值之和至多为
+\begin{equation}\label{cost}
+ \sum_{j=0}^{D}q^j 2^j\le 2q^{2D}.
+\end{equation}
+事实上，每个整除条件的指示函数都有上界为 $1$ 的特征展开，且 $|w_i(E)|\le2^{\deg E}$。又有 $|U_i(Y)|\le \tau(Y)^2$，只需对各个首一因子求 $2^{\omega(E)}$ 之和即可，其中 $\omega$ 表示不同素因子的个数。
+
+\begin{lemma}\label{tail}
+令 $\theta=\min\{b(\log 2)/4,\log\log(2n)\}$。均匀选取 $Y\in\M_n$，当 $n\ge2$ 时，它是第 $i$ 行例外多项式的概率满足
+\[
+ \ll bn\exp(-D\theta/b)
+\]
+其中隐常数为绝对常数。
+\end{lemma}
+\begin{proof}
+例外多项式必有一个因子 $E$，其次数大于 $D$ 且 $w_i(E)\ne0$。取 $x=\exp(\theta/b)$，则上述概率不超过
+\[
+ x^{-D}\prod_R\left(1+
+ \sum_{\substack{a\ge1\\ w_i(R^a)\ne0}}
+ (x/q)^{a\deg R}\right).
+\]
+这是因为可以乘以因子 $x^{\deg E-D}\ge1$，再数 $E$ 的倍数。对右端乘积取对数，由凸性知，$a=1$ 的项的贡献至多为
+\[
+ \sum_{j\le b}\frac{\exp(\theta j/b)}{j}
+ \le \sum_{j\le b}\frac1j+\exp(\theta)-1
+ \le\log b+\log(2n).
+\]
+其余各次幂的贡献之和至多为
+\[
+ \frac{1}{1-2^{-3/4}}\sum_{j\ge1}\frac{2^{-j/2}}{j},
+\]
+这里用了 $I_q(j)\le q^j/j$ 和 $x^2/q\le2^{-1/2}$。引理得证。
+\end{proof}
+
+下面还要用到除数函数的矩估计。对正整数 $t$，有
+\begin{equation}\label{moment}
+ \E_{\M_n}\tau(Y)^t\le {n+2^t-1\choose 2^t-1}.
+\end{equation}
+事实上，$\tau^t\le\tau_{2^t}$，其中 $\tau_j$ 表示分解为 $j$ 个首一多项式的有序分解数。设某素因子的重数为 $a$。对给定的 $t$ 个有序排列的首一因子，在 $1,\ldots,a$ 各级分别记下该素因子重数达到此级的因子的下标集合。只要知道 $2^t$ 个子集各出现多少次，即可恢复这些因子中该素因子的各个重数。最后，$\tau_j$ 的均值等于将 $n$ 写成 $j$ 个非负整数之和的有序表示数。
+
+\section{上界的证明}
+\begin{proof}[定理~\ref{large} 的证明]
+考察 \eqref{cs} 中的非例外项。令
+$f_i(Y)=\lambda(Y)u_i(Y)$，并在 $Q$ 所对应的各行取共轭。先估计把各 $u_i$ 换成 $U_i$ 所产生的误差，然后再作加性特征展开。
+
+引入正测度
+\[
+ \int X\,\dd\omega_d
+ =q^{-2d}\sum_{P,Q\in\Pp_d}\E_{A\in\M_m} X(P,Q,A)
+\]
+其总质量不超过 $1$。对定义在 $\M_n$ 上的任一非负函数 $V$，每一行均有
+\begin{align}
+ \int V(Y_j)\,\dd\omega_d
+ &\le q^{-d}\sum_{U\in\Pp_d}\E_A V(UA+h_i)\notag\\
+ &=\E_{F\in\M_n}v_d(F)V(F+h_i)
+ \le n\E_{Y\in\M_n}V(Y). \label{marg}
+\end{align}
+等式中每个不同的标记恰好计算了一次。按 $h_i$ 作平移是 $\M_n$ 上的置换，故此处无须对单个素式所确定的同余类作等分布估计。
+
+由引理~\ref{tail}，至少一行出现例外多项式的集合的测度 $\ll_k bn^2\exp(-D\theta/b)$。在此集合之外，替换前后两式完全相等。在整个求和范围内，带权乘积之差的绝对值至多为
+\[
+ 2\tau(A)^2\prod_{j=1}^r\tau(Y_j)^2,
+\]
+这是引理~\ref{sieve} 及 $U_i$ 的除数函数界的直接推论。上述乘积的 $L^2(\omega_d)$ 范数为 $O_k(n^{J_k})$，其中可取 $J_k=2^{4(r+1)-1}$。事实上，对该乘积的平方应用 H\"older 不等式，取 $r+1$ 个相等的指数，再在 \eqref{moment} 中取 $t=4(r+1)$，并利用 \eqref{marg} 即得。由于 $b\le n$，由 Cauchy--Schwarz 不等式，对素式对求和并归一化后，替换所产生的误差满足
+\[
+ \ll_k n^{J_k+2}\exp(-D\theta/(2b))\ll_k n^{-6}.
+\]
+这里取 $a_k=\delta/(4(J_k+10))$，并用到 $D\ge\delta n/2$。当 $\theta=\log\log(2n)$ 时，有 $D\theta/(2b)\ge(J_k+10)\log(2n)$。在另一种情形下，指数的绝对值与 $n$ 成正比。
+
+对余下的每一对素式，由 \eqref{cost} 及引理~\ref{sieve}，刘维尔函数乘积以外的权有上界为 $q^{2D}(2q^{2D})^r$ 的特征展开。此权已包括 $W_d$ 及两个加性特征的乘积，后者本身仍是一个加性特征。故由引理~\ref{lambda}，截断后非例外项的归一化总贡献满足
+\[
+ \ll_k q^{(2+2r)D-B}\ll_k q^{-2D}.
+\]
+与 \eqref{diag} 合并即得
+\[
+ |S_d|\ll_k\rho_d q^{-d/2}+q^{-D}+n^{-3}.
+\]
+对 $1\le d\le D$ 求和，由于 $q\ge2$，结果为 $O_k(1/D)$。再加上第~\ref{sec:mark} 节的两项误差，即得所求上界。
+\end{proof}
+
+\section{同时避开平方因子的移位多项式}\label{sec:survive}
+以下取 $f_i\in\{\mu,\lambda\}$。若对所有 $i\in\loc$，多项式 $F+h_i$ 均无平方因子，则称 $F$ 为容许多项式。若某个素式满足 $b_R=\Norm R^2$，则不存在容许多项式。以下恒设 $b_R<\Norm R^2$ 对每个素式 $R$ 成立。
+
+\begin{lemma}\label{ap}
+当 $m$ 充分大，$d=\deg R\le m/4$，$e=1,2$ 时，对任意同余类 $a$，有
+\[
+ \Prob_{P\in\Pp_m}(P\equiv a\bmod R^e)\le16\Norm R^{-e}.
+\]
+\end{lemma}
+\begin{proof}
+取 $D_0=\lfloor(m-ed)/2\rfloor$。在引理~\ref{sieve} 中，以 $D_0$ 代替 $D$，筛去次数至多为 $D_0$ 的所有素式，惟 $R$ 除外。由 \eqref{rad}，$G$ 不小于次数至多为 $D_0$ 且与 $R$ 互素的全部首一多项式的倒范数之和。故 $G\ge (D_0+1)(1-\Norm R^{-1})\ge m/8$。每个 $m$ 次素式的筛权都等于 $1$，所以指定同余类中的素式数至多为 $q^{m-ed}/G$。再用 $I_q(m)\ge q^m/(2m)$ 即得结论。
+\end{proof}
+
+为了只用正负号分离出所需的系数，我们选取无平方因子的余因子。若模 $R^2$ 的唯一容许类为零类，则每个容许多项式 $F$ 都被 $R^2$ 整除。先提出所有这样的平方因子。
+
+令
+\[
+ K_0=k+1,\qquad
+ \beta=(2K_0)^{-2\sqrt{2K_0}}2^{-2K_0},\qquad
+ X=512K_0/\beta,\qquad J=\lfloor\log_q X\rfloor .
+\]
+记 $Q_0=\prod_{\deg R\le J}R^2$，$L=\deg Q_0$，并令 $H$ 为仅有零类容许的那些素式的乘积。这些素式都整除 $Q_0$，因为它们满足 $\Norm R^2-1\le k$。于是
+\[
+ L\le 2\sum_{j=1}^J q^j\le4X,\qquad 2\deg H\le L.
+\]
+取 $m=n-L-2\deg H$。可设 $m>n/2$，$m>4J$ 且 $m>L$。当 $n$ 相对于 $k$ 充分大时，这三个条件同时成立。
+
+\begin{proposition}\label{cofactor}
+存在无平方因子的 $A_0\in\M_L$，使得对至少 $(\beta/2) I_q(m)$ 个素式 $P\in\Pp_m$，$H^2A_0P$ 是容许多项式。
+\end{proposition}
+\begin{proof}
+独立地均匀选取 $A\in\M_L$ 和 $P\in\Pp_m$。固定 $P$，则 $A$ 模 $Q_0$ 均匀分布，因为 $A-Q_0$ 恰好遍历次数小于 $L$ 的多项式。若 $L=0$，则只能取 $A=1$。
+
+当 $R\mid H$ 时，模 $R^2$ 的容许性条件自动成立，只需排除 $R^2\mid A$。对于次数不超过 $J$ 的其余素式，$H^2P$ 是模 $R^2$ 的单位。排除 $R^2\mid A$ 及使 $H^2AP$ 落在禁用类中的情形后，由 $H$ 的定义，至少还剩一个同余类。两种情形下，至多各排除 $K_0$ 个类。
+
+由中国剩余定理，这些条件同时满足的概率至少为 $\beta$。事实上，至多有 $2\sqrt{2K_0}$ 个素式满足 $\Norm R^2\le2K_0$。将 $q^j$ 对 $q^j\le\sqrt{2K_0}$ 所容许的正整数次数求和即知。每个这样的素式给出的局部比例至少为 $(2K_0)^{-1}$。对其余素式，利用不等式 $\log(1-x)\ge-2x$（在 $[0,1/2]$ 上成立）以及下式即可
+\[
+ \sum_R\Norm R^{-2}\le\sum_{j\ge1}\frac{q^{-j}}{j}\le\log 2.
+\]
+
+再设 $J<d=\deg R\le m/4$。事件 $R^2\mid A$ 的概率至多为 $\Norm R^{-2}$。对每个 $i\in\loc$，考虑
+\[
+ R^2\mid H^2 A P+h_i.
+\]
+若 $R\nmid A$，这就规定了 $P$ 模 $R^2$ 的一个同余类。由引理~\ref{ap}，其概率至多为 $16\Norm R^{-2}$。若 $R$ 在 $A$ 中的重数为 $1$，则此同余式或无解，或规定模 $R$ 的一个同余类。又因 $R\mid A$ 的概率至多为 $\Norm R^{-1}$，故这一情形的概率也至多为 $16\Norm R^{-2}$。我们已经排除了 $R^2\mid A$ 的情形。
+
+当 $d>m/4$ 时，映射 $(A,P)\mapsto H^2AP$ 为单射，因为 $m>L$。若 $2d\le n$，至多有 $q^{n-2d}$ 个 $n$ 次首一多项式落入模 $R^2$ 的给定同余类。当 $2d>n$ 时，移位所得的多项式非零且次数为 $n$，所考虑的整除关系不可能成立。为免引入依赖于 $H$ 的因子，先数乘积 $AP$，其次数为 $m+L$。由于 $H$ 是模 $R^2$ 的单位，落入指定同余类的这类乘积至多有 $q^{\max(m+L-2d,0)}$ 个。
+
+除以 $q^L I_q(m)$，再对 $m/4<d\le(m+L)/2$ 求和，所得概率之和至多为 $8k\sum_{d>m/4}q^{-d}$，这里用了 $I_q(d)\le q^d/d$。对 $(m+L)/2<d\le n/2$，每个同余类至多含一个这样的乘积，所得上界为
+\[
+ 2km\,q^{-m-L}\sum_{d\le n/2} q^d
+ \le 4km\,q^{-n/2+2\deg H}=o_k(1).
+\]
+估计 $\Prob(R^2\mid A)\le\Norm R^{-2}$ 仍然成立。
+
+由概率的次可加性，对 $d>J$ 合计，所排除的情形的总概率至多为
+\[
+ (1+40k)\sum_{d>J}q^{-d}+o_k(1)
+ \le 2(1+40k)/X+o_k(1)<\beta/2.
+\]
+这里用了 $q^{J+1}>X$。所以全部条件同时满足的概率至少为 $\beta/2$。对 $A$ 取平均，命题即得证。
+\end{proof}
+
+\section{用实值符号函数分离系数}
+
+\begin{proof}[定理~\ref{sharp} 中下界的证明]
+仍记 $K(F)=\psi(F)\prod_i f_i(F+h_i)$。其值为 $0,1,-1$ 三者之一，且 $K(F)$ 非零当且仅当 $F$ 为容许多项式。取命题~\ref{cofactor} 中的 $H,A_0,m$。对每个 $P\in\Pp_m$ 令
+\[
+ s_P=K(H^2 A_0 P)\ \text{若右端非零},\qquad s_P=1\ \text{其余情形}.
+\]
+取随机符号 $\epsilon$，再对次数至多为 $n$ 且次数不等于 $m$ 的各个素式，分别取一个随机符号。所有这些符号相互独立，等概率地取正负两值。规定 $g(P)=\epsilon s_P$ 对每个 $m$ 次素式成立，并按完全乘性延拓。在次数大于 $n$ 的素式上可任取正负号。
+
+考察 $\E[\epsilon g(A_0)C_n(g)]$。有贡献的多项式必为容许多项式，故被 $H^2$ 整除。又须含有 $m$ 次素因子，否则对 $\epsilon$ 取平均即得零。这样的素因子 $P$ 恰有一个，因为 $2m>n$。令 $F=H^2 A' P$，其中 $\deg A'=L$。对其余符号取平均，则必须有
+\[
+ v_R(A')\equiv v_R(A_0)\pmod 2\qquad(R\text{ 为素式}).
+\]
+这里 $v_R$ 表示素因子 $R$ 的重数。由于 $A_0$ 无平方因子，上述同余式蕴含 $A_0\mid A'$，再由二者次数相同便得 $A'=A_0$。因此
+\[
+ \max_g |C_n(g)|\ \ge\
+ \E[\epsilon g(A_0)C_n(g)]
+ \ge \frac{\beta I_q(m)}{2q^n}
+ \ge \frac{\beta}{4n}q^{-L-2\deg H}.
+\]
+当 $J=0$ 时，最右端的 $q$ 的幂为 $1$。否则 $q\le X$ 且 $L+2\deg H\le8X$，所以可取 $c_k=\beta X^{-8X}/4$。下界得证。
+\end{proof}
+
+\begin{corollary}\label{fixed}
+固定 $q,k$。对定理~\ref{sharp} 中任意给定的一列参数，若一切充分大的次数均无局部全覆盖，则存在同一个完全乘性符号函数 $g$，使得在一个具有正上密度的次数集合上有 $n|C_n(g)|\ge c_k$。
+\end{corollary}
+\begin{proof}
+保持 $J,L$ 不变。在上面的平均中，先只取含有一个 $m$ 次素因子的部分，令 $\epsilon=1$。留下的各项均对应于形如 $H^2A'P$ 的多项式。于是对每个 $n$，总能选定次数不超过 $L$ 的各素式上的符号，使该部分的绝对值至少为 $c_k/n$。只考虑公差为 $2L+1$ 的一个等差数列。由于这些低次数素式上的符号选法有限，必有一种选法在一个具有正上密度的子集上成立。
+
+固定这种选法。按从小到大的次序考察选出的次数。每次都有 $m\ge n-2L$，故 $m$ 严格大于此前已指定符号的所有素式的次数。将次数至多为 $n$ 而尚未指定符号的素式中，除 $m$ 次素式以外的各个符号任意选定。对 $\epsilon$ 的两种取值，总和分别为 $x+y$ 和 $x-y$，其中 $|y|\ge c_k/n$。两者至少有一个满足要求。以后选取的符号不改变先前各和的值。
+\end{proof}
+\newpage
+\section{形式化验证及适用范围}\label{sec:verification}
+证明所用的主要解析估计为式~\eqref{walsh}。文献~\cite{Du} 所附的公开 Lean 代码取如下版本。
+\begin{center}
+\href{https://github.com/429349613/fq-char2-superpoly-chowla/blob/21f9b7e827229ff938414662d97f7f09ed7caec0/lean/SuperPolyChar2/ExtensionThreshold.lean\#L165-L171}{\texttt{21f9b7e827229ff938414662d97f7f09ed7caec0}}.
+\end{center}
+在命名空间 \texttt{SuperPolyChar2} 中，定理
+\begin{center}
+\texttt{ExtensionThreshold.uniform\_dilated\_walsh}
+\end{center}
+给出的次数下界对所有特征二有限域一致。平均遍历给定次数的全部首一多项式，以其总数为分母。\texttt{Part37f.rowCore} 中的条件为
+$c_j^2 z_i+c_i^2 z_j\ne0$，在特征二下等价于两个有理截距互异。次数限制与指数分别由 \texttt{Part41i.unitWidth} 和 \texttt{Part41n6.rate} 之半给出。
+
+我们在 Lean 4.36.0 中核对了该定理。同一库的版本 \texttt{cada0dd} 另有\href{https://github.com/429349613/fq-char2-superpoly-chowla/blob/cada0ddd2f1f664de6aabbe7b1c949d7a443ac65/lean/SuperPolyChar2/ElliottRowTransfer.lean\#L157-L208}{两条配套估计}，直接处理 $r$ 个形如 $P_j A+h_j$ 的 M\"obius 因子。这里有理截距两两互异，斜率为次数较低的首一素多项式，互素条件引入因子 $2^r$。特别地，若两个不同的素多项式同次，次数不超过 $m/9000$，且共同的非零移位次数小于 $m+\deg P$，则当平均次数充分大时，所得上界为 $4q^{-m/36864000}$。
+
+所用估计及两条新增定理 \texttt{prime\_rows\_walsh}、\texttt{pair\_walsh} 的公理检查均只列出 \texttt{propext}、\texttt{Classical.choice}、\texttt{Quot.sound}。定理~\ref{sharp}、定理~\ref{large} 及推论~\ref{fixed} 的完整证明见本文，尚未在 Lean 中逐步形式化。
+
+\paragraph{适用范围.}
+下界针对 $g$ 的极值。对预先指定的权，例如 $g=1$，并未给出相应下界。将求和限制在素多项式上又是另一问题。定理~\ref{large} 的上界要求移位因子在大素多项式上取指定值。推广到一般非拟态函数，尚须新的相消估计。即使只有一个移位，上述方法也没有确定极值的首项常数。
+
+\section*{人工智能辅助及计算核验}
+人工智能助手参与了证明探索、复核、写作、Lean 代码与有限验算脚本的编写。脚本在小有限域上检验代数恒等式和边界情形。上文的渐近推导不依赖这些算例。作者对全文内容负责。
+
+\bibliographystyle{amsplain}
+\begingroup
+\raggedright
+\bibliography{refs}
+\endgroup
+\end{document}

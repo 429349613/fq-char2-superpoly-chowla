@@ -1,0 +1,446 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,top=28mm,bottom=29mm,left=30mm,right=30mm]{geometry}
+\usepackage{xurl}
+\usepackage[unicode,hidelinks,pdfauthor={Changlong Du},pdfcreator={}]{hyperref}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{example}{Example}
+\newcommand{\F}{\mathbb F}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Norm}[1]{\lvert#1\rvert}
+\newcommand{\loc}{\mathcal I}
+\newcommand{\A}{\mathcal A}
+\newcommand{\dd}{\mathrm d}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\lcm}{lcm}
+\title[Sharp correlations in characteristic two]{Sharp multiplicative correlations\\ in characteristic two}
+\author[Changlong Du]{Changlong Du}
+\address{Independent Researcher \textup{(ORCID \href{https://orcid.org/0000-0002-2506-2270}{0000-0002-2506-2270})}}
+\date{13 December 2026}
+\keywords{Multiplicative functions, Elliott correlations, finite fields, M\"obius function, Liouville function, additive characters}
+\begin{document}
+\hypersetup{pdftitle={Sharp multiplicative correlations in characteristic two}}
+\begin{abstract}
+We correlate a $1$-bounded multiplicative function on monic polynomials of degree $n$ with $k$ shifted M\"obius or Liouville factors. For distinct nonzero shifts of smaller degree, we prove the bound $O_k(1/n)$ uniformly over finite fields of characteristic two and additive characters. Unless the M\"obius shifts cover all residues modulo the square of some prime, completely multiplicative signs attain this order. A nonnegative sieve weight retains the density of the sifted set in both factors of Cauchy--Schwarz. The upper bound extends to $1$-bounded shifted multiplicative factors taking the value $-1$ at all primes of sufficiently large degree.
+\end{abstract}
+\maketitle
+\section{The extremal problem}
+How closely can a multiplicative function follow the signs of a translated polynomial? On the irreducibles of a given degree we can prescribe its values independently. On products of two coprime polynomials those same choices constrain the weight. We show that the full correlation can be no larger in order than the proportion of irreducibles, even when the field, the translations and the weight vary with the degree.
+
+Let $q$ be a power of two and write $\A=\F_q[T]$. All factors and divisors are monic unless otherwise indicated. Write $\M_n$ for the monics of degree $n$ and $\Pp_n$ for the irreducibles in $\M_n$. We use $\Norm{R}=q^{\deg R}$ for nonzero polynomials. Set $\lambda(F)=(-1)^{\Omega(F)}$, counting prime factors with multiplicity, and $\mu(F)=\lambda(F)\ind_{F\ \text{squarefree}}$.
+
+Fix $k\ge1$. Choose distinct $h_1,\ldots,h_k\ne0$ of degree below $n$, and an additive character $\psi$ of $\A$. For multiplicative functions on the monics put
+\begin{equation}\label{sum}
+ C_n(g)=q^{-n}\sum_{F\in\M_n}g(F)\psi(F)\prod_{i=1}^k f_i(F+h_i).
+\end{equation}
+Multiplicativity only requires the product rule on coprime arguments. All functions $g,f_i$ have modulus at most one. Unless separately fixed, the data may depend on $n$. The additive characters take values in $\{1,-1\}$.
+
+For a first example, take a single shift $h$ and the trivial character. Give each $P\in\Pp_n$ the value $g(P)=\lambda(P+h)$, set $g$ to zero on the other primes and extend completely multiplicatively. Writing $I_q(n)=\#\Pp_n$, we obtain
+\[
+ q^{-n}\sum_{F\in\M_n}g(F)\lambda(F+h)=\frac{I_q(n)}{q^n}\sim\frac1n.
+\]
+This construction discards every reducible polynomial. Two questions remain. Can one attain the same order using only signs? What if the translated factors vanish on every prime of degree $n$? Both questions are answered by the local criterion below.
+
+
+\newpage
+\begin{theorem}[Sharp estimate]\label{sharp}
+Suppose each $f_i$ is $\mu$ or $\lambda$ and put $\loc=\{i:f_i=\mu\}$. For each prime $R$ set
+\[
+ b_R=\#\{-h_i\bmod R^2:i\in\loc\}.
+\]
+If $b_R=\Norm{R}^2$ for some $R$, then $C_n(g)=0$ for every $g$. Otherwise, for $n\ge n_0(k)$,
+\begin{equation}\label{both}
+ \frac{c_k}{n}\le
+ \max_{g\ \text{completely multiplicative},\ g=\pm1}|C_n(g)|
+ \le \sup_{g\ \text{multiplicative},\ |g|\le1}|C_n(g)|\le\frac{C_k}{n}
+\end{equation}
+with $c_k>0$. Both constants and the threshold are independent of $q$, the shifts, the choice of signs $\mu,\lambda$ and the character.
+\end{theorem}
+For $k=1$ there is no local obstruction. If we drop the condition that the shift be nonzero, then at $h_1=0$ the choice $g=f_1=\lambda$, $\psi=1$ gives average one. If $k=2$ and $h_1=h_2$, taking $f_1=f_2=\lambda$ and $g=\psi=1$ again gives one.
+
+\section{The scope of the upper bound}
+
+\begin{theorem}[Prescribing large primes]\label{large}
+There is a constant $a_k>0$ with the following property. Suppose $1\le b\le a_k n\log\log(2n)/\log(2n)$ and
+\[
+ f_i(R)=-1\qquad (\deg R>b,\ R\text{ prime},\ 1\le i\le k).
+\]
+Then $|C_n(g)|\ll_k 1/n$. Values at smaller primes and at prime powers of exponent at least two are unrestricted within the unit disc.
+\end{theorem}
+In particular one can take $b=\lfloor n^{1-\eta}\rfloor$ for any fixed $0<\eta<1$ once $n$ is large enough. Since both $\mu$ and $\lambda$ satisfy the hypothesis at $b=1$, Theorem~\ref{large} implies the upper bound in Theorem~\ref{sharp}.
+
+\paragraph{Comparison.}
+Klurman, Mangerel and Ter\"av\"ainen \cite[Theorem 1.4]{KMT} treat a general nonpretentious factor in a logarithmically averaged two-point correlation. That average combines many degrees. Here we restrict the shifted factors and obtain a bound at an individual degree, even for moving shifts. Over the integers, Hughes \cite[Theorem 1]{Hughes} prescribes values at large primes in a correlation of fixed affine forms. The degree cutoff above plays a similar role. The additive twists in Du \cite{Du} motivate the use of a square-slope estimate for M\"obius products. Our extra factor $g$ may follow the shifted signs on an entire prime layer.
+
+\paragraph{Proof strategy.}
+A factorization $F=PA$ separates the weight $g$ away from $P\mid A$. Discarding all small primes up to logarithmic degree before applying a bilinear estimate can cost a logarithm. Instead we mark a prime of largest degree at most a small fraction of $n$. Each degree imposes a sieve on $A$. We use its density in \emph{both} factors of Cauchy--Schwarz. A positive square permits this in the second moment without destroying the additive character estimate.
+
+The off-diagonal terms involve two primes $P,Q$. Dividing out squares preserves distinct rational intercepts. A coincidence between rows with different shifts forces $P/Q=h_i/h_j$ and thus costs only a bounded number of terms. For the lower bound the prime layer alone can fail. We instead use numbers $AP$ with a bounded cofactor and recover their contribution by averaging completely multiplicative signs.
+
+\begin{example}
+Over $\F_2$ take the two M\"obius shifts $1,T+1$. They cover the two units modulo $T^2$. Every prime $P$ of degree greater than one therefore gives zero, although the hypothesis of \eqref{both} holds. Small degrees also explain the threshold in the theorem. At $n=2$ the shifts $1,T$ have no local cover, yet for each of the four monic quadratics at least one translate is $T^2$ or $(T+1)^2$.
+\end{example}
+
+\newpage
+\section{A positive square with controlled characters}\label{sec:sieve}
+We say that a function has character cost at most $V$ if it is a finite linear combination of additive characters with coefficient absolute sum at most $V$. Multiplication multiplies the cost bounds. Pullback under an affine additive map does not increase the cost. A residue class modulo a monic polynomial has cost at most one by the finite character orthogonality formula.
+
+For a finite set of primes $\mathcal S$ and an integer $D\ge1$, let $\mathcal L$ consist of all squarefree products of these primes of total degree at most $D$, including $1$. For $\ell\in\mathcal L$ write $\phi(\ell)=\prod_{R\mid\ell}(\Norm{R}-1)$, where such products run over primes. Set
+\[
+ G=\sum_{\ell\in\mathcal L}\frac1{\phi(\ell)},\qquad
+ W(A)=\left(\frac1G\sum_{\ell\in\mathcal L}
+ \frac1{\phi(\ell)}\prod_{R\mid\ell}(1-\Norm{R}\ind_{R\mid A})\right)^2 .
+\]
+\begin{lemma}\label{sieve}
+We have $W\ge0$ and $W(A)=1$ when $A$ avoids $\mathcal S$. The character cost is at most $q^{2D}$, and $W(A)\le\tau(A)^2$, where $\tau$ counts monic divisors. On $\M_m$, $m\ge2D$, the mean of $W$ is $1/G$. The same mean holds in a prescribed class modulo $V$ if $V$ avoids $\mathcal S$ and $2D+\deg V\le m$.
+\end{lemma}
+\begin{proof}
+Each local factor is minus the sum of the nontrivial characters modulo $R$. Thus each product costs at most $\phi(\ell)\le q^D$, and the expression before squaring is a convex combination. For the pointwise bound, the absolute product is at most $\sum_{M\mid(\ell,A)}\phi(M)$. For each such $M$,
+\[
+ \sum_{\ell\in\mathcal L,\ M\mid\ell}\frac1{\phi(\ell)}
+ \le \frac{G}{\phi(M)}.
+\]
+Hence the square root is bounded by $\tau(A)$. To compute the mean, a pair $\ell_1,\ell_2$ uses a modulus of degree at most $2D$. Its prime residues are independent and uniform by the Chinese remainder theorem, also after prescribing the class modulo $V$. Each local factor has mean zero and second moment $\Norm R-1$. Only equal pairs remain, giving $G/G^2$.
+\end{proof}
+
+We will use the elementary identity
+\begin{equation}\label{rad}
+ \sum_{\rad F=\ell}\Norm F^{-1}=\frac1{\phi(\ell)}
+\end{equation}
+for squarefree $\ell$, obtained by summing one geometric series per prime. Also, with $I_q(j)=\#\Pp_j$ as above, the factorization of $X^{q^j}-X$ into the distinct monic primes of degrees dividing $j$ gives
+\[
+ \sum_{e\mid j}eI_q(e)=q^j
+\]
+as in \cite[Theorems 3.20 and 3.25]{LidlNiederreiter}. In particular $jI_q(j)\le q^j$, and $I_q(j)\ge q^j/(2j)$ for all sufficiently large $j$ uniformly in $q$, by subtracting $\sum_{e\le j/2}q^e$.
+
+\section{Selecting a short prime factor}\label{sec:mark}
+To see the loss from a logarithmic cutoff, fix $q$ and take $u=\lceil 2\log_q n\rceil$. Marking only prime factors of degree from $u$ to $D<n/2$ misses every product $AP$ with $\deg A=j<u$ and $P\in\Pp_{n-j}$. For large $n$ the prime factor of degree greater than $n/2$ is unique. Thus these families are disjoint, and their combined density satisfies
+\[
+ q^{-n}\sum_{0\le j<u}q^j I_q(n-j)\ge \frac{u}{2n}.
+\]
+Bounding the whole omitted set by its size would already cost a logarithm. We therefore include even linear primes and keep the restriction imposed on the cofactor by the choice of the mark.
+
+For $0\le d\le D$ use the sieve of Section~\ref{sec:sieve} with $\mathcal S=\{R:d<\deg R\le D\}$. Let $H_d$ be the indicator of avoiding these primes and write $W_d,G_d$ for the corresponding weights and normalizer.
+
+\begin{lemma}\label{density}
+For $m\ge2D$, with $A$ uniform on $\M_m$,
+\[
+ \E H_d(A)\le\E W_d(A)=G_d^{-1}
+ \le\frac{8d+2}{D+1}.
+\]
+\end{lemma}
+\begin{proof}
+Let $S$ be the sum of $\Norm F^{-1}$ over monics of degree at most $D$ with all prime factors of degree at most $d$. Their degree-weighted sum is at most
+\[
+ S\sum_{\deg R\le d,\ R\ \text{ prime}}\frac{\deg R}{\Norm R-1}
+ \le 2dS,
+\]
+since a factor $R^e$ imposes a factor $\Norm R^{-e}$ in the weight. For $d>0$, at most half the mass lies above degree $4d$. Hence $S\le2(4d+1)$, also true at $d=0$. The complementary sum over polynomials with all prime factors of degree greater than $d$ and total degree at most $D$ is at most $G_d$ by \eqref{rad}. Splitting each monic into these two parts gives $D+1\le S G_d$.
+\end{proof}
+
+Write $r=2k$ and fix parameters
+\begin{equation}\label{params}
+ \sigma=\frac1{8000(r+1)^2 8^{r+1}},\qquad
+ \delta=\frac{\sigma}{256(k+1)^2},\qquad
+ D=\lfloor\delta n\rfloor,\qquad B=8(k+1)D .
+\end{equation}
+All subsequent estimates concern sufficiently large $n$ in terms of $k$. Put $\rho_d=(d+1)/D$ and $K(F)=\psi(F)\prod_i f_i(F+h_i)$.
+
+By Lemma~\ref{density} the polynomials with no prime factor of degree at most $D$ contribute $O(1/D)$ to \eqref{sum}. For every remaining $F$ select the largest prime degree $d\le D$ occurring in it. Divide the weight equally among its \emph{distinct} divisors $P\in\Pp_d$. Writing $F=PA$, let $v_d(A)$ count such divisors of $A$. If $P\nmid A$, the marked weight from $g$ is exactly $g(P)g(A)/(1+v_d(A))$.
+
+For $P\mid A$ the cost of using this same formula is at most two per mark. The quotient $F/P^2$ still avoids the forbidden degrees. Applying Lemma~\ref{density} at degree $n-2d$ bounds the total normalized error by
+\[
+ 2\sum_{d=1}^D I_q(d)q^{-2d}\E_{\M_{n-2d}}H_d
+ \ll \sum_{d=1}^D \rho_d q^{-d}\ll D^{-1}.
+\]
+
+\section{The second moment and its distinct rows}
+
+For $m=n-d$ we have obtained $C_n(g)=\sum_{d=1}^D S_d+O(1/D)$, where
+\[
+ S_d=\E_{A\in\M_m}H_d(A)\frac{g(A)}{1+v_d(A)}
+       \left(q^{-d}\sum_{P\in\Pp_d}g(P)K(PA)\right).
+\]
+Apply Cauchy--Schwarz on the support of $H_d$. In the second factor replace $H_d$ by $W_d$ while the integrand is still nonnegative. This gives
+\begin{equation}\label{cs}
+ |S_d|^2\ll\rho_d q^{-2d}\sum_{P,Q\in\Pp_d}g(P)\overline{g(Q)}
+ \E_A W_d(A)K(PA)\overline{K(QA)} .
+\end{equation}
+
+Call a pair exceptional if $P=Q$ or if $h_i/P=h_j/Q$ for some $i,j$. Apart from the diagonal there are at most $k(k-1)$ exceptional ordered pairs, even across all $d$. Indeed the reduced ratio $P/Q=h_i/h_j$ determines distinct monic primes $P,Q$ uniquely, and then $i\ne j$. Their contribution, including the diagonal, to the right side of \eqref{cs} is
+\begin{equation}\label{diag}
+ \ll \rho_d^2 q^{-2d}\big(I_q(d)+k(k-1)\big)\ll_k \rho_d^2 q^{-d}.
+\end{equation}
+Here the second density factor comes from the mean of $W_d$.
+If we had used the bound $H_d\le1$ in the second factor, taking square roots would give only $\rho_d^{1/2}q^{-d/2}$ on the diagonal. For a fixed small degree this is of order $D^{-1/2}$. Using the mean of the square replaces that loss by $\rho_d q^{-d/2}$, whose sum has the required order $D^{-1}$.
+
+
+\paragraph{The analytic input.}
+We use the following uniform estimate from the characteristic-two Chowla development \cite{Du}. Section~\ref{sec:verification} specifies the exact theorem used. For $s$ sufficiently large in terms of $r$, let $c_j$ be monic and suppose
+\[
+ \deg c_j\le\frac{s}{1000(r+1)^2},\qquad
+ \deg z_j<s+2\deg c_j,\qquad
+ z_j/c_j^2\ \text{pairwise distinct}\quad(1\le j\le r).
+\]
+Then for any additive character $\chi$,
+\begin{equation}\label{walsh}
+ \left|\E_{Y\in\M_s}\chi(Y)\prod_{j=1}^r\mu(c_j^2Y+z_j)\right|
+ \le q^{-\sigma s}.
+\end{equation}
+We set $\deg0=-\infty$. The rational intercepts lie in $\F_q(T)$. The estimate is uniform in the field as well as the rows and the character.
+
+For a nonexceptional pair, index $r$ rows by $j=(U,i)$ with $U=P,Q$ and $1\le i\le k$. Set $Y_j=UA+h_i$. On the $Q$ side complex conjugation acts on the weights, while $\mu,\lambda$ are real. We first treat the product of Liouville signs on all rows, then restore the general weights.
+
+\section{From square slopes to Liouville signs}\label{sec:rows}
+\begin{lemma}\label{lambda}
+For each nonexceptional pair and each additive character $\chi$,
+\[
+ \left|\E_{A\in\M_m}\chi(A)\prod_{j=1}^r\lambda(Y_j)\right|
+ \ll_k q^{-B}.
+\]
+\end{lemma}
+\begin{proof}
+For $j=(U,i)$ choose $(c_j,z_j)=(U,Uh_i)$ if $U\nmid h_i$, and $(1,h_i/U)$ otherwise. Thus $L_j=c_j^2 A+z_j$ is either $UY_j$ or $Y_j/U$. In either case $\lambda(Y_j)=-\lambda(L_j)$ and $z_j/c_j^2=h_i/U$. Also $\deg z_j<m+2\deg c_j$. In the first case $U$ divides $L_j$ exactly once. In particular every $E$ with $E^2\mid L_j$ is coprime to $c_j$.
+
+The identity
+\[
+ \lambda(L)=\sum_{E^2\mid L}\mu(L/E^2)
+\]
+has exactly one nonzero term, since each prime exponent in $E$ must be half the corresponding exponent in $L$ rounded down. Truncating at $\deg E\le B$ leaves a function bounded by one. For $\deg E=t$, the divisibility condition prescribes at most one class of $A$ modulo $E^2$. If $2t>m$ there is at most one such monic $A$. The total mean error over the $r$ rows is therefore at most
+\[
+ r\sum_{B<t\le m/2+d}q^t q^{-\min(2t,m)}
+ \ll_k q^{-B}+q^{-m/2+d}.
+\]
+
+For each surviving tuple let $M=\lcm_j E_j$. Compatible conditions give one class $A=a+M^2 Z$ with $\deg a<2\deg M$ and $Z\in\M_s$, $s=m-2\deg M$. This remains true when the $E_j$ share prime factors. If $M=1$, take $a=0$. The quotients have the form $\widetilde c_j^2Z+\widetilde z_j$, with
+\[
+ \widetilde c_j=c_j M/E_j,\qquad
+ \widetilde z_j=(c_j^2a+z_j)/E_j^2,\qquad
+ \frac{\widetilde z_j}{\widetilde c_j^2}
+ =\frac{a+h_i/U}{M^2}.
+\]
+Thus the intercepts stay distinct under a common injective affine map. Also $\deg\widetilde z_j<s+2\deg\widetilde c_j$ by the bounds on $a,z_j$. The character pulls back to a character times a constant of modulus one.
+
+By \eqref{params}, $s\ge n-D-2rB\ge n/2$ and $\deg\widetilde c_j\le D+rB\le s/(1000(r+1)^2)$. Indeed $D+rB\le17(k+1)^2D\le17\sigma n/256$. We can now apply \eqref{walsh} to each of at most $(2q^B)^r$ short tuples, bounding the class density $q^{-2\deg M}$ by one. Their total contribution is $O_k(q^{rB-\sigma n/2})$, which is $O_k(q^{-B})$ since $(r+1)B\le\sigma n/2$. This also absorbs the second tail bound above.
+\end{proof}
+
+\section{Changing the values at small primes}\label{sec:weights}
+For each shifted function put $u_i=\lambda f_i$ and $w_i=\mu*u_i$ with Dirichlet convolution on the monics. Thus $u_i(Y)=\sum_{E\mid Y}w_i(E)$. We can assume $f_i(1)=1$, since an identically zero factor settles the upper bound. We have
+\[
+ w_i(R)=0\quad(\deg R>b),\qquad
+ |w_i(R^a)|\le2\quad(a\ge1).
+\]
+Write $U_i(Y)=\sum_{E\mid Y,\ \deg E\le D}w_i(E)$. If $U_i(Y)\ne u_i(Y)$ call $Y$ bad for row $i$. On substituting $Y=UA+h_i$, this truncated weight has character cost at most
+\begin{equation}\label{cost}
+ \sum_{j=0}^{D}q^j 2^j\le 2q^{2D}.
+\end{equation}
+Indeed each divisibility indicator has cost at most one and $|w_i(E)|\le2^{\deg E}$. Also $|U_i(Y)|\le \tau(Y)^2$ by summing $2^{\omega(E)}$ over divisors, with $\omega$ counting distinct prime factors.
+
+\begin{lemma}\label{tail}
+Set $\theta=\min\{b(\log 2)/4,\log\log(2n)\}$. For uniform $Y\in\M_n$ and $n\ge2$, the probability of being bad for row $i$ is
+\[
+ \ll bn\exp(-D\theta/b)
+\]
+with an absolute constant.
+\end{lemma}
+\begin{proof}
+Some divisor $E$ of degree greater than $D$ must have $w_i(E)\ne0$. Use $x=\exp(\theta/b)$ and bound the probability by
+\[
+ x^{-D}\prod_R\left(1+
+ \sum_{\substack{a\ge1\\ w_i(R^a)\ne0}}
+ (x/q)^{a\deg R}\right).
+\]
+This follows by including the factor $x^{\deg E-D}\ge1$ and counting multiples of $E$. In the logarithm of the product the contribution of $a=1$ is, by convexity, at most
+\[
+ \sum_{j\le b}\frac{\exp(\theta j/b)}{j}
+ \le \sum_{j\le b}\frac1j+\exp(\theta)-1
+ \le\log b+\log(2n).
+\]
+Higher powers contribute at most
+\[
+ \frac{1}{1-2^{-3/4}}\sum_{j\ge1}\frac{2^{-j/2}}{j},
+\]
+using $I_q(j)\le q^j/j$ and $x^2/q\le2^{-1/2}$. This proves the claim.
+\end{proof}
+
+For later use, if $t$ is a positive integer, then
+\begin{equation}\label{moment}
+ \E_{\M_n}\tau(Y)^t\le {n+2^t-1\choose 2^t-1}.
+\end{equation}
+Indeed $\tau^t\le\tau_{2^t}$, where $\tau_j$ counts ordered factorizations into $j$ monics. At prime exponent $a$, encode a tuple of $t$ divisors by the subsets of indices whose exponents reach each level $1,\ldots,a$. The multiplicities of the $2^t$ subsets determine the tuple. Averaging $\tau_j$ counts weak compositions of $n$ into $j$ parts.
+
+\section{Completion of the upper bound}
+\begin{proof}[Proof of Theorem~\ref{large}]
+Work in the nonexceptional part of \eqref{cs}. Write
+$f_i(Y)=\lambda(Y)u_i(Y)$, and use the conjugate identity on the $Q$ side. First we bound the error of replacing every $u_i$ by $U_i$. We do this before expanding into characters.
+
+Use the positive measure
+\[
+ \int X\,\dd\omega_d
+ =q^{-2d}\sum_{P,Q\in\Pp_d}\E_{A\in\M_m} X(P,Q,A)
+\]
+of total mass at most one. For any nonnegative function $V$ on $\M_n$, each row satisfies
+\begin{align}
+ \int V(Y_j)\,\dd\omega_d
+ &\le q^{-d}\sum_{U\in\Pp_d}\E_A V(UA+h_i)\notag\\
+ &=\E_{F\in\M_n}v_d(F)V(F+h_i)
+ \le n\E_{Y\in\M_n}V(Y). \label{marg}
+\end{align}
+The equality counts each distinct mark once. Translation by $h_i$ permutes $\M_n$. No uniformity in a single prime progression is needed here.
+
+By Lemma~\ref{tail}, the union of all bad row events has measure $\ll_k bn^2\exp(-D\theta/b)$. Off that union the replacement is exact. Everywhere, the absolute difference of the weighted products is at most
+\[
+ 2\tau(A)^2\prod_{j=1}^r\tau(Y_j)^2,
+\]
+by Lemma~\ref{sieve} and the divisor bound on $U_i$. Its $L^2(\omega_d)$ norm is $O_k(n^{J_k})$ with $J_k=2^{4(r+1)-1}$. Indeed apply H\"older to its square with $r+1$ equal exponents, then use \eqref{moment} with $t=4(r+1)$ and \eqref{marg}. Since $b\le n$, Cauchy--Schwarz bounds the replacement error inside the normalized pair sum by
+\[
+ \ll_k n^{J_k+2}\exp(-D\theta/(2b))\ll_k n^{-6}.
+\]
+Indeed take $a_k=\delta/(4(J_k+10))$ and use $D\ge\delta n/2$. If $\theta=\log\log(2n)$, then $D\theta/(2b)\ge(J_k+10)\log(2n)$. In the other case the exponent is proportional to $n$.
+
+For each remaining pair the weight outside the Liouville product has character cost at most $q^{2D}(2q^{2D})^r$ by \eqref{cost} and Lemma~\ref{sieve}. This includes $W_d$ and the two twists, whose product is a single character. Lemma~\ref{lambda} therefore bounds the normalized nonexceptional contribution after truncation by
+\[
+ \ll_k q^{(2+2r)D-B}\ll_k q^{-2D}.
+\]
+Combining this with \eqref{diag} gives
+\[
+ |S_d|\ll_k\rho_d q^{-d/2}+q^{-D}+n^{-3}.
+\]
+The sum over $1\le d\le D$ is $O_k(1/D)$ since $q\ge2$. Adding the two errors from Section~\ref{sec:mark} proves the upper bound.
+\end{proof}
+
+\section{Finding many surviving translates}\label{sec:survive}
+We now take $f_i\in\{\mu,\lambda\}$. Call $F$ good when every $F+h_i$ with $i\in\loc$ is squarefree. If some $b_R=\Norm R^2$, there are no good polynomials. Suppose henceforth that $b_R<\Norm R^2$ for all $R$.
+
+\begin{lemma}\label{ap}
+For $m$ sufficiently large, $d=\deg R\le m/4$, $e=1,2$, and any residue class $a$,
+\[
+ \Prob_{P\in\Pp_m}(P\equiv a\bmod R^e)\le16\Norm R^{-e}.
+\]
+\end{lemma}
+\begin{proof}
+Set $D_0=\lfloor(m-ed)/2\rfloor$. Use Lemma~\ref{sieve} with $D_0$ in place of $D$ and all primes of degree at most $D_0$ except $R$. By \eqref{rad}, $G$ is at least the reciprocal weight of all monics of degree at most $D_0$ coprime to $R$. Hence $G\ge (D_0+1)(1-\Norm R^{-1})\ge m/8$. Every degree-$m$ prime has weight one, so the count is at most $q^{m-ed}/G$. Divide by $I_q(m)\ge q^m/(2m)$.
+\end{proof}
+
+We need a squarefree cofactor to extract a coefficient using only signs. If the only allowed class modulo $R^2$ is zero, every good $F$ must contain $R^2$. First set aside these forced squares.
+
+For the following construction fix
+\[
+ K_0=k+1,\qquad
+ \beta=(2K_0)^{-2\sqrt{2K_0}}2^{-2K_0},\qquad
+ X=512K_0/\beta,\qquad J=\lfloor\log_q X\rfloor .
+\]
+Put $Q_0=\prod_{\deg R\le J}R^2$, $L=\deg Q_0$, and let $H$ be the product of the primes for which zero is the only allowed class. They all occur in $Q_0$ since $\Norm R^2-1\le k$ for such primes. Then
+\[
+ L\le 2\sum_{j=1}^J q^j\le4X,\qquad 2\deg H\le L.
+\]
+Take $m=n-L-2\deg H$. We may assume $m>n/2$, $m>4J$ and $m>L$. All three conditions hold uniformly for sufficiently large $n$ in terms of $k$.
+
+\begin{proposition}\label{cofactor}
+Some squarefree $A_0\in\M_L$ has the property that $H^2A_0P$ is good for at least $(\beta/2) I_q(m)$ primes $P\in\Pp_m$.
+\end{proposition}
+\begin{proof}
+Choose $A\in\M_L$ and $P\in\Pp_m$ independently and uniformly. For fixed $P$, $A$ is uniform modulo $Q_0$ since $A-Q_0$ runs through the polynomials of degree below $L$. If $L=0$, the sole choice is $A=1$.
+
+For $R\mid H$ the good condition at $R$ is automatic, and we exclude only $R^2\mid A$. For the other primes of degree at most $J$, $H^2P$ is a unit modulo $R^2$. Excluding $R^2\mid A$ and the forbidden classes of $H^2AP$ leaves at least one class, by the definition of $H$. In each case at most $K_0$ classes are lost.
+
+The Chinese remainder theorem now gives a simultaneous survival probability at least $\beta$. Indeed there are at most $2\sqrt{2K_0}$ primes with $\Norm R^2\le2K_0$, by summing $q^j$ over $q^j\le\sqrt{2K_0}$. Each contributes at least $(2K_0)^{-1}$. For the rest use $\log(1-x)\ge-2x$ on $[0,1/2]$ and
+\[
+ \sum_R\Norm R^{-2}\le\sum_{j\ge1}\frac{q^{-j}}{j}\le\log 2.
+\]
+
+Now let $J<d=\deg R\le m/4$. The event $R^2\mid A$ costs at most $\Norm R^{-2}$. For each $i\in\loc$ consider
+\[
+ R^2\mid H^2 A P+h_i.
+\]
+When $R\nmid A$ this prescribes one class for $P$ modulo $R^2$. By Lemma~\ref{ap} the probability is at most $16\Norm R^{-2}$. When $R$ divides $A$ exactly once, this is either impossible or prescribes one class modulo $R$. The probability of $R\mid A$ is at most $\Norm R^{-1}$, so this case costs at most another $16\Norm R^{-2}$. We have already excluded $R^2\mid A$.
+
+For $d>m/4$ the map $(A,P)\mapsto H^2AP$ is injective because $m>L$. If $2d\le n$, at most $q^{n-2d}$ monics of degree $n$ lie in a given class modulo $R^2$. When $2d>n$, divisibility of the nonzero degree-$n$ translate is impossible. To avoid a factor depending on $H$, count first among $AP$ of degree $m+L$. Since $H$ is a unit modulo $R^2$, at most $q^{\max(m+L-2d,0)}$ such products lie in the prescribed class.
+
+Dividing by $q^L I_q(m)$ and summing over $m/4<d\le(m+L)/2$ gives at most $8k\sum_{d>m/4}q^{-d}$, using $I_q(d)\le q^d/d$. For $(m+L)/2<d\le n/2$, the bound of one product per class gives at most
+\[
+ 2km\,q^{-m-L}\sum_{d\le n/2} q^d
+ \le 4km\,q^{-n/2+2\deg H}=o_k(1).
+\]
+The bound $\Prob(R^2\mid A)\le\Norm R^{-2}$ continues to hold.
+
+By the union bound, all losses for $d>J$ total at most
+\[
+ (1+40k)\sum_{d>J}q^{-d}+o_k(1)
+ \le 2(1+40k)/X+o_k(1)<\beta/2.
+\]
+Here $q^{J+1}>X$. Thus the joint success probability is at least $\beta/2$. Averaging over $A$ proves the proposition.
+\end{proof}
+
+\section{Extracting a coefficient with real signs}
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{sharp}]
+Write $K(F)=\psi(F)\prod_i f_i(F+h_i)$ as before. Its values are $0,1,-1$, and $K(F)$ is nonzero exactly when $F$ is good. Take $H,A_0,m$ from Proposition~\ref{cofactor}. For each $P\in\Pp_m$ put
+\[
+ s_P=K(H^2 A_0 P)\ \text{if this is nonzero},\qquad s_P=1\ \text{otherwise}.
+\]
+Choose one random sign $\epsilon$ and independent signs for all primes of degrees at most $n$ other than $m$, all uniform. Set $g(P)=\epsilon s_P$ at degree $m$ and extend by complete multiplicativity. Values on primes of degree above $n$ can be arbitrary signs.
+
+Consider $\E[\epsilon g(A_0)C_n(g)]$. A contributing polynomial must be good, hence divisible by $H^2$. It must contain a prime of degree $m$ to survive the average over $\epsilon$, and it contains exactly one such prime $P$ since $2m>n$. Write $F=H^2 A' P$ with $\deg A'=L$. Averages over the other signs force
+\[
+ v_R(A')\equiv v_R(A_0)\pmod 2\qquad(R\text{ prime}).
+\]
+Here $v_R$ is the exponent of $R$. Squarefreeness gives $A_0\mid A'$, and equality of degrees gives $A'=A_0$. Hence
+\[
+ \max_g |C_n(g)|\ \ge\
+ \E[\epsilon g(A_0)C_n(g)]
+ \ge \frac{\beta I_q(m)}{2q^n}
+ \ge \frac{\beta}{4n}q^{-L-2\deg H}.
+\]
+When $J=0$ the last power of $q$ is one. Otherwise $q\le X$ and $L+2\deg H\le8X$, so one may use $c_k=\beta X^{-8X}/4$. This finishes the proof.
+\end{proof}
+
+\begin{corollary}\label{fixed}
+Fix $q,k$. For any sequence of admissible data in Theorem~\ref{sharp}, with no local cover at any sufficiently large degree, a single completely multiplicative sign function $g$ has $n|C_n(g)|\ge c_k$ on a set of degrees of positive upper density.
+\end{corollary}
+\begin{proof}
+Keep $J,L$ fixed. In the preceding average, first retain only the part containing a degree-$m$ prime, and set $\epsilon=1$. Every surviving term has the form $H^2A'P$. Thus for each $n$ some assignment of signs at degrees at most $L$ makes this part have modulus at least $c_k/n$. Among degrees spaced $2L+1$ apart one of the finitely many assignments works on a subset of positive upper density.
+
+Freeze that assignment. At each selected degree, $m\ge n-2L$ exceeds the preceding selected degree. Assign all remaining undetermined signs through degree $n$ except those at degree $m$. The two choices of $\epsilon$ give $x+y$ and $x-y$ with $|y|\ge c_k/n$, so one choice suffices. Later choices leave earlier sums unchanged.
+\end{proof}
+\newpage
+\section{Formal verification and scope}\label{sec:verification}
+The substantive analytic input is \eqref{walsh}. We use the public Lean development \cite{Du} at revision
+\begin{center}
+\href{https://github.com/429349613/fq-char2-superpoly-chowla/blob/21f9b7e827229ff938414662d97f7f09ed7caec0/lean/SuperPolyChar2/ExtensionThreshold.lean\#L165-L171}{\texttt{21f9b7e827229ff938414662d97f7f09ed7caec0}}.
+\end{center}
+In the namespace \texttt{SuperPolyChar2}, the declaration
+\begin{center}
+\texttt{ExtensionThreshold.uniform\_dilated\_walsh}
+\end{center}
+puts the degree threshold before the quantifier over fields. Its rows are evaluated on all monics, with the counting measure divided by their cardinality. The polynomial condition in \texttt{Part37f.rowCore} is
+$c_j^2 z_i+c_i^2 z_j\ne0$, precisely the distinctness of rational intercepts in characteristic two. The two numerical parameters are \texttt{Part41i.unitWidth} and half of \texttt{Part41n6.rate}.
+
+We checked the declaration in Lean 4.36.0. In the same library, \href{https://github.com/429349613/fq-char2-superpoly-chowla/blob/cada0ddd2f1f664de6aabbe7b1c949d7a443ac65/lean/SuperPolyChar2/ElliottRowTransfer.lean\#L157-L208}{the two companion estimates} at revision \texttt{cada0dd} give the M\"obius analogue for $r$ noncolliding rows $P_j A+h_j$ with short monic prime slopes. The coprimality restrictions cost a factor $2^r$. For two distinct primes of equal degree at most $m/9000$ and one common nonzero shift of degree below $m+\deg P$, the bound is $4q^{-m/36864000}$ once the averaging degree is sufficiently large.
+
+The axiom reports for the input and both statements, \texttt{prime\_rows\_walsh} and \texttt{pair\_walsh}, list only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The proofs of Theorems~\ref{sharp} and~\ref{large} and Corollary~\ref{fixed} are mathematical arguments. They have no end-to-end Lean verification.
+
+\paragraph{Limitations.}
+The lower bound concerns an extremum over $g$. It supplies no lower bound for a specified weight such as $g=1$. Restriction to a prime layer is a separate problem. The upper bound requires the prescribed prime values in Theorem~\ref{large}. Extending it to a general nonpretentious shifted factor would require additional cancellation information. Even at one shift the argument does not compute the leading constant of the extremum.
+
+\section*{AI usage and computational checks}
+AI assistants contributed to the arguments, their review, the exposition, the Lean code and the finite verification scripts. The scripts test algebraic identities and boundary cases over small fields. They are independent of the asymptotic deductions above. The author takes responsibility for the content of the paper.
+
+\bibliographystyle{amsplain}
+\begingroup
+\raggedright
+\bibliography{refs}
+\endgroup
+\end{document}

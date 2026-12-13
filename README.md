@@ -12,7 +12,9 @@ This Lean 4.36 library studies correlations on monic polynomials and bilinear su
 
 **研究分支 · 书面证明及两条 Lean 估计。** 对任意特征二有限域，在首一 $n$ 次多项式上，模长至多 1 的乘性函数与 $k$ 个移位 Möbius 或 Liouville 因子乘积的归一化相关为 $O_k(1/n)$。估计对加性字符、次数低于 $n$ 的互异非零移位一致。若某个素式平方的全部余类都被 Möbius 行的禁用类覆盖，则乘积恒为零。否则，对充分大的 $n$，乘性权的上确界恰为 $1/n$ 量级。两条 Lean 结果覆盖互不碰撞的 Möbius 行，完整极值定理见书面证明。
 
-[Proof and hypotheses](docs/elliott/PROOF.md) · [Lean statements](lean/SuperPolyChar2/ElliottRowTransfer.lean#L157) · [Reproduction](docs/elliott/PROOF.md#reproduction)
+[English PDF](paper/elliott/main.pdf) · [中文论文](paper/elliott/main_zh.pdf) · [推导手稿](paper/elliott/MANUSCRIPT.md) · [English TeX](paper/elliott/main.tex) · [中文 TeX](paper/elliott/main_zh.tex) · [References](paper/elliott/refs.bib)
+
+[Verification record](paper/elliott/REVIEW.md) · [Build both editions](paper/README.md) · [Proof and hypotheses](docs/elliott/PROOF.md) · [Lean statements](lean/SuperPolyChar2/ElliottRowTransfer.lean#L157) · [Reproduction](docs/elliott/PROOF.md#reproduction)
 
 The DOI above identifies the archived software releases. For the Elliott results, cite this branch by commit.
 
