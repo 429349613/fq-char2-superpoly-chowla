@@ -1507,3 +1507,24 @@ and `FrobRankNullityObstruction`. The expected axioms are `propext`,
 #print axioms SuperPolyChar2.Part58BExceptions.actual_square_estimates
 #print axioms SuperPolyChar2.Part58BExceptions.actual_square_all_reductions
 #print axioms SuperPolyChar2.Part58BExceptions.weighted_arithmetic_exception_screens
+
+-- Uniform Walsh input and its field-independent degree schedules.
+#check SuperPolyChar2.ExtensionThreshold.uniform_dilated_walsh
+#print axioms SuperPolyChar2.ExtensionThreshold.absorb_uniform
+#print axioms SuperPolyChar2.ExtensionThreshold.uniform_mobius_walsh
+#print axioms SuperPolyChar2.ExtensionThreshold.uniform_mobius_chowla
+#print axioms SuperPolyChar2.ExtensionThreshold.uniform_dilated_walsh
+#print axioms SuperPolyChar2.ExtensionThreshold.chowlaRate_pos
+#print axioms SuperPolyChar2.ExtensionThreshold.uniform_liouville_chowla
+#print axioms SuperPolyChar2.ExtensionThreshold.walshRate_pos
+#print axioms SuperPolyChar2.ExtensionThreshold.uniform_liouville_walsh
+#print axioms SuperPolyChar2.ExtensionThreshold.absorb_uniform_offset
+#print axioms SuperPolyChar2.ExtensionThreshold.uniform_mobius_explicit
+#print axioms SuperPolyChar2.ExtensionThreshold.uniform_mobius_optimized
+#print axioms SuperPolyChar2.ExtensionThreshold.uniform_liouville_optimized
+
+-- Elliott correlations: noncolliding prime slopes and the two-row bound.
+#check Elliott.RowTransfer.prime_rows_walsh
+#print axioms Elliott.RowTransfer.prime_rows_walsh
+#check Elliott.RowTransfer.pair_walsh
+#print axioms Elliott.RowTransfer.pair_walsh

@@ -6,6 +6,16 @@ This Lean 4.36 library studies correlations on monic polynomials and bilinear su
 
 本库研究固定特征二有限域上的莫比乌斯与刘维尔函数。v0.6.0 对每个固定非零移位 $h$，在次数恰为 $n$ 的全部首一不可约多项式 $P$ 上，证明两个移位均值均以 $O_{q,h}((\log n)^2/(n\log\log n))$ 趋于零。证明复用三分之一带宽的 Type II 估计和两步 Buchstab 恒等式，无需 Weil 倒根界。
 
+## Elliott-type correlations on a single degree
+
+**Research branch · written proof and two Lean estimates.** Over every finite field of characteristic two, the normalized correlation of a 1-bounded multiplicative function with a product of $k$ shifted Möbius or Liouville factors is $O_k(1/n)$ on degree $n$. The estimate is uniform over additive characters and distinct nonzero shifts of degree below $n$. For sufficiently large $n$, the supremum over the multiplicative weight has order $1/n$ unless a prime-square modulus is covered by the forbidden Möbius classes, in which case the product vanishes. The two Lean results cover the noncolliding Möbius rows. The extremal theorem is proved in the accompanying mathematical argument.
+
+**研究分支 · 书面证明及两条 Lean 估计。** 对任意特征二有限域，在首一 $n$ 次多项式上，模长至多 1 的乘性函数与 $k$ 个移位 Möbius 或 Liouville 因子乘积的归一化相关为 $O_k(1/n)$。估计对加性字符、次数低于 $n$ 的互异非零移位一致。若某个素式平方的全部余类都被 Möbius 行的禁用类覆盖，则乘积恒为零。否则，对充分大的 $n$，乘性权的上确界恰为 $1/n$ 量级。两条 Lean 结果覆盖互不碰撞的 Möbius 行，完整极值定理见书面证明。
+
+[Proof and hypotheses](docs/elliott/PROOF.md) · [Lean statements](lean/SuperPolyChar2/ElliottRowTransfer.lean#L157) · [Reproduction](docs/elliott/PROOF.md#reproduction)
+
+The DOI above identifies the archived software releases. For the Elliott results, cite this branch by commit.
+
 ## New in v0.9.0: one strict wall for fixed-shift prime pairs
 
 Over $\mathbb F_2[T]$, for $h=T^2+T$ and $L=\lfloor 9n/20\rfloor$, **Part58** proves the zero-Weil reduction to one strict signed condition. If $\liminf_{n\to\infty} T_>(n)/2^n>-S$, then every sufficiently large degree has a monic irreducible $P$ with $P+h$ also irreducible. The singular-series main term, ordinary von Mangoldt progression estimates through $L$ for squarefree moduli, the low-triangle estimate, and the removal of proper prime powers are unconditional. Lean proves $S>0$; an independent rational calculation gives $3.3315135397<S<3.3315135398$.
