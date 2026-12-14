@@ -25,3 +25,29 @@ name = "SuperPolyChar2"
 [[lean_lib]]
 name = "AxiomsCheck"
 roots = ["SuperPolyChar2.AxiomsCheck"]
+
+# Append to lean/lakefile.toml. Retain the existing pinned package dependencies.
+# Upstream Zhang 41ed23d; defaults and nine settings from its lakefile.lean
+# scoped only to the third-party library; host warning policy remains unchanged.
+[[lean_lib]]
+name = "HayesCharacters"
+srcDir = "vendor/hayes-436"
+globs = ["HayesCharacters.+"]
+[lean_lib.leanOptions]
+autoImplicit = true
+relaxedAutoImplicit = true
+linter.style.haveILetI = false
+linter.unusedSectionVars = false
+linter.unnecessarySeqFocus = false
+linter.unnecessarySimpa = false
+linter.unusedSimpArgs = false
+linter.unusedVariables = false
+linter.unusedTactic = false
+linter.unreachableTactic = false
+warn.classDefReducibility = false
+
+# Host-side wrappers use the project's strict leanOptions unchanged.
+[[lean_lib]]
+name = "TowerPort"
+srcDir = "vendor/hayes-436"
+globs = ["TowerPort.+"]

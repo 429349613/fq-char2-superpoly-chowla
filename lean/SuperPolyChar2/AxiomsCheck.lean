@@ -1507,3 +1507,7 @@ and `FrobRankNullityObstruction`. The expected axioms are `propext`,
 #print axioms SuperPolyChar2.Part58BExceptions.actual_square_estimates
 #print axioms SuperPolyChar2.Part58BExceptions.actual_square_all_reductions
 #print axioms SuperPolyChar2.Part58BExceptions.weighted_arithmetic_exception_screens
+
+-- Part 63: unconditional moving shifts over every fixed characteristic-two finite field.
+#print axioms SuperPolyChar2.Part63.S94Splice.signedBox_actual
+#print axioms SuperPolyChar2.Part63.S94Endpoint.even_moving_pairs_and_density

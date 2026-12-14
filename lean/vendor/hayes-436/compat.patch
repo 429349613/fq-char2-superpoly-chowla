@@ -1,0 +1,73 @@
+--- a/HayesCharacters/LaurentTowerDomain.lean
++++ b/HayesCharacters/LaurentTowerDomain.lean
+@@ -371,7 +371,7 @@
+     ∀ k : ℕ, stepVal v hd ω c a hc (AdjoinRoot.root (stepPoly d c a) ^ k) ≤ ↑((k * ω : ℕ) : ℤ) := by
+   intro k
+   induction k using Nat.strong_induction_on with
+-  | h k ih =>
++  | ind k ih =>
+     by_cases hk : k < d
+     · have h1 : AdjoinRoot.root (stepPoly d c a) ^ k =
+           (1 : R) • AdjoinRoot.root (stepPoly d c a) ^ (⟨k, hk⟩ : Fin d).val := by simp
+--- a/HayesCharacters/HenselAndNormDiag.lean
++++ b/HayesCharacters/HenselAndNormDiag.lean
+@@ -139,7 +139,7 @@
+     y₁ = y₂ := by
+   ext n
+   induction n using Nat.strong_induction_on with
+-  | h n ih =>
++  | ind n ih =>
+     cases n with
+     | zero =>
+         simpa only [PowerSeries.coeff_zero_eq_constantCoeff] using hc₁.trans hc₂.symm
+--- a/HayesCharacters/ProductTowerPointEquiv.lean
++++ b/HayesCharacters/ProductTowerPointEquiv.lean
+@@ -757,7 +757,7 @@
+ theorem movedDenom_factor_ne_zero {E : Type*} [Field E] (a : E) :
+     (1 + C a * X : E[X]) ≠ 0 := fun h0 => by
+   have hc := congrArg (fun p : E[X] => p.coeff 0) h0
+-  simp only [coeff_add, coeff_one_zero, coeff_C_mul, coeff_X_zero, mul_zero, add_zero,
++  simp only [coeff_add, AddMonoidAlgebra.coeff_one_zero, coeff_C_mul, coeff_X_zero, mul_zero, add_zero,
+     coeff_zero] at hc
+   exact one_ne_zero hc
+ 
+--- a/HayesCharacters/WildNormSurjAndDict.lean
++++ b/HayesCharacters/WildNormSurjAndDict.lean
+@@ -358,7 +358,7 @@
+       (X : E[X]) ^ (m + 1) ∣ polyFrobNorm p f r P - Q.map ι
+   | 0 => by
+       refine ⟨1, by simp, ?_⟩
+-      rw [polyFrobNorm_one, pow_one, X_dvd_iff, coeff_sub, coeff_one_zero, coeff_map, hQ0,
++      rw [polyFrobNorm_one, pow_one, X_dvd_iff, coeff_sub, AddMonoidAlgebra.coeff_one_zero, coeff_map, hQ0,
+         map_one, sub_self]
+   | m + 1 => by
+       obtain ⟨P₀, hP₀_0, hdiv⟩ := principalUnit_norm_surjective p f r ι hq hcard hr Q hQ0 m
+@@ -372,7 +372,7 @@
+       let P : E[X] := P₀ * (1 + C c * X ^ (m + 1))
+       have hP0 : P.coeff 0 = 1 := by
+         dsimp only [P]
+-        rw [Polynomial.mul_coeff_zero, hP₀_0, one_mul, coeff_add, coeff_one_zero, coeff_C_mul,
++        rw [Polynomial.mul_coeff_zero, hP₀_0, one_mul, coeff_add, AddMonoidAlgebra.coeff_one_zero, coeff_C_mul,
+           coeff_X_pow, ite_eq_right (by omega), mul_zero, add_zero]
+       refine ⟨P, hP0, ?_⟩
+       have hmod1 := polyFrobNorm_one_add_C_mul_X_pow_mod p f r (j := m + 1) (by omega) c
+@@ -391,7 +391,7 @@
+         rw [heq]
+         exact dvd_mul_of_dvd_right hmod1 _
+       have hP₀_sub1 : (X : E[X]) ∣ polyFrobNorm p f r P₀ - 1 := by
+-        rw [X_dvd_iff, coeff_sub, ← hR₀, coeff_map, hR₀_0, map_one, coeff_one_zero, sub_self]
++        rw [X_dvd_iff, coeff_sub, ← hR₀, coeff_map, hR₀_0, map_one, AddMonoidAlgebra.coeff_one_zero, sub_self]
+       have hlead_mod : (X : E[X]) ^ (m + 2) ∣
+           polyFrobNorm p f r P₀ * (C (ι d) * X ^ (m + 1)) - C (ι d) * X ^ (m + 1) := by
+         have heq :
+--- a/HayesCharacters/LangTowerPointEquiv.lean
++++ b/HayesCharacters/LangTowerPointEquiv.lean
+@@ -47,7 +47,7 @@
+     let Q : Poly K := C (P.coeff 0)⁻¹ * P
+     have hQ0 : (Q - 1).coeff 0 = 0 := by
+       dsimp only [Q]
+-      rw [coeff_sub, coeff_C_mul, inv_mul_cancel₀ hne, coeff_one_zero, sub_self]
++      rw [coeff_sub, coeff_C_mul, inv_mul_cancel₀ hne, AddMonoidAlgebra.coeff_one_zero, sub_self]
+     obtain ⟨G, hG⟩ := Polynomial.X_dvd_iff.mpr hQ0
+     have hnil : IsNilpotent (truncMk K m Q - 1) := by
+       refine ⟨m + 1, ?_⟩

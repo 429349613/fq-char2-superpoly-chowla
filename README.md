@@ -6,6 +6,24 @@ This Lean 4.36 library studies correlations on monic polynomials and bilinear su
 
 本库研究固定特征二有限域上的莫比乌斯与刘维尔函数。v0.6.0 对每个固定非零移位 $h$，在次数恰为 $n$ 的全部首一不可约多项式 $P$ 上，证明两个移位均值均以 $O_{q,h}((\log n)^2/(n\log\log n))$ 趋于零。证明复用三分之一带宽的 Type II 估计和两步 Buchstab 恒等式，无需 Weil 倒根界。
 
+## Part63: unconditional moving-shift prime pairs in characteristic two
+
+For every fixed finite field $K$ of characteristic two, all sufficiently
+large degrees $n$ have two distinct monic irreducibles $P,Q\in K[T]$ of
+degree $n$ with $P+Q=h$, for **every** admissible shift $h$. Here
+$h\ne0$, $\deg h<n$, and when $|K|=2$ we also require $T(T+1)\mid h$.
+The degree threshold is uniform in $h$ for each fixed $K$.
+The ordered count is asymptotic to $\mathfrak S_K(h)|K|^n/n^2$, uniformly
+over those shifts. This does not include degree-$n$ targets, odd
+characteristic, or uniformity as the field varies with $n$.
+
+The [Lean endpoint](lean/SuperPolyChar2/Part63S94Closed.lean) is
+`SuperPolyChar2.Part63.S94Endpoint.even_moving_pairs_and_density`.
+It has no analytic hypothesis and depends only on `propext`,
+`Classical.choice`, and `Quot.sound`. The proof uses an in-library proof
+of the character square-root input; it is not a claim that Part58's
+separate zero-Weil route has been closed.
+
 ## New in v0.9.0: one strict wall for fixed-shift prime pairs
 
 Over $\mathbb F_2[T]$, for $h=T^2+T$ and $L=\lfloor 9n/20\rfloor$, **Part58** proves the zero-Weil reduction to one strict signed condition. If $\liminf_{n\to\infty} T_>(n)/2^n>-S$, then every sufficiently large degree has a monic irreducible $P$ with $P+h$ also irreducible. The singular-series main term, ordinary von Mangoldt progression estimates through $L$ for squarefree moduli, the low-triangle estimate, and the removal of proper prime powers are unconditional. Lean proves $S>0$; an independent rational calculation gives $3.3315135397<S<3.3315135398$.
