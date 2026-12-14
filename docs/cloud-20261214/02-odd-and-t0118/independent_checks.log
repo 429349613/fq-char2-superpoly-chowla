@@ -1,0 +1,46 @@
+12b9d4ae4965996e9b10f6303ef4da4ee8422f854a47bdc9fa8342dd498e9106 S52_zero_divergence_2wf_lower_sieve.md
+90b07602b66f673ea06e4786756222d40296443c3d0e7b9f2eb6e69fa833a1cc s52_zero_div_2wf_lower.py
+a7a664c7f1892ccac53d1f9590ce7807c8d50460f3d9e35f0917aa84c4e3cee3 S55_4ch_s43_1p1_test.md
+82de0c7848b0adb1b2ec571eddfa0cbb3aada8ef6679fbdec4e99f1f52a560b4 s55_4ch_s43_1p1.py
+377989991250ea44fc2dd92b5f2c6bbc9de3566cfe0e7f2ea3caff9adad3f5fa S58_hybrid_1d_2d_typeII_1plus1_duality.md
+681062f95a3e68d0cb9387a50cc05e46463bfb82f2be7d0b79ddf5b6dca5487e s58_hybrid_1d_2d_duality.py
+12c26d86b6e418564f939cdf869f21243b759efe8fb17e9c4064f3866a0d5ce6 S62_ch4_remainder_L1_envelope_1p1.md
+53c95cab204e87c3e17dd9bd9946b5e1a8915e929dd420e3445b3ccbe610fb06 s62_ch4_L1_envelope.py
+1df94d83f83cf941c2c6ff23b1e5425393835a5543d1c2107c7cbda2ec221688 S67_doorA_d3_L2_variance_delta_tiny.md
+3fb1157574b818ffda63ad554b2d7109120999812d915681326249ba84e80786 s67_doorA_d3_variance.py
+linked files S52 1 unresolved []
+linked files S55 7 unresolved ['F', 'F', 'F', 'F', 'F']
+linked files S58 0 unresolved []
+linked files S62 4 unresolved []
+linked files S67 7 unresolved []
+tiny 2/77 (1/2,1/4) (5/11,4/11) (3/7,2/7)
+micro 8/1155 (7/15,1/3) (5/11,4/11) (3/7,2/7)
+paid 1 1/165 (1/2,1/4) (7/15,1/3) (5/11,7/22)
+paid 2 161/385440 (7/15,3/10) (5/11,7/22) (33/73,23/73) (29/64,5/16)
+outer fail 12x+5y>7 72/9709 (33/73,23/73) (3/7,2/7) (9/19,5/19)
+outer fail both final tests 47/9120 (1/2,1/4) (7/15,3/10) (29/64,5/16) (9/19,5/19)
+outer residual 3083/245280 total 52601/2698080 cover 2645479/2698080
+excess S67 (Fraction(1, 22), (Fraction(5, 11), Fraction(4, 11)))
+excess S67 + alternate 1/36 (4/9,1/3)
+4/4 S58 corners strictly inside micro
+max u1 1/7
+max Case B excess (Fraction(1, 14), (Fraction(3, 7), Fraction(2, 7)))
+conditional seam 1/126 (1/2,1/4) (4/9,11/36) (3/7,2/7)
+conditional B 89/55935 (7/15,3/10) (51/113,71/226) (4/9,11/36) (5/11,13/44)
+improved conditional gap 859/52206 cover 51347/52206 gain 132479/43554720
+maximal subset checks 7013
+movable-t test only, potential seam and D3 1/224 (1/2,1/4) (15/32,9/32) (3/7,2/7)
+isolated e,g,f exponent cells: 819
+S67 nonunit example n=120 R=s=32 y=38; C,N,z,O,d,g= 7584915405 4598380253 8081624433 324980430049 18 7 dual frequencies: 16383
+CRT+Moebius small complete tests: 63 nonzero 54
+14 4 [6] K= 5625/262144 n^4*K= 824.31793 ratio= 5625/16384 0.343323 signed= -447/16384 pass
+15 4 [7] K= 697/131072 n^4*K= 269.20795 ratio= 697/2048 0.340332 signed= -455/32768 pass
+15 5 [7] K= 4649/2097152 n^4*K= 112.22631 ratio= 4649/16384 0.283752 signed= 165/65536 pass
+16 5 [7] K= 11007/1048576 n^4*K= 687.9375 ratio= 11007/32768 0.335907 signed= 75/32768 pass
+HELD OUT switch
+17 5 [8] K= 19605/8388608 n^4*K= 195.19677 ratio= 19605/65536 0.299149 signed= 539/262144 pass
+18 5 [8] K= 10665/1048576 n^4*K= 1067.70424 ratio= 10665/32768 0.32547 signed= -59/16384 pass
+18 6 [8] K= 21087/4194304 n^4*K= 527.77026 ratio= 21087/65536 0.321762 signed= 3/8192 pass
+19 5 [9] K= 43789/16777216 n^4*K= 340.14143 ratio= 43789/131072 0.334084 signed= -6975/1048576 pass
+20 6 [9] K= 188309/33554432 n^4*K= 897.92728 ratio= 188309/524288 0.359171 signed= 115/65536 pass
+20 7 [9] K= 183255/67108864 n^4*K= 436.91397 ratio= 183255/524288 0.349531 signed= -2109/524288 pass

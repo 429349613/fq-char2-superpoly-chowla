@@ -1,0 +1,11 @@
+ray 7 7 4 5 10 (3, 4) ratioMax 6 rayMax 2 ceiling 128 {'Delta': 15, 'Delta:q nonunit': 3, 'infty': 6, 'removed P|Delta': 9, 'records': 1440, 'g>1': 594, 'buckets': 49, 'actual-collisions': 96, 'witnesses': 792, 'positive-energy': 48}
+ray 11 1 3 5 12 (2, 3) ratioMax 1 rayMax 1 ceiling 32 {'Delta': 15, 'Delta:q nonunit': 3, 'infty': 6, 'removed P|Delta': 6, 'records': 480, 'g>1': 200, 'buckets': 52, 'actual-collisions': 0, 'witnesses': 504, 'positive-energy': 26}
+ray 49 1 5 5 12 (3, 4) ratioMax 3 rayMax 2 ceiling 32 {'pi|M': 6, 'Delta': 15, 'Delta:q nonunit': 6, 'infty': 6, 'removed P|Delta': 6, 'records': 2400, 'g>1': 950, 'buckets': 44, 'actual-collisions': 288, 'witnesses': 1386, 'positive-energy': 34}
+ray 11 1 2 4 17 (2, 3) ratioMax 1 rayMax 1 ceiling 8 {'Delta': 3, 'Delta:q nonunit': 0, 'infty': 1, 'removed P|Delta': 0, 'records': 48, 'g>1': 16, 'buckets': 9, 'actual-collisions': 0, 'witnesses': 672, 'exact-full-period': 9}
+telescope 14 4 3 {'unit': 256, 'clean': 198, 'T1': 124, 'exc': 58, 'unstripped-disagreement': 16, 'T2': 48, 'outside-DM-sf': 52}
+telescope 15 5 4 {'unit': 480, 'exc': 84, 'unstripped-disagreement': 22, 'clean': 396, 'T1': 358, 'outside-DM-sf': 86}
+telescope 17 5 5 {'unit': 1728, 'clean': 1432, 'T1': 1252, 'exc': 296, 'unstripped-disagreement': 78}
+telescope 18 6 5 {'unit': 3712, 'clean': 2752, 'T2': 1892, 'exc': 960, 'unstripped-disagreement': 176, 'T1': 548, 'outside-DM-sf': 162}
+telescope 17 6 6 {'unit': 1792, 'exc': 596, 'unstripped-disagreement': 50, 'clean': 1196, 'T5': 180, 'T4': 150, 'T3': 266, 'T2': 228, 'outside-DM-sf': 144, 'T1': 264}
+telescope 18 6 7 {'unit': 3664, 'clean': 2722, 'T4': 262, 'T3': 544, 'T5': 324, 'T2': 760, 'exc': 942, 'unstripped-disagreement': 138, 'outside-DM-sf': 286, 'T1': 508}
+PASS {'Delta': 48, 'Delta:q nonunit': 12, 'T1': 3054, 'T2': 2928, 'T3': 810, 'T4': 412, 'T5': 504, 'actual-collisions': 384, 'buckets': 154, 'clean': 8696, 'exact-full-period': 9, 'exc': 2936, 'g>1': 1760, 'infty': 19, 'outside-DM-sf': 730, 'pi|M': 6, 'positive-energy': 108, 'records': 4368, 'removed P|Delta': 21, 'unit': 11632, 'unstripped-disagreement': 480, 'witnesses': 3354}

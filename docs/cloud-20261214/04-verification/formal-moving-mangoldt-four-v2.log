@@ -1,0 +1,20 @@
+ℹ [7719/7728] Replayed SuperPolyChar2.Part52PrimeVaughan
+info: SuperPolyChar2/Part52PrimeVaughan.lean:172:0: 'SuperPolyChar2.Part52PrimeVaughan.trace_mul_L' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SuperPolyChar2/Part52PrimeVaughan.lean:173:0: 'SuperPolyChar2.Part52PrimeVaughan.vaughan_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SuperPolyChar2/Part52PrimeVaughan.lean:174:0: 'SuperPolyChar2.Part52PrimeVaughan.high_trace_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SuperPolyChar2/Part52PrimeVaughan.lean:176:0: 'SuperPolyChar2.Part52PrimeVaughan.high_trace_long_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SuperPolyChar2/Part52PrimeVaughan.lean:177:0: 'SuperPolyChar2.Part52PrimeVaughan.prime_left_long_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SuperPolyChar2/Part52PrimeVaughan.lean:178:0: 'SuperPolyChar2.Part52PrimeVaughan.primePowerWeight_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SuperPolyChar2/Part52PrimeVaughan.lean:179:0: 'SuperPolyChar2.Part52PrimeVaughan.primePowerWeight_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7721/7728] Replayed SuperPolyChar2.Part53AdditiveVaughanArithmetic
+info: SuperPolyChar2/Part53AdditiveVaughanArithmetic.lean:329:0: 'SuperPolyChar2.Part53AdditiveVaughanArithmetic.convolution_assoc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: SuperPolyChar2/Part53AdditiveVaughanArithmetic.lean:333:0: 'SuperPolyChar2.Part53AdditiveVaughanArithmetic.pointwise_vaughan' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: SuperPolyChar2/Part53AdditiveVaughanArithmetic.lean:336:0: 'SuperPolyChar2.Part53AdditiveVaughanArithmetic.phase_layer_convolution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [7727/7728] Built SuperPolyChar2.Part63MovingMangoldt (4.2s)
+Build completed successfully (7728 jobs).

@@ -1,0 +1,111 @@
+✔ [3046/3072] Built Char2Chowla.Part11EulerTraceAndResidueCollapse (4.6s)
+✔ [4064/4226] Built Char2Chowla.Part1QuadraticCollapse (5.4s)
+✔ [4288/4300] Built Char2Chowla.Part27a1FrobSplitAndMobiusFq (4.1s)
+✔ [4290/4300] Built Char2Chowla.Part27a2AResidueAndLagrangeFq (7.2s)
+✔ [4292/4300] Built Char2Chowla.Part27a2BStickelbergerGlobalFq (11s)
+✔ [4294/4300] Built Char2Chowla.Part27a3ALocalPhaseAnd3StepFq (5.7s)
+✔ [4296/4300] Built Char2Chowla.Part27a3BWalshAndCRTFq (5.5s)
+✔ [4298/4384] Built Char2Chowla.Part27b1ACauchySchwarzAndCongrFq (3.3s)
+✔ [5280/5414] Built Char2Chowla.Part27b1MultiFibreVdCFq (11s)
+✔ [5390/5416] Built SuperPolyChar2.Part63WitnessVariance (1.3s)
+✔ [5392/5416] Built SuperPolyChar2.Part63BucketMoment (983ms)
+✔ [5398/5422] Built SuperPolyChar2.Part63CollarAlgebra (1.2s)
+✔ [5402/5424] Built SuperPolyChar2.Part63RatioMultiplicity (1.4s)
+✔ [5404/5426] Built SuperPolyChar2.Part63ConductorLeading (1.5s)
+✔ [5408/5428] Built SuperPolyChar2.Part63EulerRelative (2.3s)
+ℹ [5410/5428] Built SuperPolyChar2.Part63EulerSummation (1.4s)
+info: SuperPolyChar2/Part63EulerSummation.lean:224:0: 'SuperPolyChar2.Part63.EulerSummation.sum_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SuperPolyChar2/Part63EulerSummation.lean:225:0: 'SuperPolyChar2.Part63.EulerSummation.sum_identity₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SuperPolyChar2/Part63EulerSummation.lean:226:0: 'SuperPolyChar2.Part63.EulerSummation.sum_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SuperPolyChar2/Part63EulerSummation.lean:227:0: 'SuperPolyChar2.Part63.EulerSummation.sum_half₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SuperPolyChar2/Part63EulerSummation.lean:228:0: 'SuperPolyChar2.Part63.EulerSummation.sum_cut_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SuperPolyChar2/Part63EulerSummation.lean:229:0: 'SuperPolyChar2.Part63.EulerSummation.sum_cut_tail₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [5416/5432] Built SuperPolyChar2.Part63EvenFieldUnit (1.4s)
+✔ [5418/5438] Built SuperPolyChar2.Part63TraceDual (1.4s)
+✔ [5420/5440] Built Char2Chowla.Part27b2ABinPackAndRankinFq (5.4s)
+✔ [5422/5440] Built SuperPolyChar2.Part63ResidueTrace (1.6s)
+✔ [5424/5440] Built SuperPolyChar2.Part63ReciprocalAlgebra (1.8s)
+✔ [5426/5440] Built SuperPolyChar2.Part32aAxisFrobeniusAndXC (5.5s)
+✔ [5428/5440] Built SuperPolyChar2.Part63GateTail (1.7s)
+✔ [5430/5440] Built SuperPolyChar2.Part63FourthHolder (1.7s)
+✔ [5432/5440] Built SuperPolyChar2.Part63ConductorCongruence (1.9s)
+✔ [5433/5440] Built SuperPolyChar2.Part63AxisFibers (2.2s)
+✔ [5434/5440] Built SuperPolyChar2.Part63AxisDeterminant (1.9s)
+✔ [5438/5486] Built SuperPolyChar2.Part63FiniteOrthogonality (2.6s)
+✔ [7340/7350] Built SuperPolyChar2.Part47bWeilPowerSums (3.7s)
+✔ [7342/7350] Built SuperPolyChar2.Part47cDirichletInput (3.0s)
+✔ [7344/7350] Built SuperPolyChar2.Part32c1DirSelectionAndMertens (5.2s)
+✔ [7346/7350] Built SuperPolyChar2.Part47iEulerIdentity (2.3s)
+✔ [7348/7352] Built SuperPolyChar2.Part32c2TwoVarSelbergSieve (16s)
+✔ [7350/7382] Built Char2Chowla.Part29aTDualLocalAndVdCFq (13s)
+✔ [7354/7382] Built Char2Chowla.Part27b2BSelbergAndRegime2Fq (9.9s)
+✔ [7356/7392] Built Char2Chowla.Part27b2CFibreFactorFq (3.8s)
+✔ [7358/7392] Built Char2Chowla.Part27b2CSplitAndRegimesFq (21s)
+ℹ [7360/7392] Built SuperPolyChar2.Part53ConductorFilter (1.4s)
+info: SuperPolyChar2/Part53ConductorFilter.lean:23:0: 'SuperPolyChar2.Part53ConductorFilter.translation_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7362/7392] Built Char2Chowla.Part27b2DCompleteChowlaFq (14s)
+ℹ [7364/7392] Built SuperPolyChar2.Part53HayesClasses (2.0s)
+info: SuperPolyChar2/Part53HayesClasses.lean:56:0: 'SuperPolyChar2.Part53HayesClasses.reversal_multiplicative' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SuperPolyChar2/Part53HayesClasses.lean:57:0: 'SuperPolyChar2.Part53HayesClasses.last_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SuperPolyChar2/Part53HayesClasses.lean:58:0: 'SuperPolyChar2.Part53HayesClasses.affine_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7366/7392] Built Char2Chowla.Part29c1GoodSetsAndPackingFq (12s)
+ℹ [7368/7396] Built SuperPolyChar2.Part53HayesUnits (1.8s)
+info: SuperPolyChar2/Part53HayesUnits.lean:66:0: 'SuperPolyChar2.Part53HayesUnits.mk_isUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SuperPolyChar2/Part53HayesUnits.lean:67:0: 'SuperPolyChar2.Part53HayesUnits.reverseUnit_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7370/7396] Built SuperPolyChar2.Part32b1GenLamLocalFactors (3.3s)
+ℹ [7372/7396] Built SuperPolyChar2.Part53TopParam (2.0s)
+info: SuperPolyChar2/Part53TopParam.lean:65:0: 'SuperPolyChar2.Part53TopParam.top_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7374/7398] Built SuperPolyChar2.FrobRankNullityObstruction (4.2s)
+✔ [7376/7404] Built SuperPolyChar2.Part32b2GenLamVdCEngine (12s)
+ℹ [7378/7404] Built SuperPolyChar2.Part53RayCount (1.7s)
+info: SuperPolyChar2/Part53RayCount.lean:59:0: 'SuperPolyChar2.Part53RayCount.class_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7379/7404] Built SuperPolyChar2.Part33aSelberg1DApModQ (6.7s)
+✔ [7381/7410] Built SuperPolyChar2.Part36aConductorSquaredBarrier (3.4s)
+✔ [7384/7410] Built Char2Chowla.Part29bTDualSubBoxAndCRTFq (8.4s)
+✔ [7385/7410] Built SuperPolyChar2.Part32bGeneralAxisVdC (3.2s)
+✔ [7388/7410] Built SuperPolyChar2.Part46eSquareDivisorTail (2.1s)
+✔ [7390/7412] Built SuperPolyChar2.Part33bRankinGcdAndDegDrop (86s)
+✔ [7391/7412] Built SuperPolyChar2.Part32c3CofactorSumClosure (4.0s)
+✔ [7394/7412] Built SuperPolyChar2.Part47aProgressionReduction (1.4s)
+✔ [7395/7412] Built SuperPolyChar2.Part36b1aCompositeApDensities (16s)
+✔ [7397/7424] Built SuperPolyChar2.Part32d1aAxisSubgroupsAndCrossColl (16s)
+✔ [7400/7424] Built SuperPolyChar2.Part46k0FinitePrimeSieve (2.6s)
+✔ [7401/7424] Built SuperPolyChar2.Part46aBuchstab (1.6s)
+✔ [7402/7424] Built SuperPolyChar2.Part34a1SquareDivisorReduction (5.2s)
+✔ [7406/7428] Built SuperPolyChar2.Part36b1bRarePairsAndDivisors (10s)
+✔ [7408/7428] Built SuperPolyChar2.Part46kSquarefreePrimeDensity (2.9s)
+✔ [7409/7428] Built SuperPolyChar2.Part46dSemiprimeStrip (1.9s)
+✔ [7410/7428] Built SuperPolyChar2.Part34aDilatedSquareReduction (7.7s)
+✔ [7414/7428] Built SuperPolyChar2.Part46fSignedReduction (2.3s)
+✔ [7415/7428] Built SuperPolyChar2.Part46lFixedPrimeProgressions (3.8s)
+✔ [7418/7428] Built SuperPolyChar2.Part47eArithmeticInputs (2.7s)
+✔ [7419/7428] Built SuperPolyChar2.Part46l3QuadraticEdge (3.1s)
+✔ [7420/7428] Built SuperPolyChar2.Part47i2NewtonRoots (2.5s)
+✔ [7424/7428] Built SuperPolyChar2.Part46l5ResidueCounts (2.3s)
+✔ [7426/7524] Built SuperPolyChar2.Part46l4KornblumCharacter (2.2s)
+✔ [7640/7678] Built SuperPolyChar2.Part63OneSidedMoments (1.6s)
+✔ [7642/7678] Built SuperPolyChar2.Part63OneSidedRadius (1.9s)
+✔ [7645/7680] Built SuperPolyChar2.Part63LimitAssembly (1.2s)
+✔ [7648/7680] Built SuperPolyChar2.Part63LongAxisBudget (2.6s)
+✔ [7652/7686] Built SuperPolyChar2.Part63MovingReflection (1.4s)
+ℹ [7656/7692] Built SuperPolyChar2.Part53HayesPhase (1.7s)
+info: SuperPolyChar2/Part53HayesPhase.lean:47:0: 'SuperPolyChar2.Part53HayesPhase.linearDigits_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SuperPolyChar2/Part53HayesPhase.lean:48:0: 'SuperPolyChar2.Part53HayesPhase.linearDigits_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7662/7692] Built SuperPolyChar2.Part63WitnessDegrees (1.6s)
+✔ [7666/7692] Built SuperPolyChar2.Part63RayPlancherel (1.0s)
+✔ [7668/7692] Built SuperPolyChar2.Part63RayResidual (2.3s)
+✔ [7669/7692] Built SuperPolyChar2.Part63RayLabelRecovery (2.2s)
+✔ [7670/7694] Built SuperPolyChar2.Part46l4FourierAP (2.5s)
+✔ [7674/7694] Built SuperPolyChar2.Part46h1MarkedSwap (1.8s)
+✔ [7675/7694] Built SuperPolyChar2.Part63RayBucketVariance (3.0s)
+ℹ [7676/7702] Built SuperPolyChar2.Part53RaySeries (2.2s)
+info: SuperPolyChar2/Part53RaySeries.lean:121:0: 'SuperPolyChar2.Part53RaySeries.fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SuperPolyChar2/Part53RaySeries.lean:122:0: 'SuperPolyChar2.Part53RaySeries.coefficient_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7680/7702] Built SuperPolyChar2.Part53RayPolynomial (2.1s)
+info: SuperPolyChar2/Part53RayPolynomial.lean:76:0: 'SuperPolyChar2.Part53RayPolynomial.value_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SuperPolyChar2/Part53RayPolynomial.lean:77:0: 'SuperPolyChar2.Part53RayPolynomial.coeff_rayPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7682/7702] Built SuperPolyChar2.Part33c1OffDiagParamsAndSteps (110s)
+✔ [7684/7702] Built SuperPolyChar2.Part53RayEuler (3.8s)
+✔ [7686/7704] Built SuperPolyChar2.Part36b2a1GeneralOffDiagSteps (44s)
+ℹ [7688/7704] Built SuperPolyChar2.Part53RayPrime (2.7s)
+info: SuperPolyChar2/Part53RayPrime.lean:100:0: 'SuperPolyChar2.Part53RayPrime.ray_prime_exceptional_error' depends on axioms: [propext, Classical.choice, Quot.sound]

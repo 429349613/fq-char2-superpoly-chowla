@@ -1,0 +1,13 @@
+joint 1 1 11 4 18
+joint 1 1 13 4 18
+joint 107 261 11 4 12
+joint 107 261 13 4 12
+joint 19 21 11 4 12
+joint 19 21 13 4 12
+joint 1 107 11 4 18
+joint 1 107 13 4 18
+bare {'gated rows': 15120, 'T4-0': 11263, 'T3': 11263, 'T4-A': 2640, 'T4-C': 702, 'T4-B': 2640, 'T1': 1604, 'T2': 1604, 'square tail': 3210}
+K3 all-x 4 1 3
+K3 all-x 8 1 7
+K3 all-x 16 1 15
+K3 all-x 32 1 31

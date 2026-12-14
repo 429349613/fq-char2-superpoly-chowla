@@ -1,0 +1,32 @@
+import SuperPolyChar2.Part63AxisDeterminant
+import SuperPolyChar2.Part63AxisFibers
+import SuperPolyChar2.Part63BucketMoment
+import SuperPolyChar2.Part63CollarAlgebra
+import SuperPolyChar2.Part63ConductorCongruence
+import SuperPolyChar2.Part63ConductorLeading
+import SuperPolyChar2.Part63EulerRelative
+import SuperPolyChar2.Part63EulerSummation
+import SuperPolyChar2.Part63EvenFieldUnit
+import SuperPolyChar2.Part63FiniteOrthogonality
+import SuperPolyChar2.Part63FourthHolder
+import SuperPolyChar2.Part63GateTail
+import SuperPolyChar2.Part63HayesFromMoments
+import SuperPolyChar2.Part63HayesPrimeInput
+import SuperPolyChar2.Part63HayesSplitFiber
+import SuperPolyChar2.Part63LimitAssembly
+import SuperPolyChar2.Part63LongAxisBudget
+import SuperPolyChar2.Part63MovingReflection
+import SuperPolyChar2.Part63OneSidedMoments
+import SuperPolyChar2.Part63OneSidedRadius
+import SuperPolyChar2.Part63RatioMultiplicity
+import SuperPolyChar2.Part63RayLabelRecovery
+import SuperPolyChar2.Part63RayPlancherel
+import SuperPolyChar2.Part63RayResidual
+import SuperPolyChar2.Part63ReciprocalAlgebra
+import SuperPolyChar2.Part63ResidueTrace
+import SuperPolyChar2.Part63TraceDual
+import SuperPolyChar2.Part63WitnessDegrees
+import SuperPolyChar2.Part63WitnessVariance
+
+/-! Verified ingredients and explicit conditional interfaces. No
+unconditional asymptotic prime-pair theorem is asserted. -/

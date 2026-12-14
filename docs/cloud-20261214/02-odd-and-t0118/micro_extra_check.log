@@ -1,0 +1,4 @@
+semi-diagonal Counter({'rays': 14016, 'collision_classes': 2264, 'buckets': 504, 'nontrivial_G': 504})
+four-way Counter({'input': 28498, 'T1': 9216, 'T2': 6662, 'T3': 5621, 'T4': 3357, 'excluded_square': 1578})
+simultaneous exact conditional CRT Counter({'parameters': 196608, 'conditional_classes': 6144, 'constant_delta': 8})
+PASS (finite identities, not analytic bounds)

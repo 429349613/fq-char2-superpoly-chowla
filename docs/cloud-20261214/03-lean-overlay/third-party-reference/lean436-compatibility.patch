@@ -1,0 +1,41 @@
+--- a/HayesCharacters/HenselAndNormDiag.lean
++++ b/HayesCharacters/HenselAndNormDiag.lean
+@@ -142 +142 @@
+-  | h n ih =>
++  | ind n ih =>
+--- a/HayesCharacters/LangTowerPointEquiv.lean
++++ b/HayesCharacters/LangTowerPointEquiv.lean
+@@ -50 +50 @@
+-      rw [coeff_sub, coeff_C_mul, inv_mul_cancel₀ hne, coeff_one_zero, sub_self]
++      rw [coeff_sub, coeff_C_mul, inv_mul_cancel₀ hne, AddMonoidAlgebra.coeff_one_zero, sub_self]
+--- a/HayesCharacters/LaurentTowerDomain.lean
++++ b/HayesCharacters/LaurentTowerDomain.lean
+@@ -374 +374 @@
+-  | h k ih =>
++  | ind k ih =>
+--- a/HayesCharacters/ProductTowerPointEquiv.lean
++++ b/HayesCharacters/ProductTowerPointEquiv.lean
+@@ -760 +760 @@
+-  simp only [coeff_add, coeff_one_zero, coeff_C_mul, coeff_X_zero, mul_zero, add_zero,
++  simp only [coeff_add, AddMonoidAlgebra.coeff_one_zero, coeff_C_mul, coeff_X_zero, mul_zero, add_zero,
+--- a/HayesCharacters/WildNormSurjAndDict.lean
++++ b/HayesCharacters/WildNormSurjAndDict.lean
+@@ -361 +361 @@
+-      rw [polyFrobNorm_one, pow_one, X_dvd_iff, coeff_sub, coeff_one_zero, coeff_map, hQ0,
++      rw [polyFrobNorm_one, pow_one, X_dvd_iff, coeff_sub, AddMonoidAlgebra.coeff_one_zero, coeff_map, hQ0,
+@@ -375 +375 @@
+-        rw [Polynomial.mul_coeff_zero, hP₀_0, one_mul, coeff_add, coeff_one_zero, coeff_C_mul,
++        rw [Polynomial.mul_coeff_zero, hP₀_0, one_mul, coeff_add, AddMonoidAlgebra.coeff_one_zero, coeff_C_mul,
+@@ -394 +394 @@
+-        rw [X_dvd_iff, coeff_sub, ← hR₀, coeff_map, hR₀_0, map_one, coeff_one_zero, sub_self]
++        rw [X_dvd_iff, coeff_sub, ← hR₀, coeff_map, hR₀_0, map_one, AddMonoidAlgebra.coeff_one_zero, sub_self]
+--- a/HayesCharacters/WildQuotientNormSurj.lean
++++ b/HayesCharacters/WildQuotientNormSurj.lean
+@@ -253 +253 @@
+-      rw [coeff_sub, coeff_C_mul, inv_mul_cancel₀ hne, coeff_one_zero, sub_self]
++      rw [coeff_sub, coeff_C_mul, inv_mul_cancel₀ hne, AddMonoidAlgebra.coeff_one_zero, sub_self]
+--- a/HayesCharacters/WildSplitCRTDict.lean
++++ b/HayesCharacters/WildSplitCRTDict.lean
+@@ -84 +84 @@
+-      rw [coeff_sub, coeff_C_mul, inv_mul_cancel₀ hne, coeff_one_zero, sub_self]
++      rw [coeff_sub, coeff_C_mul, inv_mul_cancel₀ hne, AddMonoidAlgebra.coeff_one_zero, sub_self]

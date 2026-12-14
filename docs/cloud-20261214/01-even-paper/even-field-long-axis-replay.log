@@ -1,0 +1,11 @@
+GF 4 mod 0x7 odd sign -1 {'field': 4, 'cubic_mu': 57, 'semilinear': 48, 'max_height': 48, 'crt': 48, 'tags': 96, 'delta_defect': 9, 'nonmonic_delta': 23}
+GF 8 mod 0xb odd sign 1 {'field': 8, 'cubic_mu': 65, 'semilinear': 48, 'max_height': 48, 'crt': 48, 'tags': 96, 'nonmonic_delta': 40, 'delta_defect': 10}
+GF 16 mod 0x13 odd sign -1 {'field': 16, 'cubic_mu': 71, 'nonmonic_delta': 45, 'semilinear': 48, 'max_height': 48, 'crt': 48, 'tags': 96, 'delta_defect': 3}
+GF 32 mod 0x25 odd sign 1 {'field': 32, 'cubic_mu': 74, 'nonmonic_delta': 48, 'semilinear': 48, 'max_height': 48, 'crt': 48, 'tags': 96, 'delta_defect': 2}
+GF 64 mod 0x43 odd sign -1 {'field': 64, 'cubic_mu': 77, 'nonmonic_delta': 47, 'semilinear': 48, 'max_height': 48, 'crt': 48, 'tags': 96}
+GF 128 mod 0x83 odd sign 1 {'field': 128, 'cubic_mu': 78, 'nonmonic_delta': 47, 'semilinear': 48, 'max_height': 48, 'crt': 48, 'tags': 96, 'delta_defect': 1}
+GF 256 mod 0x11b odd sign -1 {'field': 256, 'cubic_mu': 78, 'nonmonic_delta': 48, 'semilinear': 48, 'max_height': 48, 'crt': 48, 'tags': 96}
+GF 512 mod 0x203 odd sign 1 {'field': 512, 'cubic_mu': 80, 'nonmonic_delta': 48, 'semilinear': 48, 'max_height': 48, 'crt': 48, 'tags': 96}
+GF 1024 mod 0x409 odd sign -1 {'field': 1024, 'cubic_mu': 80, 'nonmonic_delta': 48, 'semilinear': 48, 'max_height': 48, 'crt': 48, 'tags': 96}
+GF 2048 mod 0x805 odd sign 1 {'field': 2048, 'cubic_mu': 80, 'nonmonic_delta': 48, 'semilinear': 48, 'max_height': 48, 'crt': 48, 'tags': 96}
+PASS (finite algebra only) {'field': 4092, 'cubic_mu': 740, 'semilinear': 480, 'max_height': 480, 'crt': 480, 'tags': 960, 'delta_defect': 25, 'nonmonic_delta': 442}

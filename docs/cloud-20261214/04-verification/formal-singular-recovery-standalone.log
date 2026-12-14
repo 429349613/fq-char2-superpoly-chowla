@@ -1,0 +1,100 @@
+SuperPolyChar2/Part63MovingSingular.lean:7:51: error: unknown namespace `Char2Chowla.Part27b2A`
+SuperPolyChar2/Part63MovingSingular.lean:15:3: error(lean.unknownIdentifier): Unknown identifier `range`
+SuperPolyChar2/Part63MovingSingular.lean:21:6: error(lean.unknownIdentifier): Unknown identifier `mem_biUnion`
+SuperPolyChar2/Part63MovingSingular.lean:19:77: error: unsolved goals
+K : Type u_1
+inst✝¹ : Field K
+inst✝ : Fintype K
+d : ℕ
+P : K[X]
+⊢ P ∈ sorry ↔ P.Monic ∧ Irreducible P ∧ P.natDegree ≤ d
+SuperPolyChar2/Part63MovingSingular.lean:34:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  InfSet ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+SuperPolyChar2/Part63MovingSingular.lean:37:12: error: Function expected at
+  qK
+but this term has type
+  ?m.4
+
+Note: Expected a function because this term is being applied to the argument
+  K
+
+Hint: The identifier `qK` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+SuperPolyChar2/Part63MovingSingular.lean:44:12: error: Function expected at
+  qK
+but this term has type
+  ?m.4
+
+Note: Expected a function because this term is being applied to the argument
+  K
+
+Hint: The identifier `qK` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+SuperPolyChar2/Part63MovingSingular.lean:45:2: error: Type mismatch
+  le_ciInf fun k => ?m.66
+has type
+  ?m.50 ≤ iInf ?m.49
+but is expected to have type
+  1 / 9 ≤ movingSingular h
+SuperPolyChar2/Part63MovingSingular.lean:48:12: error: Function expected at
+  qK
+but this term has type
+  ?m.4
+
+Note: Expected a function because this term is being applied to the argument
+  K
+
+Hint: The identifier `qK` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+SuperPolyChar2/Part63MovingSingular.lean:58:10: error(lean.unknownIdentifier): Unknown identifier `prod_le_one`
+SuperPolyChar2/Part63MovingSingular.lean:59:4: error: No goals to be solved
+SuperPolyChar2/Part63MovingSingular.lean:49:65: error: unsolved goals
+K : Type u_1
+inst✝² : Field K
+inst✝¹ : Fintype K
+inst✝ : CharP K 2
+x✝ : Sort u_2
+qK : x✝
+X h : K[X]
+h0 : h ≠ 0
+hadm : sorry = 2 → X * (X + 1) ∣ h
+a b : ℕ
+hab : a ≤ b
+A : Finset K[X] := movingPrimePrefix K (h.natDegree + a)
+B : Finset K[X] := movingPrimePrefix K (h.natDegree + b)
+hs : A ⊆ B
+htail : ∏ P ∈ B \ A, sigma (size P) (P ∣ h) ≤ 1
+⊢ (∏ x ∈ A, sigma (size x) (x ∣ h)) * ∏ x ∈ B \ A, sigma (size x) (x ∣ h) ≤ movingPrefixProduct (h.natDegree + a) h
+SuperPolyChar2/Part63MovingSingular.lean:75:12: error: Function expected at
+  qK
+but this term has type
+  ?m.4
+
+Note: Expected a function because this term is being applied to the argument
+  K
+
+Hint: The identifier `qK` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+SuperPolyChar2/Part63MovingSingular.lean:76:4: error: Function expected at
+  Tendsto
+but this term has type
+  ?m.6
+
+Note: Expected a function because this term is being applied to the argument
+  (fun d => movingPrefixProduct d h)
+
+Hint: The identifier `Tendsto` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+SuperPolyChar2/Part63MovingSingular.lean:84:11: error: Function expected at
+  Tendsto
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  (fun k => movingPrefixProduct (d + k) h)
+SuperPolyChar2/Part63MovingSingular.lean:85:69: error: Application type mismatch: The argument
+  bd
+has type
+  @BddBelow ℝ Real.instLE (Set.range fun k => movingPrefixProduct (d + k) h)
+but is expected to have type
+  @BddBelow ?m.96 ConditionallyCompletePartialOrderInf.toPartialOrder.toLE (Set.range ?m.102)
+in the application
+  tendsto_atTop_ciInf ?m.111 bd
+standalone exit=1

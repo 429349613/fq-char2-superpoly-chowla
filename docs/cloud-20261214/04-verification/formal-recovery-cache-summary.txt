@@ -1,0 +1,10 @@
+Downloaded: 8898 file(s) [attempted 8898/9117 = 97%, 246 KB/s][K
+Downloaded: 8950 file(s) [attempted 8950/9117 = 98%, 146 KB/s][K
+Downloaded: 8996 file(s) [attempted 8996/9117 = 98%, 412 KB/s][K
+Downloaded: 9029 file(s) [attempted 9029/9117 = 99%, 403 KB/s][K
+Downloaded: 9058 file(s) [attempted 9058/9117 = 99%, 61 KB/s][K
+Downloaded: 9107 file(s) [attempted 9107/9117 = 99%, 870 KB/s][K
+Downloaded: 9117 file(s) [attempted 9117/9117 = 100%, 870 KB/s][K
+Still decompressing downloaded files...
+Decompressed 9117 file(s)
+Already decompressed 9117 file(s)

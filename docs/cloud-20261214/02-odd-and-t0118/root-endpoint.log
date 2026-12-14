@@ -1,0 +1,2 @@
+exact checks: 8188 twins: 248 unfiltered failures: 522 first: (2, 4, 2, (2, 2), (2,), 4)
+ungated complement exact through degree 12, including prime powers

@@ -1,0 +1,12 @@
+d=3/7,l=2/7,G=0,r=1/100,m=193/1400,q-gap=93/700,old=0,Bessel=-1/200
+d=7/15,l=1/3,G=1/15,r=23/300,m=37/600,q-gap=17/300,old=0,Bessel=-1/200
+d=5/11,l=4/11,G=0,r=1/100,m=189/2200,q-gap=89/1100,old=1/22,Bessel=-1/200
+case q=131,s=1,d=7,ell=2,r=4,a=7,k=5,m=2
+Counter({'full_ray_classes': 2540, 'coset_points': 192, 'nonzero_witnesses': 108, 'joint_rays': 48, 'nonunit_g': 16, 'pairs': 6, 'positive_energy': 5, 'axes': 3, 'infty': 2})
+case q=905,s=7,d=13,ell=3,r=5,a=8,k=6,m=2
+Counter({'joint_rays': 960, 'nonunit_g': 396, 'coset_points': 40, 'pairs': 30, 'infty': 12, 'axes': 6, 'q_delta': 6})
+case q=4105,s=1,d=12,ell=4,r=6,a=9,k=7,m=2
+Counter({'joint_rays': 9216, 'nonunit_g': 4128, 'pairs': 72, 'coset_points': 40, 'infty': 32, 'axes': 9})
+case q=1033,s=1,d=10,ell=4,r=4,a=7,k=5,m=2
+Counter({'joint_rays': 144, 'nonunit_g': 48, 'coset_points': 40, 'pairs': 6, 'excluded_pi_div_M': 6, 'axes': 3, 'infty': 2})
+PASS Counter({'joint_rays': 10368, 'nonunit_g': 4588, 'full_ray_classes': 2540, 'coset_points': 312, 'pairs': 114, 'nonzero_witnesses': 108, 'infty': 48, 'axes': 21, 'q_delta': 6, 'excluded_pi_div_M': 6, 'positive_energy': 5})
