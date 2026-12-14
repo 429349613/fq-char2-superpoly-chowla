@@ -1,0 +1,2352 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[no-math]{fontspec}
+\usepackage{xeCJK}
+\setCJKmainfont[BoldFont=SimHei, ItalicFont=KaiTi, BoldItalicFont=SimHei, SmallCapsFont=SimSun]{SimSun}
+\setCJKsansfont{SimHei}
+\setCJKmonofont{FangSong}
+\setCJKfamilyfont{kai}{KaiTi}
+\setCJKfamilyfont{song}{SimSun}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip = 0pt plus 1pt
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{xurl}
+\setlength{\emergencystretch}{2em}
+\usepackage[unicode,hidelinks,pdfauthor={Changlong Du},pdfcreator={}]{hyperref}
+
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\proofname}{证明}
+\renewcommand{\contentsname}{目录}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\tablename}{表}
+\renewcommand{\figurename}{图}
+\providecommand{\keywordsname}{}
+\renewcommand{\keywordsname}{关键词}
+
+\DeclareTextFontCommand{\emph}{\normalfont\CJKfamily{kai}}
+\newcommand{\zhthmemph}[1]{{\normalfont\CJKfamily{song}#1}}
+
+\newtheoremstyle{zhplain}%
+  {\topsep}{\topsep}%
+  {\normalfont\CJKfamily{kai}\let\emph\zhthmemph}%
+  {\parindent}%
+  {\bfseries}%
+  {.}%
+  {.5em}%
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ \normalfont(#3)}}
+
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{\par
+  \pushQED{\qed}%
+  \normalfont \topsep6\p@\@plus6\p@\relax
+  \trivlist
+  \item[\hskip\labelsep
+        \normalfont\CJKfamily{kai}%
+    #1\@addpunct{.}]\ignorespaces
+}{%
+  \popQED\endtrivlist\@endpefalse
+}
+\makeatother
+
+\theoremstyle{zhplain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+
+\numberwithin{equation}{section}
+
+\newcommand{\Fq}{\mathbb{F}_q}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\E}{\mathbb{E}}
+
+\title[特征二多项式环上的一致孪生素数与哥德巴赫猜想]{特征二多项式环 $\mathbb{F}_q[T]$ 上的一致孪生素数与哥德巴赫猜想}
+
+\author[Changlong Du]{Changlong Du}
+\address{Independent Researcher \textup{(ORCID: \texttt{0000-0002-2506-2270})}}
+\email{duchanglong666@gmail.com}
+
+\subjclass[2020]{11T55, 11N36, 11P32, 11L05, 11T06}
+\keywords{孪生素数，二元 Goldbach 问题，函数域，特征 $2$，光滑领圈，Kloosterman 和，Hayes 特征}
+
+\begin{document}
+\hypersetup{pdftitle={特征二多项式环 F_q[T] 上的一致孪生素数与哥德巴赫猜想}}
+\ifdefined\XeTeXrevision\special{pdf:docinfo << /Producer () >>}\fi
+\raggedbottom
+
+\begin{abstract}
+设 $q = 2^a \ge 2$ 为固定的偶素数幂。本文同时证明了 $\mathbb{F}_q[T]$ 上的 Hardy--Littlewood 孪生素数渐近公式与强二元 Goldbach 渐近公式。对于孪生素数，渐近公式对所有次数小于 $n$ 的容许非零移位 $h$ 一致成立；对于强二元 Goldbach 问题，该公式计及首一不可约多项式 $P \in \mathcal{P}_n$ 与 $Q \in \mathcal{P}_{n-1}$ 满足 $H = P + Q$ 的表法数，且对所有容许 $n$ 次首一目标 $H \in \mathcal{M}_n$ 一致成立。证明分为两部分。第一部分适用于任意固定素数幂 $q \ge 2$（不论奇偶）：利用 Gevrey-$G^2$ 光滑半边领圈与分层 $L^2$ 估计，仅借助曲线上的 Weil Riemann 猜想与一维 Kloosterman 和界，将两个问题归约至次数不超过 $(\frac{1}{2} - \delta)n$ 的紧带号箱。第二部分在特征 $2$ 下利用维数接近 $n/2$ 的 Frobenius 核纤维匹配上述边界，结合长轴相消、奇次与偶次低对角论证以及四路 Brun 筛完成紧箱估计。
+\end{abstract}
+
+\maketitle
+
+\section{引言}
+\label{sec:intro}
+
+设 $\Fq$ 为 $q = p^a \ge 2$ 元有限域。记 $\M_n$ 为 $\Fq[T]$ 中全体 $n$ 次首一多项式之集，$\mathcal P_n \subset \M_n$ 为其中全体首一不可约多项式之集。对次数小于 $n$ 的非零多项式 $h \in \Fq[T]$，考虑孪生素数计数函数
+\[
+N_n(q; h) \;:=\; \#\bigl\{P \in \mathcal P_n : P + h \in \mathcal P_n\bigr\}.
+\]
+函数域上的 Hardy--Littlewood 孪生素数猜想认为，当 $n \to \infty$ 时，
+\[
+N_n(q; h) \;\sim\; \mathfrak S_q(h)\,\frac{q^n}{n^2}.
+\]
+其中奇异级数由收敛的 Euler 乘积定义：
+\begin{equation}
+\label{eq:sing-series-def}
+\mathfrak S_q(h) \;:=\; \prod_{P \in \mathcal P} \sigma_h(P), \qquad
+\sigma_h(P) \;:=\;
+\begin{cases}
+\bigl(1 - |P|^{-1}\bigr)^{-1}, & P \mid h, \\
+1 - (|P| - 1)^{-2}, & P \nmid h,
+\end{cases}
+\end{equation}
+乘积遍历 $\Fq[T]$ 中全体首一不可约多项式 $P \in \mathcal P$，并记 $|P| := q^{\deg P}$。当 $q = 2$ 且 $n \ge 2$ 时，每个 $P \in \mathcal P_n$ 均满足 $P(0) = P(1) = 1$；故仅当 $h(0) = h(1) = 0$，即 $T(T + 1) \mid h$ 时，才可能有 $P + h \in \mathcal P_n$。由此定义次数小于 $n$ 的容许非零移位之集：
+\begin{equation}
+\label{eq:admissible-shifts}
+\mathcal J_n(q) \;:=\;
+\begin{cases}
+\bigl\{h \in \mathbb F_2[T] \setminus \{0\} : \deg h < n,\; T(T+1) \mid h\bigr\}, & q = 2, \\
+\bigl\{h \in \Fq[T] \setminus \{0\} : \deg h < n\bigr\}, & q \ge 3.
+\end{cases}
+\end{equation}
+容许移位 $h \in \mathcal J_n(q)$ 不必首一，也不必无平方因子。当 $q \ge 3$ 时，$\mathcal J_n(q)$ 既包含全体非零常数 $h \in \Fq^\times$，也包含最高次移位 $\deg h = n - 1$。
+
+在固定 $q$ 而令次数 $n \to \infty$ 的情形，Sawin 与 Shusterman~\cite{SawinShusterman2022} 结合同余类中的 M\"obius 相消、$\ell$-进上同调与单值群方法，在奇素数幂满足 $q > p^2 e^2$ 的条件下对固定移位证明了 $\Fq[T]$ 上的 Chowla 猜想与孪生素数猜想。随后 Sawin~\cite{Sawin2024} 在奇特征下对充分大的 $q$ 建立了无平方因子同余类上因式分解函数之和的平方根相消。在特征 $2$ 下，奇特征的单值群输入不能直接套用；Conn~\cite{Conn2026} 对固定的偶素数幂 $q \ge 2^{19}$ 证明了孪生素数猜想与 Chowla 猜想。对于小偶素数幂直至 $q = 2$，文~\cite{WDS2026, CappuChiraPartI} 证明了 M\"obius 函数与 Liouville 函数的 Chowla 猜想；后续工作进一步得到了可变移位 Chowla 相关和的指数型上界~\cite{Du2026A, DuPartIII}，以及素数固定移位直至 $1/3$ 范围的双线性估计~\cite{Du2026B}。在 $\Fq[T]$ 的二元 Goldbach 问题方面，Pollack~\cite{Pollack2011} 给出了不可表目标的例外集上界，而对固定的小 $q$ 下每个容许目标 $h$ 逐个成立的渐近公式尚未建立。
+
+本文的第一项主定理对每个固定偶素数幂 $q = 2^a \ge 2$（包括 $\mathbb F_2[T]$）证明了孪生素数渐近公式，且关于全部 $h \in \mathcal J_n(q)$ 一致成立。
+
+\begin{theorem}[特征 $2$ 下的一致孪生素数与等次 Goldbach 渐近公式]
+\label{thm:main}
+对每个固定偶素数幂 $q = 2^a \ge 2$，有
+\[
+\lim_{n \to \infty}\; \sup_{h \in \mathcal J_n(q)} \left|\frac{n^2\, N_n(q; h)}{q^n\,\mathfrak S_q(h)} - 1\right| \;=\; 0.
+\]
+特别地，因特征 $2$ 下 $P + Q = h$ 等价于 $Q = P + h$，满足 $P + Q = h$ 的有序对 $(P, Q) \in \mathcal P_n^2$ 的个数恰为 $N_n(q; h)$，并对所有 $h \in \mathcal J_n(q)$ 满足同一渐近公式。
+\end{theorem}
+
+定理~\ref{thm:main} 中的等次 Goldbach 表法依赖于 $P$ 与 $Q$ 的首项 $T^n$ 相互抵消。相比之下，$\Fq[T]$ 上的强二元 Goldbach 问题要求将 $n$ 次首一目标 $H \in \M_n$ 表为 $H = P + Q$，其中 $\deg P = n$ 且 $\deg Q < n$，特别地考虑计数函数
+\[
+G_n(q; H) \;:=\; \#\bigl\{(P, Q) \in \mathcal P_n \times \mathcal P_{n-1} : P + Q = H\bigr\}.
+\]
+当 $q = 2$ 且 $n \ge 3$ 时，每个 $P \in \mathcal P_n$ 与 $Q \in \mathcal P_{n-1}$ 均满足 $P(0) = P(1) = Q(0) = Q(1) = 1$，从而迫使 $T(T + 1) \mid H$；当 $q \ge 3$ 时则无任何局部障碍。由此定义 $n$ 次容许首一目标之集：
+\begin{equation}
+\label{eq:admissible-gb}
+\mathcal H_n(q) \;:=\;
+\begin{cases}
+\bigl\{H \in \M_n : T(T+1) \mid H\bigr\}, & q = 2, \\
+\M_n, & q \ge 3.
+\end{cases}
+\end{equation}
+本文的第二项主定理对每个固定特征 $2$ 有限域建立了统一形式的强二元 Goldbach 渐近公式，其奇异级数仍为~\eqref{eq:sing-series-def} 中的 $\mathfrak S_q(H)$。
+
+\begin{theorem}[特征 $2$ 下的一致强二元 Goldbach 渐近公式]
+\label{thm:strong-gb}
+对每个固定偶素数幂 $q = 2^a \ge 2$，有
+\[
+\lim_{n \to \infty}\; \sup_{H \in \mathcal H_n(q)} \left|\frac{n(n - 1)\, G_n(q; H)}{q^{n-1}\,\mathfrak S_q(H)} - 1\right| \;=\; 0.
+\]
+\end{theorem}
+
+下文先通过合并适用范围不同的两项结果完整证明定理~\ref{thm:main}，随后在第~\ref{sec:strong-goldbach}~节将方法推广以证明定理~\ref{thm:strong-gb}。第一项适用于任意固定素数幂 $q \ge 2$（不论奇偶），仅使用经典的有限模解析工具：曲线上的 Weil Riemann 猜想~\cite{Weil1948Curves} 与一维 Kloosterman 和估计~\cite{Weil1948, Deligne1977}。为陈述该定理，记 $\E_{F \in \M_n}[\cdot] := q^{-n} \sum_{F \in \M_n} (\cdot)$ 为 $\M_n$ 上的归一化均值，$J_h(F) := \mathbf{1}_{\gcd(F, h) = 1}$ 为互素示性函数。对每个固定的 $\delta \in (0, 5 \cdot 10^{-5})$，令 $w_{\mathrm{lo}}^{\mathrm{sm}}$ 为第~\ref{sec:smooth-collar}~节中定义的支集在 $[0, \frac{1}{2} - \delta]$ 上的 Gevrey-$G^2$ 光滑截断权，并相应定义反射 M\"obius 除数和
+\[
+\Gamma_{\mathrm{lo}}^{\mathrm{sm}}(F) \;:=\; \sum_{E \mid F} w_{\mathrm{lo}}^{\mathrm{sm}}\!\left(\frac{\deg E}{n}\right)\mu(F/E)
+\]
+以及紧带号箱
+\[
+K_h(w_{\mathrm{lo}}^{\mathrm{sm}}) \;:=\; \E_{F \in \M_n}\!\Bigl[J_h(F)\,\Gamma_{\mathrm{lo}}^{\mathrm{sm}}(F)\,\Gamma_{\mathrm{lo}}^{\mathrm{sm}}(F + h)\Bigr].
+\]
+第一项主要结果在任意特征下将孪生素数渐近公式归约至 $K_h(w_{\mathrm{lo}}^{\mathrm{sm}})$ 的估计。
+
+\begin{theorem}[特征无关的光滑领圈归约]
+\label{thm:smooth-collar}
+设 $q \ge 2$ 为任意固定素数幂（不论奇偶）。存在仅依赖于 $q$ 的常数 $C_0(q) > 0$，使得对每个固定的 $\delta \in (0, 5 \cdot 10^{-5})$，有
+\begin{align*}
+\limsup_{n \to \infty}\; \sup_{h \in \mathcal J_n(q)}
+\left|\frac{n^2\, N_n(q; h)}{q^n\,\mathfrak S_q(h)} - 1\right|
+\;\le\;& C_0(q)\,\Bigl(\delta^{\frac{3}{2}-\sqrt{2}}\log(1/\delta) + e^{-0.03/\delta}\Bigr) \\
+&+ \limsup_{n \to \infty}\; \sup_{h \in \mathcal J_n(q)} \frac{n^2\,\bigl|K_h(w_{\mathrm{lo}}^{\mathrm{sm}})\bigr|}{\mathfrak S_q(h)}.
+\end{align*}
+特别地，若对每个固定的 $\delta \in (0, 5 \cdot 10^{-5})$ 均有
+\begin{equation}
+\label{eq:compact-box}
+\lim_{n \to \infty}\; \sup_{h \in \mathcal J_n(q)} \frac{n^2\,\bigl|K_h(w_{\mathrm{lo}}^{\mathrm{sm}})\bigr|}{\mathfrak S_q(h)} \;=\; 0,
+\end{equation}
+则
+\[
+\lim_{n \to \infty}\; \sup_{h \in \mathcal J_n(q)} \left|\frac{n^2\, N_n(q; h)}{q^n\,\mathfrak S_q(h)} - 1\right| \;=\; 0.
+\]
+\end{theorem}
+
+定理~\ref{thm:smooth-collar} 将奇偶性障碍隔离到紧带号箱~\eqref{eq:compact-box} 内部，使得两侧的反射除数和均远离次数 $n/2$。第二项主要结果在所有偶特征下证明了~\eqref{eq:compact-box}，给出相对主项的定量相对误差 $O_{q,\delta}((\log n)^{32}/n)$。
+
+\begin{theorem}[特征 $2$ 紧箱闭合]
+\label{thm:char2-box}
+对每个固定偶素数幂 $q = 2^a \ge 2$、每个固定的 $\delta \in (0, 5 \cdot 10^{-5})$ 以及所有 $n \ge 3$，有
+\[
+\sup_{h \in \mathcal J_n(q)} \bigl|K_h(w_{\mathrm{lo}}^{\mathrm{sm}})\bigr| \;\ll_{q,\delta}\; \frac{(\log n)^{32}}{n^3}.
+\]
+特别地，\eqref{eq:compact-box} 对每个偶素数幂 $q = 2^a \ge 2$ 均成立。
+\end{theorem}
+
+结合定理~\ref{thm:smooth-collar} 与定理~\ref{thm:char2-box}，再令 $\delta \downarrow 0$，即得定理~\ref{thm:main}。在定理~\ref{thm:main} 与定理~\ref{thm:strong-gb} 中取误差容限 $\varepsilon = \frac{1}{2}$，便得到对全部容许移位与全部容许首一目标统一有效的次数阈值。
+
+\begin{corollary}[一致存在性阈值]
+\label{cor:moving-goldbach}
+对每个固定偶素数幂 $q = 2^a \ge 2$，存在仅依赖于 $q$ 的阈值 $n_*(q)$，使得对所有 $n \ge n_*(q)$：
+\begin{enumerate}
+\item 每个 $h \in \mathcal J_n(q)$ 均满足 $N_n(q; h) \ge \frac{1}{2}\,\mathfrak S_q(h)\,q^n / n^2 > 0$，故存在 $P, Q \in \mathcal P_n$ 使得 $h = P + Q$；
+\item 每个 $H \in \mathcal H_n(q)$ 均满足 $G_n(q; H) \ge \frac{1}{2}\,\mathfrak S_q(H)\,q^{n-1} / (n(n-1)) > 0$，故存在 $P \in \mathcal P_n$ 与 $Q \in \mathcal P_{n-1}$ 使得 $H = P + Q$。
+\end{enumerate}
+特别地，当 $q = 2$ 时，每个次数至少为 $n_*(2)$ 且能被 $T(T + 1)$ 整除的多项式 $H \in \mathbb F_2[T]$ 均可表为两个不可约多项式 $P, Q \in \mathbb F_2[T]$ 之和，且满足 $\deg P = \deg H$ 与 $\deg Q < \deg H$。
+\end{corollary}
+
+\begin{remark}[与已有结果的比较、有效性与假设]
+\label{rem:comparison-effectivity}
+对于充分大的固定 $q$，Sawin--Shusterman~\cite{SawinShusterman2022} 与 Conn~\cite{Conn2026} 均得到了关于 $n$ 的定量误差阶及关于 $q$ 的幂次节省。相比之下，定理~\ref{thm:main} 与定理~\ref{thm:strong-gb} 目前的陈述是定性的：虽然第~\ref{sec:prelim}--\ref{sec:stratified-l2}~节与第~\ref{sec:strong-goldbach}~节中的每个隐常数原则上均可有效计算，但本文未对 $\delta = \delta(n) \downarrow 0$ 作优化，也未追踪 $n_*(q)$ 对 $q$ 的显式依赖。不过对每个固定的 $\delta$，紧箱估计中的相对误差 $O_{q,\delta}((\log n)^{32}/n)$ 是定量的，且关于全部 $h \in \mathcal J_n(q)$ 与 $H \in \mathcal H_n(q)$ 一致成立。同时，对特征 $2$ 的限制仅出现在紧箱闭合一步，而定理~\ref{thm:smooth-collar} 及其不等次对应结论（命题~\ref{prop:gb-collar}）对每个固定奇素数幂 $q = 3, 5, 7, \dots$ 同样成立。最后，当 $q = 2$ 且 $n \ge 3$ 时，$\mathbb F_2$ 上每个次数至少为 $2$ 的不可约多项式 $P$ 均满足 $P(0) = P(1) = 1$，从而迫使 $(P + Q)(0) = (P + Q)(1) = 0$，故 $\mathcal J_n(2)$ 中的条件 $T(T+1) \mid h$ 与 $\mathcal H_n(2)$ 中的条件 $T(T+1) \mid H$ 均是必要的。
+\end{remark}
+
+\subsection{证明概要}
+\label{subsec:overview}
+
+证明从 $\M_n$ 上的反射 von Mangoldt 恒等式出发。记 $L(F) := \Lambda(F)/n$ 与 $w(t) := (\frac{1}{2} - t)\mathbf{1}_{t \le 1/2}$，则每个首一多项式 $F \in \M_n$（无论是否无平方因子）均满足
+\[
+L(F) \;=\; M_w(F) - \Gamma_w(F).
+\]
+其中 $M_w$ 对次数不超过 $n/2$ 的除子 $D \mid F$ 求和 $\mu(D) w(\deg D/n)$，而 $\Gamma_w$ 对次数不超过 $n/2$ 的除子 $E \mid F$ 求和反射 M\"obius 权 $\mu(F/E) w(\deg E/n)$。直接计算 $\E[J_h(F) L(F) L(F+h)]$ 会遇到两重不同的障碍，下文分别处理。
+
+第一重障碍来自半边边界。为使紧带号箱 $\Gamma_{\mathrm{lo}} \times \Gamma_{\mathrm{lo}}$ 远离次数 $n/2$，最自然的做法是在 $(\frac{1}{2} - \delta)n$ 处对 $w$ 作硬截断，余下支集位于 $n/2$ 附近 $\delta n$ 宽度内的狭窄半边领圈 $H_\delta$。然而硬截断会在次数 $(\frac{1}{2} - \delta)n$ 处产生高度为 $\delta$ 的跳跃间断。如注~\ref{rem:sharp-vs-smooth} 所示，这一跳跃迫使无移位二阶矩 $\E[(H_\delta^{\mathrm{sharp}})^2]$ 停留在 $\delta^2$ 量级，失去 $1/n$ 衰减。若改用绝对值估计领圈交叉项 $\E[J_h |H_\delta^{\mathrm{sharp}}(F)|\,|\Gamma_g(F+h)|]$，便会损失因子 $n$ 并发散。
+
+为消除这一跳跃，本文用支集在 $[\frac{1}{2} - 2\delta, \frac{1}{2} + 2\delta]$ 上的 Gevrey-$G^2$ 光滑隆起函数 $h_\delta(t) = \delta\psi((t - \frac{1}{2})/\delta)$ 取代硬截断（参见~\cite{Rodino1993}）。这一光滑化保持反射恒等式，使互补权 $w_{\mathrm{lo}}^{\mathrm{sm}}$ 单调递减（$\Delta w_{\mathrm{lo}}^{\mathrm{sm}} \ge 0$）且在 $[\frac{1}{2} - \delta, \infty)$ 上恒为零。对于外层通道，利用 $|z|, |v| \le q^{1/4}$ 上的一致 Euler 分解、Dirichlet $L$-函数的 Weil Riemann 猜想~\cite{Weil1948Curves} 以及角区 $[0.499 n, 0.501 n]^2$ 上的倒数能量估计加以计算。角区估计结合了 Heath-Brown 恒等式~\cite[第~13.4~节]{IwaniecKowalski2004}、一维 Kloosterman 和与四阶矩倒数能量计数。由此可将领圈项归约至 $\E[J_h(F) |H_\delta^{\mathrm{sm}}(F)|\,|\Gamma_g(F+h)|]$，其中 $g$ 为不依赖于 $\delta$、$h$ 与 $n$ 的固定光滑拼接权。
+
+接着在光滑阈值 $y = \delta n$ 处分解 $F = U_{\mathrm{sm}} U_{\mathrm{rg}}$。在光滑主导情形（$\deg U_{\mathrm{sm}} > 0.40 n$），利用 Rankin 技巧与合并二进 Bonferroni 筛即得上界 $O_q(e^{-0.03/\delta} \mathfrak S_q(h)/n^2)$。在粗糙主导情形（$\deg U_{\mathrm{rg}} \ge 0.60 n$），$H_\delta^{\mathrm{sm}}(F)$ 仅依赖于 $U_{\mathrm{sm}}$ 以及 $U_{\mathrm{rg}}$ 中各大素因子的次数数组，因而可借助有限模的 Weil Riemann 猜想将 $|\Gamma_g(F+h)|$ 解耦。随后通过一条代数线性因子恒等式，从 $h_\delta$ 的迭代差分中提取出因子 $1/n$ 而不损失组合阶乘。将该恒等式与离散 Parseval 公式及余弦核上界结合，便得到定理~\ref{thm:smooth-collar} 中的衰减项 $\delta^{\frac{3}{2} - \sqrt{2}}\log(1/\delta)$。指数 $\frac{3}{2} - \sqrt{2} \approx 0.08579$ 略低于 Ford 的除数集中指数 $\delta_{\mathrm{Ford}} \approx 0.08607$~\cite{Ford2008}，且整套论证在所有特征下均成立。
+
+第二重障碍位于次数范围 $0 \le d, e \le (\frac{1}{2} - \delta)n$ 的紧带号箱 $K_h(w_{\mathrm{lo}}^{\mathrm{sm}})$ 中，线性筛在此处触及奇偶性壁垒。特征 $2$ 通过 Frobenius 核纤维分解介入此处。对 $r$ 次不可约轴多项式 $\pi$，固定半导数 $U_\pi = \partial_1(\pi X_0) = \sqrt{(\pi X_0)'}$ 会将 $n_0$ 次变量 $X_0$ 划分为维数 $m \approx n_0/2$ 的仿射纤维 $X_0 = X_* + \pi x^2$。因为 $p = 2$，这一纤维维数恰好匹配紧箱的半次边界 $(\frac{1}{2} - \delta)n$，并保留线性余量 $m \ge \frac{5}{6}\delta n - O(1)$。在奇特征 $p \ge 3$ 下，相应的纤维 $X_0 + \pi x^p$ 维数降至接近 $n_0/p \le n_0/3$，远在次数 $n/2$ 之前即退化（见注~\ref{rem:char-barrier}）。
+
+取小例子 $q = 2$、$n = 4$、$h = T(T+1) = T^2 + T$ 可直观看出这一代数机制。$4$ 次首一不可约多项式共有 $3$ 个：$P_1 = T^4 + T + 1$、$P_2 = T^4 + T^3 + 1$ 与 $P_3 = T^4 + T^3 + T^2 + T + 1$。加 $h$ 将 $P_1$ 映为 $(T^2 + T + 1)^2$ 并对换 $P_2$ 与 $P_3$，故 $N_4(2; T^2 + T) = 2$。将 $P_2$ 乘以轴素多项式 $\pi = T$ 得奇次多项式
+\[
+T P_2 \;=\; T^5 + T^4 + T \;=\; (T^2)^2 + T(T^2 + 1)^2,
+\]
+其导子 $C = \partial_1(T P_2) = T^2 + 1$ 沿整条二次纤维 $P_2 \mapsto P_2 + T x^2$ 保持不变。
+
+对于 $\mathbb F_{2^a}[T]$ 上的一般次数 $n$，在每条 $\pi$-纤维上固定导子 $C$ 后，奇行 Stickelberger--Pellet--Berlekamp 分解~\cite{Pellet1878, Stickelberger1897, Swan1962, Berlekamp1976, WDS2026} 随即生效：在冻结同余类上，$\mu(G^2 + T C^2)$ 分解为遍历 $C$ 的单素因子 $P \parallel C$ 的三次加性特征相位之积。由于定理~\ref{thm:smooth-collar} 消除了硬截断的边界奇性，长轴估计只需固定多项式节省 $n^{-5}$，无须任意高次幂。对此，本文以导子 $C$ 的素因子为权对轴素多项式 $\pi$ 作平均，借由 Hayes 射线类特征界~\cite{Hayes1965, Rhin1972} 支撑的联合 Bessel 不等式控制方差，利用迭代子群 Cauchy--Schwarz 差分消去非目标素因子，再将余下素因子贡献作为完全三次特征和界定为至多 $2 |P|^{-1/2}$。这清除了所有满足 $|d - e| > 6(\lceil \log_2 n \rceil)^4$ 的非对角格点。进一步，同时作用于两个余因子的同步轴处理低对角区域 $0 \le d, e \le 0.11 n$。最后，四路偶阶 Brun 筛将剩余的细缝区域 $0.1 n \le d, e \le (\frac{1}{2} - \delta)n$、$|d - e| \le 6(\lceil \log_2 n \rceil)^4$ 跨越次数间隙送入长轴估计，留下量为 $O_{q,\delta}((\log n)^{28}/n^4)$ 的非负筛余项，从而建立定理~\ref{thm:char2-box}。
+
+为在第~\ref{sec:strong-goldbach}~节证明定理~\ref{thm:strong-gb}，我们将 $Q \in \M_{n-1}$ 与 $P = H - Q$ 参数化为 $\M_n$ 中固定次高次系数的深度 $1$ 短区间。由于次高次系数在首一多项式乘法下具有可加性，这一约束展开为 $q$ 个完全乘性的深度 $1$ Hayes 迹特征，从而在所有特征下保持光滑领圈归约且给出同一奇异级数 $\mathfrak S_q(H)$。在特征 $2$ 紧箱中，次数 $n - 1$ 与 $n$ 打破了对称性：反向长轴在固定无平方因子除子剩余类的同时还须锁定其次高次系数，而低对角区域则将奇次多项式与偶次多项式配对，借由偶次 Berlekamp 分解与迹过滤轴素多项式集加以解决。
+
+两项主定理（定理~\ref{thm:main} 与定理~\ref{thm:strong-gb}，连同定理~\ref{thm:smooth-collar}、定理~\ref{thm:char2-box} 与推论~\ref{cor:moving-goldbach}）的完整证明均已在 Lean~4.36 中仅依赖三条标准公理完成端到端形式化验证；第~\ref{sec:fv-disclosure}~节记录确切的验证范围、有限计算检验与工具披露。
+
+全文其余部分安排如下。第~\ref{sec:prelim}~节对每个素数幂 $q \ge 2$ 建立一致 Euler 分解、相对奇异级数界与倒数能量角区估计。第~\ref{sec:smooth-collar}~节与第~\ref{sec:stratified-l2}~节构造 Gevrey-$G^2$ 光滑领圈、计算外层通道并证明定理~\ref{thm:smooth-collar}。第~\ref{sec:char2-long-axis}、\ref{sec:low-diagonal} 与~\ref{sec:thin-seam}~节分别证明特征 $2$ 下的长轴、低对角与细缝估计，第~\ref{sec:proof-main}~节将其汇编以证明定理~\ref{thm:char2-box} 与定理~\ref{thm:main}。第~\ref{sec:strong-goldbach}~节发展深度 $1$ 短区间光滑领圈、双向长轴、偶次分解与异奇偶低对角估计，从而证明定理~\ref{thm:strong-gb}。最后，第~\ref{sec:fv-disclosure}~节汇总 Lean~4.36 形式化、计算检验与工具披露。
+
+
+\section{预备知识、一致 Euler 级数与倒数能量角区}
+\label{sec:prelim}
+
+本节中 $q = p^a \ge 2$ 始终为固定素数幂（不论奇偶）。所有隐常数均可依赖于 $q$，但绝不依赖于 $n$ 或 $h \in \mathcal J_n(q)$。必要时放大隐常数，下文中不妨设 $n$ 关于 $q$ 充分大。
+
+\subsection{记号、von Mangoldt 反射恒等式与 Dirichlet 同余类}
+\label{subsec:notation}
+
+记 $\Fq[T]^+$ 为 $\Fq[T]$ 中全体首一多项式之集。对每个整数 $k \ge 0$，记 $\M_k \subset \Fq[T]^+$ 为 $k$ 次首一多项式集，$\mathcal P_k \subset \M_k$ 为 $k$ 次首一不可约多项式集，$\pi_q(k) := |\mathcal P_k|$，并令 $V_k := \{P \in \Fq[T] : \deg P < k\}$（约定 $\deg 0 = -\infty$ 且 $|0| = 0$）。对任意非零多项式 $F \in \Fq[T]$，记 $|F| := q^{\deg F}$ 为其范数，$\operatorname{lc}(F) \in \Fq^\times$ 为其首项系数，$\operatorname{rad}(F) \in \Fq[T]^+$ 为其首一根式（对 $c \in \Fq^\times$ 令 $\operatorname{rad}(c) = 1$）。同时记 $\tau(F)$ 为 $F$ 的首一除子个数，$\omega(F)$ 为 $F$ 的互异首一不可约因子个数，$\phi(F) := |(\Fq[T]/(F))^\times|$ 为 Euler 函数。撇号 $F'$ 专用于 $F$ 关于 $T$ 的形式导数；移位后的多项式一律记作 $F + h$ 或 $G := F + h$。
+
+在 $\Fq[T]^+$ 上，记 $\mu$ 为多项式 M\"obius 函数，$\Lambda$ 为多项式 von Mangoldt 函数：对 $P \in \mathcal P$ 与 $k \ge 1$ 令 $\Lambda(P^k) := \deg P$，其余情形令 $\Lambda(F) := 0$。对 $F \in \M_n$（$n \ge 1$），设 $L(F) := \Lambda(F)/n$。对整数 $d, e \ge 0$，定义
+\[
+M_d(F) \;:=\; \sum_{\substack{D \mid F \\ \deg D = d}} \mu(D), \qquad
+\Gamma_e(F) \;:=\; \sum_{\substack{E \mid F \\ \deg E = e}} \mu(F/E) \;=\; M_{n - e}(F),
+\]
+其中除子一律遍历 $\Fq[T]^+$。对任意实值权函数 $v : [0, 1] \to \mathbb{R}$，类似令
+\[
+M_v(F) \;:=\; \sum_{D \mid F} v\!\left(\frac{\deg D}{n}\right)\mu(D), \qquad
+\Gamma_v(F) \;:=\; \sum_{E \mid F} v\!\left(\frac{\deg E}{n}\right)\mu(F/E).
+\]
+特别地，对线性权 $w(t) := (\frac{1}{2} - t)\mathbf{1}_{t \le 1/2}$，对所有 $t \in [0, 1]$ 均有 $\frac{1}{2} - t = w(t) - w(1 - t)$。因为当 $n \ge 1$ 时 $\sum_{D \mid F} \mu(D) = 0$，且对 $\sum_{D \mid F} \Lambda(D) = \deg F$ 施以 M\"obius 反演得 $\sum_{D \mid F} \mu(D)\deg D = -\Lambda(F)$，将上述等式乘以 $\mu(D)$ 并对 $D \mid F$ 求和，在第二项中作代换 $E = F/D$，即得
+\begin{equation}
+\label{eq:mangoldt-reflection}
+L(F) \;=\; \sum_{D \mid F} \left(\frac{1}{2} - \frac{\deg D}{n}\right)\mu(D) \;=\; M_w(F) - \Gamma_w(F) \qquad (F \in \M_n).
+\end{equation}
+式~\eqref{eq:mangoldt-reflection} 对每个 $F \in \M_n$ 均成立，无论 $F$ 是否无平方因子。
+
+下面记录 $\Fq[T]$ 上的两个常规除数估计。对任意次数为 $O(n)$ 的非零多项式 $F \in \Fq[T]$，将其不可约因子按次数 $\frac{1}{2}\log_q n$ 截开。次数不超过 $\frac{1}{2}\log_q n$ 的互异素因子至多有 $O_q(n^{1/2})$ 个（每个重数不超过 $O(n)$），其余素因子计重数至多有 $O_q(n / \log n)$ 个。故对所有次数为 $O(n)$ 的非零多项式 $F$，均有
+\begin{equation}
+\label{eq:tau-pointwise}
+\tau(F) \;\le\; q^{O_q(n / \log n)} \;=\; q^{o_q(n)}.
+\end{equation}
+类似地，将 $\tau(F)^4$ 与 $16$ 重除数函数比较，立得 $\E_{F \in \M_n}[\tau(F)^4] \ll_q n^{15}$。
+
+由素多项式定理~\cite[定理~2.2]{Rosen2002}，对所有 $k \ge 1$ 有 $\pi_q(k) = q^k/k + O(q^{k/2}/k)$ 且 $\pi_q(k) \le q^k/k$。为第~\ref{sec:smooth-collar}~节外层通道 $2$ 的计算起见，以下利用曲线上的 Weil Riemann 猜想~\cite{Weil1948Curves}（参见~\cite{Rhin1972} 及~\cite[(3.5)--(3.8)]{Gorodetsky2020}）给出带互素示性函数 $J_h(F)$ 的 $L(F + h)$ 逐模分布估计。
+
+\begin{lemma}[带互素示性函数的同余类 von Mangoldt 估计]
+\label{lem:weil-ap}
+固定素数幂 $q \ge 2$。对任意 $n \ge 3$、$h \in \mathcal J_n(q)$ 及任意满足 $\gcd(D, h) = 1$ 且 $0 \le d < n$ 的首一多项式 $D \in \M_d$，有
+\[
+\E_{F \in \M_n}\!\bigl[J_h(F)\,\mathbf{1}_{D \mid F}\, L(F + h)\bigr]
+\;=\; \frac{1}{n\,\phi(D)} + O_q\!\left(\frac{d + 1}{n}\,q^{-n/2} + q^{-n}\right).
+\]
+\end{lemma}
+
+\begin{proof}
+因为 $\deg h < n$，映射 $G = F + h$ 是 $\M_n$ 上的双射，将 $D \mid F$ 映为 $G \equiv h \pmod D$，并将 $J_h(F)$ 映为 $\mathbf{1}_{\gcd(G, h) = 1}$。当 $L(G) \ne 0$ 时，$G = P^k$（$P \in \mathcal P$，$k \ge 1$），故仅当 $P \mid h$ 时才有 $\gcd(G, h) > 1$。因 $n$ 固定，每个素因子 $P \mid h$ 至多产生 $1$ 个素数幂 $P^k \in \M_n$，对 $\Lambda(G)$ 贡献 $\deg P$。因此去掉 $J_h$ 对 $\sum_{G \in \M_n,\, G \equiv h \pmod D} \Lambda(G)$ 的改变量至多为 $\sum_{P \mid h} \deg P \le \deg h < n$，除以 $n q^n$ 后误差至多为 $q^{-n}$。
+
+当 $d = 0$ 时，恒等式 $\sum_{G \in \M_n} \Lambda(G) = q^n$（见~\cite[命题~2.1]{Rosen2002}）直接给出结论。当 $d \ge 1$ 时，由 $\gcd(D, h) = 1$ 及模 $D$ Dirichlet 特征的正交性，得
+\[
+\sum_{\substack{G \in \M_n \\ G \equiv h \pmod D}} \Lambda(G)
+\;=\; \frac{1}{\phi(D)} \sum_{\chi \bmod D} \overline{\chi(h)} \sum_{G \in \M_n} \chi(G)\,\Lambda(G).
+\]
+主特征 $\chi_0 \bmod D$ 仅漏去满足 $P \mid D$ 的素数幂 $P^k \in \M_n$，其 $\Lambda$ 权和至多为 $d$，贡献 $q^n - O(d)$。对每个非主特征 $\chi \bmod D$，由曲线上的 Weil Riemann 猜想~\cite{Weil1948Curves}（参见~\cite[(3.5)--(3.8)]{Gorodetsky2020}）知
+\[
+\left|\sum_{G \in \M_n} \chi(G)\,\Lambda(G)\right| \;\le\; (d - 1)\, q^{n/2} + 1.
+\]
+对全体 $\phi(D) - 1$ 个非主特征求和并除以 $n q^n$，即得所求估计。
+\end{proof}
+
+\subsection{一致 Euler 因子分解与相对奇异级数}
+\label{subsec:uniform-euler}
+
+给定 $h \in \mathcal J_n(q)$，令 $H := \operatorname{rad}(h) \in \Fq[T]^+$（当 $h \in \Fq^\times$ 时取 $H = 1$），并定义形式幂级数 $A_h(z, v)$ 与 $B_h(z)$：
+\begin{align}
+\label{eq:Ah-def}
+(1 - z)(1 - v)\, A_h(z, v) &\;:=\; \prod_{P \mid H}\!\left(1 - \frac{1}{|P|}\right) \prod_{P \nmid H}\!\left(1 - \frac{z^{\deg P} + v^{\deg P}}{|P|}\right), \\
+\label{eq:Bh-def}
+(1 - z)\, B_h(z) &\;:=\; \prod_{P \nmid H}\!\left(1 - \frac{z^{\deg P}}{|P| - 1}\right).
+\end{align}
+第~\ref{sec:smooth-collar}~节将把引理~\ref{lem:weil-ap} 与 $A_h$、$B_h$ 结合以计算外层通道。由于 $H$ 的次数可高达 $n - 1$ 且可含任意多个小素因子，我们需要不依赖于 $h$ 的 $A_h$ 与 $B_h$ 解析上界，以及 $\sigma_h(P)$ 部分乘积与 $\mathfrak S_q(h)$ 的比较界。
+
+\begin{proposition}[一致 Euler 界与相对奇异级数]
+\label{prop:uniform-euler}
+固定素数幂 $q \ge 2$，并令
+\[
+c_q \;:=\; \prod_{\substack{P \in \mathcal P \\ |P| > 2}} \left(1 - \frac{1}{(|P| - 1)^2}\right) \;>\; 0.
+\]
+对任意 $n \ge 3$ 与 $h \in \mathcal J_n(q)$，下列结论均成立，其中隐常数仅依赖于 $q$：
+\begin{enumerate}
+\item 级数 $A_h(z, v)$ 与 $B_h(z)$ 全纯延拓至闭多圆盘 $|z|, |v| \le q^{1/4}$，且满足
+\[
+\sup_{|z|, |v| \le q^{1/4}} \bigl|A_h(z, v)\bigr| \;\le\; \exp\!\bigl(O_q(n^{1/4})\bigr), \qquad
+\sup_{|z| \le q^{1/4}} \bigl|B_h(z)\bigr| \;\le\; \exp\!\bigl(O_q(n^{1/4})\bigr).
+\]
+从而对所有非负整数 $i, j, d \ge 0$，有
+\[
+\bigl|[z^i v^j] A_h(z, v)\bigr| \;\ll_q\; q^{-(i + j)/4 + O_q(n^{1/4})}, \qquad
+\bigl|[z^d] B_h(z)\bigr| \;\ll_q\; q^{-d/4 + O_q(n^{1/4})}.
+\]
+\item 有 $A_h(1, 1) = B_h(1) = \mathfrak S_q(h)$，且形式系数满足
+\begin{align*}
+[z^i v^j]\bigl((1 - z)(1 - v) A_h(z, v)\bigr) &\;=\; \frac{\phi(H)}{|H|}\cdot q^{-i-j} \sum_{\substack{D \in \M_i,\; E \in \M_j \\ \gcd(DE, h) = \gcd(D, E) = 1}} \mu(D)\,\mu(E), \\
+[z^d]\bigl((1 - z) B_h(z)\bigr) &\;=\; \sum_{\substack{D \in \M_d \\ \gcd(D, h) = 1}} \frac{\mu(D)}{\phi(D)}.
+\end{align*}
+\item 奇异级数满足 $c_q \le \mathfrak S_q(h) \ll_q 1 + \log n$，且 $\mathfrak S_2(h) \ge 20/9$、$\mathfrak S_3(h) > 1/3$，以及当 $q \ge 4$ 时 $\mathfrak S_q(h) > 1/2$。此外，对每个有限子集 $I \subset \mathcal P$，有
+\begin{equation}
+\label{eq:rel-sing-series}
+\prod_{P \in I} \sigma_h(P) \;\le\; \frac{\mathfrak S_q(h)}{c_q}.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+利用 $\Fq[T]$ 的 zeta 恒等式：当 $|z| < 1$ 时，
+\[
+(1 - z)^{-1} \;=\; \sum_{k = 0}^{\infty} q^{-k} |\M_k|\, z^k \;=\; \prod_{P \in \mathcal P} \left(1 - \frac{z^{\deg P}}{|P|}\right)^{-1}.
+\]
+将 $(1 - z)^{-1}$ 与 $(1 - v)^{-1}$ 的这一乘积展开代入~\eqref{eq:Ah-def} 与~\eqref{eq:Bh-def}，便把 $A_h$ 与 $B_h$ 表为 Euler 乘积：
+\begin{align*}
+A_h(z, v) &\;=\; \prod_{P \mid H} \frac{1 - |P|^{-1}}{(1 - z^{\deg P}/|P|)(1 - v^{\deg P}/|P|)}
+\prod_{P \nmid H} \left(1 - \frac{(z v)^{\deg P}}{(|P| - z^{\deg P})(|P| - v^{\deg P})}\right), \\
+B_h(z) &\;=\; \prod_{P \mid H} \left(1 - \frac{z^{\deg P}}{|P|}\right)^{-1}
+\prod_{P \nmid H} \left(1 - \frac{z^{\deg P}}{(|P| - 1)(|P| - z^{\deg P})}\right).
+\end{align*}
+令 $R := q^{1/4}$。对每个 $P \in \mathcal P$ 及 $|z|, |v| \le R$，有
+\[
+\frac{|z|^{\deg P}}{|P|} \;\le\; \left(\frac{R}{q}\right)^{\deg P} \;=\; q^{-3\deg P / 4} \;\le\; 2^{-3/4} \;<\; 0.6,
+\]
+故各分母均远离 $0$。在 $P \nmid H$ 的因子中，$A_h$ 的扰动项模长为 $O_q(q^{-3\deg P/2})$，$B_h$ 的扰动项模长为 $O_q(q^{-7\deg P/4})$。因为 $\pi_q(k) \le q^k/k$，两处遍历 $P \nmid H$ 的乘积在 $|z|, |v| \le R$ 上均绝对收敛于模长 $O_q(1)$（不依赖于 $h$）的全纯函数。
+
+对于遍历 $P \mid H$ 的有限乘积，$A_h$ 与 $B_h$ 的每个局部因子模长均不超过 $\exp(O_q((R/q)^{\deg P}))$。为估计 $\sum_{P \mid H} (R/q)^{\deg P}$，在 $D_0 := \lfloor \log_q n \rfloor$ 处截断。次数 $k \le D_0$ 的素因子贡献至多为 $\sum_{k=1}^{D_0} \pi_q(k) (R/q)^k \le \sum_{k=1}^{D_0} R^k/k \ll_q R^{D_0} \le n^{1/4}$；整除 $H$ 且次数大于 $D_0$ 的素因子至多有 $\deg H < n$ 个，每个贡献至多为 $(R/q)^{D_0 + 1} \le n^{-3/4}$。于是
+\[
+\sum_{P \mid H} \left(\frac{R}{q}\right)^{\deg P}
+\;\le\; \sum_{k = 1}^{D_0} \frac{R^k}{k} + n\left(\frac{R}{q}\right)^{D_0 + 1}
+\;\ll_q\; n^{1/4}.
+\]
+从而 $\sup_{|z|, |v| \le R} |A_h(z, v)| \le \exp(O_q(n^{1/4}))$ 且 $\sup_{|z| \le R} |B_h(z)| \le \exp(O_q(n^{1/4}))$。在 $|z| = |v| = q^{1/4}$ 上应用 Cauchy 积分公式即得系数界，证毕第一条结论。
+
+对于第二条结论，在 Euler 乘积中令 $z = v = 1$ 得
+\[
+A_h(1, 1) \;=\; B_h(1) \;=\; \prod_{P \mid H} \left(1 - \frac{1}{|P|}\right)^{-1} \prod_{P \nmid H} \left(1 - \frac{1}{(|P| - 1)^2}\right) \;=\; \mathfrak S_q(h).
+\]
+将~\eqref{eq:Ah-def} 与~\eqref{eq:Bh-def} 按与 $H$ 互素的首一无平方因子多项式 $D, E$ 展开，并代入 $\prod_{P \mid H} (1 - |P|^{-1}) = \phi(H)/|H|$，即得两式系数恒等式。
+
+对于第三条结论，若 $P \in \mathcal P$ 满足 $|P| = 2$（仅在 $q = 2$ 且 $P \in \{T, T+1\}$ 时发生），则由~\eqref{eq:admissible-shifts} 知 $P \mid h$，从而 $\sigma_h(P) = 2 > 1$。对每个 $|P| > 2$ 的 $P \in \mathcal P$，无论是否 $P \mid h$，总有 $\sigma_h(P) \ge 1 - (|P| - 1)^{-2}$。因此对任意有限子集 $I \subset \mathcal P$，
+\[
+\prod_{P \notin I} \sigma_h(P) \;\ge\; \prod_{\substack{P \notin I \\ |P| > 2}} \left(1 - \frac{1}{(|P| - 1)^2}\right) \;\ge\; c_q.
+\]
+将 $\mathfrak S_q(h) = \prod_{P \in I} \sigma_h(P) \prod_{P \notin I} \sigma_h(P)$ 两边除以 $\prod_{P \notin I} \sigma_h(P)$ 得~\eqref{eq:rel-sing-series}，取 $I = \emptyset$ 得 $\mathfrak S_q(h) \ge c_q$。
+
+利用 $\prod (1 - x_P) \ge 1 - \sum x_P$ 与 $\pi_q(k) \le q^k/k$，可逐一验证各 $q \ge 2$ 的数值下界。当 $q = 2$ 时，两个一次素多项式满足 $\sigma_h(T)\sigma_h(T+1) = 4$，且
+\[
+\sum_{|P| > 2} \frac{1}{(|P| - 1)^2} \;\le\; \frac{1}{9} + \frac{2}{49} + \frac{1}{4}\left(\frac{16}{15}\right)^2 \sum_{k \ge 4} 2^{-k} \;<\; \frac{4}{9},
+\]
+故 $\mathfrak S_2(h) \ge 4(1 - \frac{4}{9}) = \frac{20}{9}$。当 $q = 3$ 时，三个一次素多项式贡献 $(1 - \frac{1}{4})^3 = \frac{27}{64}$，而
+\[
+\sum_{k \ge 2} \frac{3^k / k}{(3^k - 1)^2} \;\le\; \frac{1}{2}\left(\frac{9}{8}\right)^2 \sum_{k \ge 2} 3^{-k} \;=\; \frac{27}{256} \;<\; \frac{1}{9},
+\]
+从而 $c_3 > \frac{27}{64} \cdot \frac{8}{9} = \frac{3}{8} > \frac{1}{3}$。当 $q \ge 4$ 时，
+\[
+\sum_{P \in \mathcal P} \frac{1}{(|P| - 1)^2} \;\le\; \frac{q}{(q - 1)^2} + \frac{1}{2 q(q - 1)(1 - q^{-2})^2}.
+\]
+右端关于 $q$ 递减，在 $q = 4$ 处取值为 $0.4918\ldots < \frac{1}{2}$，因此 $c_q > \frac{1}{2}$。最后，将 $P \mid H$ 在次数 $D_0 = \lfloor \log_q n \rfloor$ 处分段得
+\[
+\sum_{P \mid H} \frac{1}{|P|} \;\le\; \sum_{k = 1}^{D_0} \frac{1}{k} + \frac{n}{q^{D_0 + 1}} \;=\; \log\log n + O_q(1),
+\]
+由此推得 $\mathfrak S_q(h) \le \prod_{P \mid H} (1 - |P|^{-1})^{-1} \ll_q 1 + \log n$。
+\end{proof}
+
+\subsection{一致中国剩余定理截断与倒数能量角区}
+\label{subsec:crt-corner}
+
+下面计算成对 M\"obius 相关和 $\E[J_h(F) M_i(F) M_j(F+h)]$，范围涵盖中国剩余定理区域 $i + j + t_0 \le n$ 以及中心角区 $|i - n/2|, |j - n/2| \le 0.001 n$。固定截断参数
+\begin{equation}
+\label{eq:t0-def}
+t_0 \;:=\; \lfloor 0.0004 n \rfloor.
+\end{equation}
+这一选取确保在第~\ref{sec:smooth-collar}~节的光滑拼接范围 $i \le 0.5001 n$、$j \le 0.4993 n$ 内恒有 $i + j + t_0 < n$，同时使角区 $[0.499 n, 0.501 n]^2$ 上的全部误差指数保持严格为负。
+
+\begin{proposition}[一致中国剩余定理与倒数能量角区估计]
+\label{prop:crt-corner}
+固定素数幂 $q \ge 2$，令 $t_0 := \lfloor 0.0004 n \rfloor$。对所有充分大的 $n$、任意 $h \in \mathcal J_n(q)$ 以及任意满足
+\[
+i + j + t_0 \;\le\; n \qquad\text{或}\qquad \left|i - \frac{n}{2}\right| \;\le\; 0.001 n \quad\text{且}\quad \left|j - \frac{n}{2}\right| \;\le\; 0.001 n
+\]
+的非负整数对 $(i, j)$，均有
+\begin{equation}
+\label{eq:crt-corner}
+\E_{F \in \M_n}\!\bigl[J_h(F)\, M_i(F)\, M_j(F + h)\bigr]
+\;=\; [z^i v^j]\bigl((1 - z)(1 - v) A_h(z, v)\bigr) + O_q\!\left(q^{-0.00035 n}\right).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+记 $H := \operatorname{rad}(h)$ 与 $G := F + h$。在 $J_h(F)$ 的支集上，每对首一除子 $D \mid F$ 与 $E \mid G$ 均满足 $\gcd(DE, h) = 1$；由于 $F$ 与 $F + h$ 的公因子必整除 $h$，这自动导出 $\gcd(D, E) = 1$。先施加条件 $\gcd(DE, h) = \gcd(D, E) = 1$，展开 $J_h(F) = \sum_{C \mid H} \mu(C)\,\mathbf{1}_{C \mid F}$，并将求和截断在 $\deg C \le t_0$。因 $\deg C \le \deg h < n$，每个 $C \mid H$ 均满足 $\Pr_{F \in \M_n}[C \mid F] = |C|^{-1}$。由~\eqref{eq:tau-pointwise} 知，舍去的尾项 $\deg C > t_0$ 的模长至多为
+\[
+\left(\max_{X \in \M_n} \tau(X)\right)^2 \sum_{\substack{C \mid H \\ \deg C > t_0}} \frac{1}{|C|}
+\;\le\; q^{o_q(n)}\, \tau(H)\, q^{-t_0}
+\;=\; q^{-0.0004 n + o_q(n)} \;\ll_q\; q^{-0.00035 n}.
+\]
+在理想主项一侧，命题~\ref{prop:uniform-euler} 的第二条给出
+\[
+[z^i v^j]\bigl((1 - z)(1 - v) A_h(z, v)\bigr)
+\;=\; \left(\sum_{C \mid H} \frac{\mu(C)}{|C|}\right) \cdot \left(q^{-i-j} \sum_{\substack{D \in \M_i,\; E \in \M_j \\ \gcd(DE, h) = \gcd(D, E) = 1}} \mu(D)\,\mu(E)\right).
+\]
+由于第二个因子的模长不超过 $1$，将 $\sum_{C \mid H} \mu(C)/|C|$ 截断于 $\deg C \le t_0$ 产生同样阶的尾项 $O_q(q^{-0.00035 n})$。
+
+现固定次数为 $t := \deg C \le t_0$ 的除子 $C \mid H$，以及满足 $\gcd(DE, h) = \gcd(D, E) = 1$ 的首一无平方因子多项式 $D \in \M_i$ 与 $E \in \M_j$。因 $\gcd(D, C) = 1$，条件 $D \mid F$ 且 $C \mid F$ 等价于 $F = D C V$，其中 $V \in \M_s$ 且 $s := n - i - t$。因为 $C \mid h$（即便 $h$ 含平方因子或非首一）且 $\gcd(C D, E) = 1$，条件 $E \mid (D C V + h)$ 等价于
+\begin{equation}
+\label{eq:corner-cong}
+V \;\equiv\; -\frac{h}{C}\, D^{-1} \pmod E.
+\end{equation}
+若 $i + j + t \le n$，则 $s \ge j$。由中国剩余定理，\eqref{eq:corner-cong} 在 $\M_s$ 中恰有 $q^{s - j}$ 个解 $V$，乘以归一化因子 $q^{-n}$ 后得 $|C|^{-1} q^{-i - j}$。对 $D$、$E$ 及 $\deg C \le t_0$ 的 $C \mid H$ 求和，恰好还原截断后的理想系数，从而证明 $i + j + t_0 \le n$ 时~\eqref{eq:crt-corner} 成立。
+
+下文假定 $|i - n/2|, |j - n/2| \le 0.001 n$ 且 $i + j + t > n$。令
+\[
+b \;:=\; i + j + t - n \;=\; j - s \;>\; 0,
+\]
+于是 $1 \le b \le 0.001 n + 0.001 n + 0.0004 n = 0.0024 n = \frac{3}{1250} n$。记 $p := \operatorname{char}(\Fq)$ 与 $\zeta_p := e^{2\pi i / p}$。对任意首一多项式 $E \in \M_j$ 及 $x \in \Fq[T]$，定义模 $E$ 的加性特征
+\[
+e_E(x) \;:=\; \zeta_p^{\operatorname{Tr}_{\Fq/\mathbb F_p}([T^{-1}](x/E))},
+\]
+其中 $[T^{-1}](x/E) \in \Fq$ 是 $x/E$ 在 $\infty$ 处 Laurent 展开中 $T^{-1}$ 的系数，$\operatorname{Tr}_{\Fq/\mathbb F_p} : \Fq \to \mathbb F_p$ 是绝对迹映射。因为 $\operatorname{Tr}_{\Fq/\mathbb F_p}$ 非零（因而满射到 $\mathbb F_p$，即便 $p \mid a$ 导致 $\operatorname{Tr}_{\Fq/\mathbb F_p}(1) = 0$ 亦然），$\Fq[T]/(E)$ 上的配对 $(x, y) \mapsto e_E(x y)$ 非退化：对任意非零 $x \in V_j$，取 $c \in \Fq$ 使 $\operatorname{Tr}_{\Fq/\mathbb F_p}(c\,\operatorname{lc}(x)) \ne 0$，并令 $y := c T^{j - 1 - \deg x}$，则 $[T^{-1}](x y / E) = c\,\operatorname{lc}(x)$，从而 $e_E(x y) \ne 1$。同理，$V_s \subset \Fq[T]/(E)$ 的零化子恰好由满足 $\deg \eta < j - s = b$ 的全体 $\eta \in V_j$ 组成。因 $\M_s = T^s + V_s$，由特征正交性得
+\[
+\#\bigl\{V \in \M_s : V \equiv -(h/C) D^{-1} \pmod E\bigr\}
+\;=\; q^{-b} \sum_{\eta \in V_b} e_E(-\eta T^s)\, e_E\!\left(-\frac{\eta(h/C)}{D}\right).
+\]
+零频率 $\eta = 0$ 贡献 $q^{-b} = q^{s - j}$，乘以 $q^{-n}$ 后再次与理想主项 $|C|^{-1} q^{-i - j}$ 一致。
+
+余下只需对每个满足 $\deg C = t \le t_0$ 的 $C \mid H$ 及每个非零频率 $\eta \in V_b \setminus \{0\}$ 估计其贡献。乘以归一化因子 $q^{-n} \cdot q^{-b} = q^{-i - j - t}$ 后，$(C, \eta)$ 的贡献模长至多为 $|C|^{-1} \mathcal S(C, \eta)$，其中
+\begin{equation}
+\label{eq:eta-avg}
+\mathcal S(C, \eta) \;:=\; q^{-j} \sum_{\substack{E \in \M_j \\ \gcd(E, h) = 1}} \mu^2(E) \cdot q^{-i} \left|\sum_{\substack{D \in \M_i \\ \gcd(D, E h) = 1}} \mu(D)\, e_E\!\left(-\frac{\eta(h/C)}{D}\right)\right|.
+\end{equation}
+利用 $2$ 阶 Heath-Brown 恒等式~\cite[第~13.4~节]{IwaniecKowalski2004} 在次数 $i$ 处分解 $\mu$。令 $m := \mu \mathbf{1}_{\deg \le \lfloor i/2 \rfloor}$，则卷积 $\delta - 1 * m$ 在次数不超过 $i/2$ 处为零，故 $\mu * (\delta - 1 * m)^2$ 在次数 $i$ 处为零，由此得
+\[
+\mu(D) \;=\; 2 m(D) - (m * m * 1)(D) \;=\; -(m * m * 1)(D) \qquad (\deg D = i).
+\]
+展开 $D = D_1 D_2 Z$（$\deg D_1, \deg D_2 \le \lfloor i/2 \rfloor$，$Z$ 无限制），得到 $O(n^2)$ 组和为 $i$ 的次数三元组 $(d_1, d_2, v)$。每组必满足 $v \ge \frac{3}{4} i$ 或 $v < \frac{3}{4} i$。在后一种情形中，三个因子次数均小于 $\frac{3}{4} i$，且较小的两个次数之和至少为 $\frac{1}{4} i$，故可将三因子合并为双线性乘积 $D = U V$，满足 $u, v \in [\frac{1}{4} i, \frac{3}{4} i]$。以下分别处理这两种情形。
+
+首先设 $v \ge \frac{3}{4} i$。固定 $(d_1, d_2, v)$ 以及满足 $\gcd(U, E h) = 1$、次数为 $u = i - v$ 的 $U := D_1 D_2$，其权满足 $|\alpha(U)| \le \tau(U) = q^{o_q(n)}$。在关于 $Z \in \M_v$（$\gcd(Z, E h) = 1$）的内层和中，用 M\"obius 反演去掉 $\gcd(Z, h) = 1$：
+\[
+\sum_{\substack{Z \in \M_v \\ \gcd(Z, E h) = 1}} e_E\!\left(-\frac{\eta(h/C)}{U Z}\right)
+\;=\; \sum_{\substack{S \mid H \\ \deg S \le v}} \mu(S) \sum_{\substack{W \in \M_{v - \deg S} \\ \gcd(W, E) = 1}} e_E\!\left(-\frac{\eta(h/C)}{U S W}\right).
+\]
+因每个 $S \mid H$ 均满足 $\gcd(S, E) = 1$，只需模 $E$ 对 $W \in \M_{v - \deg S}$ 作完备化。首一箱 $\M_{v - \deg S}$ 模 $E$ 的离散 Fourier $\ell^1$-范数至多为 $\max(1, q^{v - \deg S - j}) \le \max(1, q^{v - j})$（对应单个不完全箱或 $q^{v - \deg S - j}$ 个完整周期）。由于 $E$ 无平方因子，对每个频率 $\alpha \in V_j$，中国剩余定理将完备和分解为遍历素因子 $P \mid E$ 的一维 Kloosterman 和之积：
+\[
+\operatorname{Kl}_P(\alpha_P, \beta_P) \;:=\; \sum_{\xi \in (\Fq[T]/(P))^\times} e_P\bigl(\alpha_P \xi + \beta_P \xi^{-1}\bigr).
+\]
+当 $P \nmid \eta$ 时，由 $\gcd(E, h U S) = 1$ 知 $\beta_P \not\equiv 0 \pmod P$。若 $\alpha_P \not\equiv 0 \pmod P$，Weil Kloosterman 界~\cite{Weil1948, Deligne1977}（参见~\cite[第~5~章]{LidlNiederreiter1997}）给出 $|\operatorname{Kl}_P(\alpha_P, \beta_P)| \le 2 |P|^{1/2}$；若 $\alpha_P \equiv 0 \pmod P$，则 $\operatorname{Kl}_P(0, \beta_P) = -1$，模长为 $1 \le 2 |P|^{1/2}$。当 $P \mid \eta$ 时采用平凡界 $|\operatorname{Kl}_P(\alpha_P, 0)| \le |P|$。对所有 $P \mid E$ 连乘，每个完备和均不超过 $2^{\omega(E)} q^{j/2 + \deg\gcd(E, \eta)/2} \le 2^{\omega(E)} q^{(j + b)/2}$。对至多 $\tau(H) = q^{o_q(n)}$ 个除子 $S \mid H$ 求和并除以 $q^v$，得
+\[
+q^{-v} \max(1, q^{v - j})\, q^{(j + b)/2 + o_q(n)} \;=\; q^{j/2 + b/2 - \min(v, j) + o_q(n)}.
+\]
+因为 $j \in [0.499 n, 0.501 n]$、$v \ge \frac{3}{4} i \ge 0.37425 n$ 且 $b \le 0.0024 n$，有 $\min(v, j) \ge 0.37425 n$，从而
+\[
+\frac{j}{2} + \frac{b}{2} - \min(v, j) \;\le\; 0.2505 n + 0.0012 n - 0.37425 n \;=\; -0.12255 n.
+\]
+对全体 $q^b \le q^{0.0024 n}$ 个非零频率 $\eta \in V_b$ 求和，净指数至多为
+\[
+-0.12255 n + 0.0024 n \;=\; -0.12015 n \;=\; -\frac{2403}{20000}\, n \;<\; -0.12 n.
+\]
+
+其次设 $D = U V$，其中 $u, v \in [\frac{1}{4} i, \frac{3}{4} i]$ 且 $u + v = i$。将 $\gcd(U, h) = \gcd(V, h) = 1$ 吸收到分离权 $\alpha(U)$ 与 $\beta(V)$ 中，二者均满足 $|\alpha(U)|, |\beta(V)| \le q^{o_q(n)}$。对每个固定的无平方因子 $E \in \M_j$（$\gcd(E, h) = 1$）与 $\eta \in V_b \setminus \{0\}$，令 $R := E / \gcd(E, \eta)$，$\eta_1 := \eta / \gcd(E, \eta)$。则 $\gcd(\eta_1 (h/C), R) = 1$，且 $e_E(-\eta(h/C)/(U V)) = e_R(-\eta_1 (h/C)/(U V))$。又
+\[
+\deg R \;=\; j - \deg\gcd(E, \eta) \;\ge\; j - b \;\ge\; 0.499 n - 0.0024 n \;=\; 0.4966 n,
+\]
+而 $v \le \frac{3}{4} i \le 0.37575 n$，故
+\[
+\deg R - v \;\ge\; 0.4966 n - 0.37575 n \;=\; 0.12085 n \;=\; \frac{2417}{20000}\, n \;>\; 0.
+\]
+由此可见，映射 $V \mapsto V^{-1} \bmod R$ 在 $\{V \in \M_v : \gcd(V, R) = 1\}$ 上是单射。记
+\[
+T_E \;:=\; \sum_{\substack{U \in \M_u,\; V \in \M_v \\ \gcd(U V, E) = 1}} \alpha(U)\,\beta(V)\, e_R\!\left(-\frac{\eta_1 (h/C)}{U V}\right).
+\]
+对 $V$ 应用 H\"older 不等式，得
+\[
+|T_E|^4 \;\le\; \left(\sum_{V \in \M_v} |\beta(V)|^{4/3}\right)^3
+\sum_{\substack{V \in \M_v \\ \gcd(V, R) = 1}} \left|\sum_{\substack{U \in \M_u \\ \gcd(U, E) = 1}} \alpha(U)\, e_R\!\left(-\frac{\eta_1 (h/C)}{U V}\right)\right|^4.
+\]
+利用 $V \mapsto V^{-1} \bmod R$ 的单射性，将 $V^{-1}$ 放宽至全部剩余类 $\xi \in \Fq[T]/(R)$，再由 $e_R$ 的正交性展开四次方。因为 $-\eta_1 (h/C)$ 模 $R$ 可逆，可从同余式中约去；又因 $|R| \le |E| = q^j$ 且 $i = u + v$，于是
+\begin{align*}
+\left(\frac{|T_E|}{q^i}\right)^4
+&\;\le\; q^{j - v - 4u + o_q(n)}\,
+\#\bigl\{(U_1, U_2, U_3, U_4) \in \M_u^4 : \\
+&\qquad\qquad\qquad \gcd(U_r, R) = 1,\; U_1^{-1} + U_2^{-1} \equiv U_3^{-1} + U_4^{-1} \pmod R\bigr\}.
+\end{align*}
+
+将四元组 $(U_1, U_2, U_3, U_4) \in \M_u^4$ 按在 $\Fq(T)$ 中是否成立等式 $U_1^{-1} + U_2^{-1} = U_3^{-1} + U_4^{-1}$ 分为两类。若在 $\Fq(T)$ 中 $U_1^{-1} + U_2^{-1} = 0$，则 $U_1 + U_2 = 0$；对 $u$ 次首一多项式而言，这在特征 $2$ 下迫使 $U_2 = U_1$ 且 $U_4 = U_3$（共 $q^{2u}$ 组解），在奇特征下无解。若 $U_1^{-1} + U_2^{-1} = r_0 / s_0 \ne 0$ 为既约分式（其中 $r_0, s_0 \in \Fq[T]$ 非零且 $\deg s_0 \le 2u$），则 $U_3^{-1} + U_4^{-1} = r_0 / s_0$ 可改写为
+\[
+(r_0 U_3 - s_0)(r_0 U_4 - s_0) \;=\; s_0^2.
+\]
+固定 $(U_1, U_2)$ 即确定 $r_0$ 与 $s_0$，而 $s_0^2$ 在 $\Fq[T]$ 中至多有 $(q - 1)\tau(s_0^2) = q^{o_q(n)}$ 种因子分解，由于 $r_0 \ne 0$，每种分解唯一确定 $(U_3, U_4)$。因此满足有理等式的四元组至多有 $q^{2u + o_q(n)}$ 组，对每个 $E \in \M_j$ 贡献 $q^{j - v - 2u + o_q(n)} = q^{j - i - u + o_q(n)}$。
+
+对其余每组四元组，通分后的分子
+\[
+N(U_1, U_2, U_3, U_4) \;:=\; U_3 U_4(U_1 + U_2) - U_1 U_2(U_3 + U_4)
+\]
+是次数不超过 $3u \le 2n$ 的非零多项式。模 $R$ 同余迫使 $R \mid N$，再由 $E = R \gcd(E, \eta)$ 推得 $E \mid \eta N$。因 $\eta N \ne 0$ 且次数为 $O(n)$，每组非对角四元组至多对应 $\tau(\eta N) = q^{o_q(n)}$ 个模 $E \in \M_j$。对 $E \in \M_j$ 取平均，非对角贡献至多为
+\[
+q^{-j} \cdot q^{j - v - 4u + o_q(n)} \cdot q^{4u + o_q(n)} \;=\; q^{-v + o_q(n)}.
+\]
+
+合并上述两项并对 $E \in \M_j$ 应用 H\"older 不等式后，可得均衡情形对 $\mathcal S(C, \eta)$ 的贡献不超过 $q^{\frac{1}{4}\max(j - i - u,\, -v) + o_q(n)}$。由 $j - i \le 0.002 n$ 与 $u, v \ge \frac{1}{4} i \ge 0.12475 n$，有
+\[
+\max(j - i - u,\, -v) \;\le\; 0.002 n - 0.12475 n \;=\; -0.12275 n,
+\]
+取四次方根后指数为 $-0.0306875 n$。对至多 $q^{0.0024 n}$ 个非零频率 $\eta \in V_b$ 求和，净指数至多为
+\[
+-0.0306875 n + 0.0024 n \;=\; -0.0282875 n \;=\; -\frac{2263}{80000}\, n \;<\; -0.028 n.
+\]
+
+最后，将两种情形对 $O(n^2)$ 组次数三元组及满足 $\deg C \le t_0$ 的 $C \mid H$ 求和（利用 $\sum_{C \mid H} |C|^{-1} \le q^{o_q(n)}$），即得角区非零频率总误差为 $O_q(q^{-0.028 n})$，可吸收进 $O_q(q^{-0.00035 n})$。这就证明了~\eqref{eq:crt-corner}。
+\end{proof}
+
+\begin{remark}[特征 $2$ 与奇特征的符号约定]
+\label{rem:char-conventions}
+命题~\ref{prop:uniform-euler} 与命题~\ref{prop:crt-corner} 对任意特征 $p = \operatorname{char}(\Fq)$ 均成立。在特征 $2$ 下，\eqref{eq:corner-cong} 中的负号消失（$-h = h$），加性特征简化为 $e_E(x) = (-1)^{\operatorname{Tr}_{\Fq/\mathbb F_2}([T^{-1}](x/E))}$，且零和有理对角线 $U_1 + U_2 = 0$ 贡献 $q^{2u}$ 组解 $U_1 = U_2$、$U_3 = U_4$。在奇特征下，\eqref{eq:corner-cong} 与 $(r_0 U_3 - s_0)(r_0 U_4 - s_0) = s_0^2$ 中的符号均保留，而零和对角线 $U_1 + U_2 = 0$ 为空，因为两个同次首一多项式之和的首项为 $2 T^u \ne 0$。
+\end{remark}
+
+\section{光滑半边领圈与分层分解}
+\label{sec:smooth-collar}
+
+首先构造光滑半边截断函数，并记录其单调性、对称性与 Gevrey-$G^2$ Fourier 衰减。在第~\ref{sec:smooth-collar}~节与第~\ref{sec:stratified-l2}~节中，$q \ge 2$ 始终为任意固定素数幂（不论奇偶），当 $n \to \infty$ 时所有隐常数均不依赖于移位 $h \in \mathcal J_n(q)$。必要时放大隐常数，下文中不妨设 $n$ 关于 $q$ 及固定领圈宽度 $\delta \in (0, 5 \cdot 10^{-5})$ 充分大。
+
+\subsection{Gevrey-$G^2$ 光滑领圈}
+\label{subsec:gevrey-collar}
+
+定义过渡函数 $s : \mathbb{R} \to [0, 1]$ 为
+\begin{equation}
+\label{eq:gevrey-transition}
+s(x) \;:=\;
+\begin{cases}
+0, & x \le 0, \\
+\dfrac{e^{-1/x}}{e^{-1/x} + e^{-1/(1-x)}}, & 0 < x < 1, \\
+1, & x \ge 1.
+\end{cases}
+\end{equation}
+由 $s$ 构造奇的紧支光滑隆起函数 $\psi \in C_c^\infty([-2, 2])$：
+\begin{equation}
+\label{eq:odd-bump}
+\psi(u) \;:=\; -u\, s(2 - |u|) \qquad (u \in \mathbb{R}).
+\end{equation}
+对每个固定的 $\delta \in (0, 5 \cdot 10^{-5})$，定义光滑领圈权 $h_\delta$ 与互补低次权 $w_{\mathrm{lo}}^{\mathrm{sm}}$：
+\begin{equation}
+\label{eq:smooth-weights}
+h_\delta(t) \;:=\; \delta\,\psi\!\left(\frac{t - 1/2}{\delta}\right), \qquad w_{\mathrm{lo}}^{\mathrm{sm}}(t) \;:=\; \bigl((1/2 - t) - h_\delta(t)\bigr)\mathbf{1}_{t \le 1/2}.
+\end{equation}
+记 $\M_n$ 上的归一化 von Mangoldt 函数为 $L(F) := \Lambda(F)/n$，除数和为
+\[
+M_d(F) \;:=\; \sum_{\substack{D \mid F \\ \deg D = d}} \mu(D), \qquad \Gamma_e(F) \;:=\; \sum_{\substack{E \mid F \\ \deg E = e}} \mu(F/E),
+\]
+其中除子遍历 $\Fq[T]$ 中的首一多项式。相应于权函数~\eqref{eq:smooth-weights}，令
+\begin{align*}
+M_{\mathrm{lo}}^{\mathrm{sm}}(F) &\;:=\; \sum_{D \mid F} w_{\mathrm{lo}}^{\mathrm{sm}}\!\left(\frac{\deg D}{n}\right)\mu(D), \qquad
+\Gamma_{\mathrm{lo}}^{\mathrm{sm}}(F) \;:=\; \sum_{E \mid F} w_{\mathrm{lo}}^{\mathrm{sm}}\!\left(\frac{\deg E}{n}\right)\mu(F/E), \\
+H_\delta^{\mathrm{sm}}(F) &\;:=\; \sum_{D \mid F} h_\delta\!\left(\frac{\deg D}{n}\right)\mu(D), \qquad
+L_{\mathrm{lo}}^{\mathrm{sm}}(F) \;:=\; M_{\mathrm{lo}}^{\mathrm{sm}}(F) - \Gamma_{\mathrm{lo}}^{\mathrm{sm}}(F).
+\end{align*}
+对任意函数 $v : [0, \infty) \to \mathbb{R}$，记 $\Delta v(i) := v(i/n) - v((i+1)/n)$ 为其在尺度 $1/n$ 上的离散前向差分，并约定 Fourier 变换为 $\widehat{\psi}(\xi) := \int_{-\infty}^{\infty} \psi(u) e^{-2\pi i \xi u}\, du$。
+
+下面的引理汇总了外层分部求和与第~\ref{sec:stratified-l2}~节分层 $L^2$ 估计所需的 $\psi$、$h_\delta$ 与 $w_{\mathrm{lo}}^{\mathrm{sm}}$ 的解析性质。
+
+\begin{lemma}[光滑领圈权的性质]
+\label{lem:gevrey-collar}
+设 $0 < \delta < 5 \cdot 10^{-5}$ 且 $n \ge 1$。
+\begin{enumerate}
+\item 权函数 $w_{\mathrm{lo}}^{\mathrm{sm}}$ 属于 $C^\infty([0, \infty))$，在 $[0, \frac{1}{2} - 2\delta]$ 上等于 $\frac{1}{2} - t$，在 $[\frac{1}{2} - \delta, \infty)$ 上恒为零，且对所有 $t \in [0, \frac{1}{2}]$ 满足 $0 \le w_{\mathrm{lo}}^{\mathrm{sm}}(t) \le \frac{1}{2} - t \le \frac{1}{2}$。
+\item 对每个 $t \in [0, 1]$，有 $w_{\mathrm{lo}}^{\mathrm{sm}}(t) - w_{\mathrm{lo}}^{\mathrm{sm}}(1-t) + h_\delta(t) = \frac{1}{2} - t$。从而对每个首一多项式 $F \in \M_n$，有
+\begin{equation}
+\label{eq:smooth-mangoldt-id}
+L(F) \;=\; M_{\mathrm{lo}}^{\mathrm{sm}}(F) - \Gamma_{\mathrm{lo}}^{\mathrm{sm}}(F) + H_\delta^{\mathrm{sm}}(F) \;=\; L_{\mathrm{lo}}^{\mathrm{sm}}(F) + H_\delta^{\mathrm{sm}}(F).
+\end{equation}
+进一步，若 $F \in \M_n$ 无平方因子，则
+\[
+H_\delta^{\mathrm{sm}}(F) \;=\; \frac{1 - \mu(F)}{2}\, H_\delta^{\mathrm{sm}}(F).
+\]
+特别地，当 $F$ 无平方因子且不可约因子个数为偶数时，$H_\delta^{\mathrm{sm}}(F) = 0$。
+\item 权 $w_{\mathrm{lo}}^{\mathrm{sm}}$ 的离散差分对所有整数 $0 \le i \le \lfloor (\frac{1}{2} - 2\delta)n \rfloor - 1$ 满足 $\Delta w_{\mathrm{lo}}^{\mathrm{sm}}(i) = \frac{1}{n}$，且对所有 $i \ge 0$ 有
+\begin{equation}
+\label{eq:strict-monotonicity}
+0 \;\le\; n\,\Delta w_{\mathrm{lo}}^{\mathrm{sm}}(i) \;<\; 4.
+\end{equation}
+\item 隆起函数 $\psi$ 属于 Gevrey 类 $G^2(\mathbb{R})$（参见~\cite{Rodino1993}），且其 Fourier 变换满足
+\begin{equation}
+\label{eq:gevrey-fourier}
+\bigl|\widehat{\psi}(\xi)\bigr| \;\le\; C_\psi\, e^{-c_1 |\xi|^{1/2}} \qquad (\xi \in \mathbb{R}),
+\end{equation}
+其中绝对常数为 $C_\psi := 120 e^2$，$c_1 := e^{-1}\sqrt{2\pi/5} > 0.41$。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+第一条直接由~\eqref{eq:gevrey-transition}--\eqref{eq:smooth-weights} 得出。事实上，当 $t \le \frac{1}{2}$ 时令 $x := 2 - (\frac{1}{2} - t)/\delta$，则
+\begin{equation}
+\label{eq:wlo-transition}
+w_{\mathrm{lo}}^{\mathrm{sm}}(t) \;=\; \left(\frac{1}{2} - t\right)\bigl(1 - s(x)\bigr).
+\end{equation}
+当 $t \le \frac{1}{2} - 2\delta$ 时 $x \le 0$ 故 $s(x) = 0$；当 $\frac{1}{2} - \delta \le t \le \frac{1}{2}$ 时 $x \ge 1$ 故 $s(x) = 1$。因处处有 $0 \le s(x) \le 1$ 且 $s$ 的各阶导数在 $0$ 与 $1$ 处均消失，$w_{\mathrm{lo}}^{\mathrm{sm}}$ 在 $[0, \infty)$ 上光滑且满足 $0 \le w_{\mathrm{lo}}^{\mathrm{sm}}(t) \le \frac{1}{2} - t$。
+
+对于第二条，当 $t \le \frac{1}{2}$ 时逐点恒等式由~\eqref{eq:smooth-weights} 立得（$t < \frac{1}{2}$ 时 $w_{\mathrm{lo}}^{\mathrm{sm}}(1-t) = 0$，$t = \frac{1}{2}$ 时各项均为 $0$）。当 $t > \frac{1}{2}$ 时，$w_{\mathrm{lo}}^{\mathrm{sm}}(t) = 0$，且因 $\psi$ 为奇函数而有 $h_\delta(1 - t) = -h_\delta(t)$，故
+\[
+-w_{\mathrm{lo}}^{\mathrm{sm}}(1-t) + h_\delta(t) \;=\; -\bigl((t - 1/2) - h_\delta(1-t)\bigr) + h_\delta(t) \;=\; \frac{1}{2} - t.
+\]
+两端乘以 $\mu(D)$ 并对首一除子 $D \mid F$ 求和，因对每个 $F \in \M_n$ 均有 $\sum_{D \mid F} (\frac{1}{2} - \frac{\deg D}{n})\mu(D) = \Lambda(F)/n$，且代换 $E = F/D$ 将 $\sum_{D \mid F} w_{\mathrm{lo}}^{\mathrm{sm}}(1 - \frac{\deg D}{n})\mu(D)$ 恒等地映为 $\Gamma_{\mathrm{lo}}^{\mathrm{sm}}(F)$（无论 $F$ 是否无平方因子），即得~\eqref{eq:smooth-mangoldt-id}。当 $F$ 无平方因子时，将 $D$ 与 $F/D$ 配对得 $\mu(F/D) = \mu(F)\mu(D)$ 与 $h_\delta(1 - \frac{\deg D}{n}) = -h_\delta(\frac{\deg D}{n})$，于是 $H_\delta^{\mathrm{sm}}(F) = -\mu(F) H_\delta^{\mathrm{sm}}(F)$。
+
+对于第三条，在 $0 \le i \le \lfloor (\frac{1}{2} - 2\delta)n \rfloor - 1$ 上 $\Delta w_{\mathrm{lo}}^{\mathrm{sm}}(i) = 1/n$ 由第一条直接得出。由中值定理，为证~\eqref{eq:strict-monotonicity}，只需证对所有 $t \ge 0$ 均有 $0 \le -(w_{\mathrm{lo}}^{\mathrm{sm}})'(t) < 4$。在 $(\frac{1}{2} - 2\delta, \frac{1}{2} - \delta)$ 之外导数恰为 $-1$ 或 $0$。在 $(\frac{1}{2} - 2\delta, \frac{1}{2} - \delta)$ 内，记 $x = 2 - (\frac{1}{2} - t)/\delta \in (0, 1)$，则 $dx/dt = 1/\delta$ 且 $\frac{1}{2} - t = \delta(2 - x)$。对~\eqref{eq:wlo-transition} 求导得
+\[
+-(w_{\mathrm{lo}}^{\mathrm{sm}})'(t) \;=\; \bigl(1 - s(x)\bigr) + (2 - x)\, s'(x).
+\]
+令 $v := 1 - 2x \in (-1, 1)$ 及 $u := \frac{2v}{1 - v^2}$，则 $s(x) = (1 + e^{2u})^{-1}$，$1 - s(x) = (1 + e^{-2u})^{-1}$，且
+\[
+s'(x) \;=\; s(x)\bigl(1 - s(x)\bigr)\left(\frac{1}{x^2} + \frac{1}{(1-x)^2}\right) \;=\; \frac{2(1+v^2)}{(1-v^2)^2 \cosh^2 u} \;>\; 0.
+\]
+于是 $-(w_{\mathrm{lo}}^{\mathrm{sm}})'(t) > 0$；又由 $\cosh^2 u \ge 1 + u^2$ 得 $(1 - v^2)^2 \cosh^2 u \ge (1 - v^2)^2 + 4v^2 = (1 + v^2)^2$，从而 $s'(x) \le \frac{2}{1 + v^2}$ 且 $(2 - x) s'(x) \le \frac{3 + v}{1 + v^2}$。分三种情形检验上界 $4$：若 $v \le 0$，则 $1 - s(x) \le \frac{1}{2}$ 且 $\frac{3+v}{1+v^2} \le 3$，两项之和至多为 $\frac{7}{2} < 4$；若 $v \ge \frac{1}{3}$，则 $3 + v \le 3(1 + v^2)$，故 $(1 - s(x)) + \frac{3+v}{1+v^2} < 1 + 3 = 4$。最后若 $0 < v < \frac{1}{3}$，则 $u < \frac{3}{4}$ 且 $e^{2u} < e^{3/2} < 5$，故 $1 - s(x) < \frac{5}{6}$；与此同时，
+\[
+\frac{3 + v}{1 + v^2} \;=\; 3 + \frac{v(1 - 3v)}{1 + v^2} \;\le\; 3 + \frac{1}{12} \;=\; \frac{37}{12},
+\]
+因此两项之和小于 $\frac{5}{6} + \frac{37}{12} = \frac{47}{12} < 4$。
+
+对于最后一条，对全纯延拓 $s(z) = e^{-1/z}/(e^{-1/z} + e^{-1/(1-z)})$ 应用 Cauchy 积分公式。固定 $x \in (0, \frac{1}{2}]$，考虑闭圆盘 $|z - x| \le x/16$。在该圆盘上，$\operatorname{Re}(z) \ge \frac{15}{16} x$ 且 $|z| \le \frac{17}{16} x$，故
+\[
+\operatorname{Re}\!\left(\frac{1}{z}\right) \;\ge\; \frac{15/16}{(17/16)^2 x} \;=\; \frac{240}{289 x} \;>\; \frac{4}{5 x}, \qquad \bigl|e^{-1/z}\bigr| \;\le\; e^{-4/(5x)}.
+\]
+下面验证分母在此圆盘上满足 $|e^{-1/z} + e^{-1/(1-z)}| > 0.1$。当 $x \le \frac{1}{8}$ 时，$|e^{-1/z}| \le e^{-32/5} < 0.002$，而 $|(1-z)^{-1} - (1-x)^{-1}| \le \frac{x/16}{(7/8 - 1/128)(7/8)} < 0.02$ 推出 $|e^{-1/(1-z)}| \ge e^{-8/7 - 0.02} > 0.31$，故分母模长超过 $0.30$。当 $\frac{1}{8} < x \le \frac{1}{2}$ 时，$|\operatorname{Im}(1/z)| \le \frac{x/16}{(15x/16)^2} < \frac{128}{225} < \frac{\pi}{3}$，于是 $\operatorname{Re}(e^{-1/z}) > 0$；同一范围内 $|(1-z)^{-1} - (1-x)^{-1}| \le \frac{1/32}{(15/32)(1/2)} = \frac{2}{15} < \frac{\pi}{3}$，故 $\operatorname{Re}(e^{-1/(1-z)}) \ge e^{-2 - 2/15}\cos(2/15) > 0.11$。在圆周 $|z - x| = x/16$ 上应用 Cauchy 估计，对每个整数 $k \ge 0$ 均有
+\[
+\bigl|s^{(k)}(x)\bigr| \;\le\; \frac{k!}{(x/16)^k} \cdot \frac{e^{-4/(5x)}}{0.1} \;=\; 10 \cdot 16^k k!\, x^{-k} e^{-4/(5x)} \;\le\; 10 \cdot 20^k (k!)^2,
+\]
+其中末一步用到 $\sup_{t > 0} t^k e^{-4t/5} = (\frac{5k}{4e})^k \le (\frac{5}{4})^k k!$。由反射关系 $s(x) = 1 - s(1-x)$，同一导数上界对全部 $x \in \mathbb{R}$ 成立。在 $(1, 2)$ 上对 $\psi(u) = -u\,s(2 - u)$ 求导并利用奇性，得对所有 $u \in \mathbb{R}$ 与 $k \ge 0$ 均有 $|\psi^{(k)}(u)| \le 30 \cdot 20^k (k!)^2$。在 $[-2, 2]$ 上作 $k$ 次分部积分，再由 $k! \le k^k$，对每个 $\xi \ne 0$ 得
+\[
+\bigl|\widehat{\psi}(\xi)\bigr| \;\le\; \frac{4}{(2\pi |\xi|)^k} \sup_{|u| \le 2} \bigl|\psi^{(k)}(u)\bigr| \;\le\; 120 \left(\frac{10 k^2}{\pi |\xi|}\right)^k.
+\]
+取 $k := \lfloor (\frac{\pi |\xi|}{10 e^2})^{1/2} \rfloor \ge 0$，则 $k \ge 1$ 时有 $\frac{10 k^2}{\pi |\xi|} \le e^{-2}$，从而 $|\widehat{\psi}(\xi)| \le 120 e^{-2k} \le 120 e^2 e^{-c_1 |\xi|^{1/2}}$ 对所有 $\xi \in \mathbb{R}$ 成立（包括 $k = 0$ 的情形，此时 $|\widehat{\psi}(\xi)| \le \int_{-2}^2 |\psi(u)|\, du \le 4 < 120$）。
+\end{proof}
+
+\begin{remark}[$L^2$ 下的硬截断与光滑截断对比]
+\label{rem:sharp-vs-smooth}
+式~\eqref{eq:smooth-weights} 中的光滑化对在 $L^1$ 或 $L^2$ 范数下控制半边领圈不可或缺。记 $n_0 := \lfloor n/2 \rfloor$，考察实序列 $(v_d)_{0 \le d \le n_0}$ 对应的无移位二阶矩 $\E[(\sum_{d=0}^{n_0} v_d M_d(F))^2]$。因 $d + e \le n$，首一多项式的 Euler 乘积给出 $\E[M_d M_e] = [x^d y^e]\frac{(1-x)(1-y)}{1-xy} A_2(x, y)$（其中 $A_2(1, 1) = 1$），其主二次型精确裂项为
+\[
+\sum_{0 \le d, e \le n_0} v_d v_e\, [x^d y^e]\frac{(1-x)(1-y)}{1-xy} \;=\; \sum_{k=0}^{n_0 - 1} (v_k - v_{k+1})^2 + v_{n_0}^2.
+\]
+对于硬截断 $v_k^{\mathrm{sharp}} := (\frac{1}{2} - \frac{k}{n})\mathbf{1}_{(\frac{1}{2}-\delta)n \le k \le n_0}$，$k = \lceil(\frac{1}{2} - \delta)n\rceil$ 处高度为 $\delta$ 的跳跃间断迫使该二次型等于 $\delta^2 + O(\delta/n)$，从而硬领圈 $H_\delta^{\mathrm{sharp}}$ 满足 $\E[(H_\delta^{\mathrm{sharp}})^2] = \Theta_q(\delta^2)$，毫无 $1/n$ 衰减。因此 $n^2\,\E[J_h |H_\delta^{\mathrm{sharp}}(F)|\,|\Gamma_g(F+h)|]$ 随 $n$ 线性增长，无法用绝对值估计。相反，光滑截断 $h_\delta$ 消除了跳跃，并在宽度 $4\delta$ 的支集上保持 $|h_\delta'(t)| = O_\psi(1)$，使 $\E[(H_\delta^{\mathrm{sm}})^2]$ 整整下降一个因子 $n$ 至 $\Theta_{q,\psi}(\delta/n)$。在第~\ref{sec:stratified-l2}~节的分层 $L^2$ 论证中，逐点 $L^2$ 范数 $\frac{1}{n}\sum_{m \in \mathbb{Z}} |h_\delta(m/n)|^2 \asymp_\psi \delta^3$ 按宽度 $\delta$ 乘以振幅平方 $\delta^2$ 缩放，而引理~\ref{lem:linear-factor} 提供额外的因子 $1/n$，最终得到量级 $\delta^3/n$ 的 $L^2$ 能量。
+\end{remark}
+
+\subsection{光滑外层分解与固定拼接归约}
+\label{subsec:outer-shell}
+
+下面将 $\E[J_h(F) L(F) L(F+h)]$ 的计算归约至紧带号箱 $\E[J_h(F)\Gamma_{\mathrm{lo}}^{\mathrm{sm}}(F)\Gamma_{\mathrm{lo}}^{\mathrm{sm}}(F+h)]$ 与单个光滑领圈绝对矩。一次性固定不依赖于 $\delta$、$h$ 与 $n$ 的光滑拼接函数 $g \in C_c^\infty((-1, 0.4993))$：
+\begin{equation}
+\label{eq:fixed-splice}
+g(t) \;:=\; \left(\frac{1}{2} - t\right) s(t + 1)\, s\!\left(\frac{0.4993 - t}{0.0002}\right) \qquad (t \in \mathbb{R}),
+\end{equation}
+其中 $s$ 为 Gevrey 过渡函数~\eqref{eq:gevrey-transition}。在 $[0, 0.4991]$ 上 $g(t) = \frac{1}{2} - t$，在 $(-1, 0.4993)$ 外 $g(t) = 0$。将 $g$ 光滑延拓到 $t < 0$ 使反射函数
+\begin{equation}
+\label{eq:reflected-splice}
+f(u) \;:=\; g(1 - u) \;\in\; C_c^\infty\bigl((0.5007, 2)\bigr)
+\end{equation}
+在 $\mathbb{R}$ 上光滑且紧支，从而其 Fourier 变换 $\widehat{f}$ 属于 Schwartz 类。对任意权函数 $v : [0, 1] \to \mathbb{R}$，仍记 $M_v(Y) := \sum_{D \mid Y} v(\frac{\deg D}{n})\mu(D)$ 与 $\Gamma_v(Y) := \sum_{E \mid Y} v(\frac{\deg E}{n})\mu(Y/E) = \sum_{D \mid Y} v(1 - \frac{\deg D}{n})\mu(D)$。特别地，取 $w(t) := (\frac{1}{2} - t)\mathbf{1}_{t \le 1/2}$ 有 $L(Y) = M_w(Y) - \Gamma_w(Y)$；在 $[0, 1]$ 上分解 $w = g + (w - g)$ 即得
+\begin{equation}
+\label{eq:splice-split}
+L(Y) \;=\; M_g(Y) - \Gamma_g(Y) + M_{w-g}(Y) - \Gamma_{w-g}(Y) \qquad (Y \in \M_n),
+\end{equation}
+其中 $w - g$ 的支集位于 $[0.4991, 0.5]$。
+
+将第~\ref{sec:prelim}~节的中国剩余定理截断参数对齐于
+\[
+t_0 \;:=\; \lfloor 0.0004 n \rfloor,
+\]
+于是中国剩余定理截断误差以及 $[0.499 n, 0.501 n]^2$ 上的倒数能量角区估计对所有 $h \in \mathcal J_n(q)$ 均具有误差阶 $O_q(q^{-0.00035 n})$（命题~\ref{prop:crt-corner}）。
+
+\begin{proposition}[光滑外层归约]
+\label{prop:outer-shell}
+固定素数幂 $q \ge 2$ 与 $\delta \in (0, 5 \cdot 10^{-5})$。对所有充分大的 $n \ge n_0(q, \delta)$ 与所有 $h \in \mathcal J_n(q)$，有
+\begin{align}
+\label{eq:outer-shell-reduction}
+\E\bigl[J_h(F) L(F) L(F+h)\bigr] \;=\;& \frac{\mathfrak S_q(h)}{n^2} + \E\bigl[J_h(F)\Gamma_{\mathrm{lo}}^{\mathrm{sm}}(F)\Gamma_{\mathrm{lo}}^{\mathrm{sm}}(F+h)\bigr] \nonumber \\
+&- \E\bigl[J_h(F) H_\delta^{\mathrm{sm}}(F) \Gamma_g(F+h)\bigr] - \E\bigl[J_{-h}(F) H_\delta^{\mathrm{sm}}(F) \Gamma_g(F-h)\bigr] \nonumber \\
+&+ O_{q, g, \psi}\!\left(q^{-\delta n}\right).
+\end{align}
+\end{proposition}
+
+\begin{proof}
+利用~\eqref{eq:smooth-mangoldt-id} 中的恒等式 $L = L_{\mathrm{lo}}^{\mathrm{sm}} + H_\delta^{\mathrm{sm}}$ 展开，得
+\begin{align*}
+L(F) L(F+h) \;=\;& L_{\mathrm{lo}}^{\mathrm{sm}}(F) L_{\mathrm{lo}}^{\mathrm{sm}}(F+h) + H_\delta^{\mathrm{sm}}(F) L(F+h) \\
+&+ L(F) H_\delta^{\mathrm{sm}}(F+h) - H_\delta^{\mathrm{sm}}(F) H_\delta^{\mathrm{sm}}(F+h).
+\end{align*}
+因为 $\deg h < n$，映射 $G = F + h$ 是 $\M_n$ 上的双射，且满足 $J_h(G - h) = J_{-h}(G)$ 与 $-h \in \mathcal J_n(q)$。故
+\[
+\E\bigl[J_h(F) L(F) H_\delta^{\mathrm{sm}}(F+h)\bigr] \;=\; \E\bigl[J_{-h}(G) H_\delta^{\mathrm{sm}}(G) L(G - h)\bigr].
+\]
+下面依次计算 $L_{\mathrm{lo}}^{\mathrm{sm}}(F) L_{\mathrm{lo}}^{\mathrm{sm}}(F+h)$ 的外层通道及各领圈项。
+
+先考察 $\E[J_h(F) M_{\mathrm{lo}}^{\mathrm{sm}}(F) M_{\mathrm{lo}}^{\mathrm{sm}}(F+h)]$。其支集上的每对指标 $(i, j)$ 均满足 $i, j < (\frac{1}{2} - \delta)n$。凡 $i + j + t_0 > n$ 者，必有 $i > n - j - t_0 > 0.4996 n > 0.499 n$，同理 $j > 0.499 n$，即 $(i, j)$ 落入角区 $[0.499 n, 0.501 n]^2$。将命题~\ref{prop:crt-corner} 的逐对误差对全部 $O(n^2)$ 组指标对 $(i, j)$ 求和，可知角区指标对及 $i + j + t_0 \le n$ 上的中国剩余定理截断误差总共贡献 $O_q(n^2 q^{-0.00035 n})$。在 $i + j + t_0 \le n$ 上，中国剩余定理主项将 $\E[J_h(F) M_i(F) M_j(F+h)]$ 替换为 $[z^i v^j](1 - z)(1 - v) A_h(z, v)$，其中 $A_h(1, 1) = \mathfrak S_q(h)$ 且 $|[z^i v^j] A_h(z, v)| \ll_q q^{-(i+j)/4 + o_q(n)}$（命题~\ref{prop:uniform-euler}）。记 $a_{i, j} := [z^i v^j] A_h(z, v)$，作二维分部求和得
+\[
+\sum_{i, j \ge 0} w_{\mathrm{lo}}^{\mathrm{sm}}\!\left(\frac{i}{n}\right) w_{\mathrm{lo}}^{\mathrm{sm}}\!\left(\frac{j}{n}\right) [z^i v^j]\bigl((1 - z)(1 - v) A_h(z, v)\bigr) \;=\; \sum_{i, j \ge 0} \Delta w_{\mathrm{lo}}^{\mathrm{sm}}(i)\,\Delta w_{\mathrm{lo}}^{\mathrm{sm}}(j)\, a_{i, j}.
+\]
+由引理~\ref{lem:gevrey-collar}，对 $0 \le i \le K_{\mathrm{lin}} := \lfloor (\frac{1}{2} - 2\delta)n \rfloor - 1$ 恒有 $\Delta w_{\mathrm{lo}}^{\mathrm{sm}}(i) = 1/n$，且对所有 $i \ge 0$ 有 $0 \le \Delta w_{\mathrm{lo}}^{\mathrm{sm}}(i) < 4/n$。当 $\max(i, j) > K_{\mathrm{lin}} \ge 0.4998 n - 2$ 时 $|a_{i, j}| \ll_q q^{-0.12 n}$，从而
+\begin{equation}
+\label{eq:ch1-eval}
+\E\bigl[J_h(F) M_{\mathrm{lo}}^{\mathrm{sm}}(F) M_{\mathrm{lo}}^{\mathrm{sm}}(F+h)\bigr] \;=\; \frac{\mathfrak S_q(h)}{n^2} + O_q\!\left(n^2 q^{-0.00035 n}\right).
+\end{equation}
+
+再考察 $\E[J_h(F) M_{\mathrm{lo}}^{\mathrm{sm}}(F) L(F+h)]$。对 $M_{\mathrm{lo}}^{\mathrm{sm}}(F)$ 有贡献的每个除子 $D \mid F$ 次数均满足 $d < (\frac{1}{2} - \delta)n$，且在 $J_h(F)$ 的支集上与 $h$ 互素。对每个这样的 $D$ 应用引理~\ref{lem:weil-ap}，将误差项 $O_q(\frac{d+1}{n} q^{-n/2} + q^{-n})$ 乘以权 $0 \le w_{\mathrm{lo}}^{\mathrm{sm}}(d/n) \le \frac{1}{2}$ 并对全部次数 $d < (\frac{1}{2} - \delta)n$ 的首一无平方因子 $D$ 求和，得 $O_q(q^{-\delta n})$。对于主项，系数 $b_d := \sum_{\deg D = d,\, (D, h) = 1} \mu(D)/\phi(D)$ 的生成函数为 $\sum_{d \ge 0} b_d z^d = (1 - z) B_h(z)$，满足 $B_h(1) = \mathfrak S_q(h)$ 与 $|[z^d] B_h(z)| \ll_q q^{-d/4 + o_q(n)}$（命题~\ref{prop:uniform-euler}）。结合一维分部求和与引理~\ref{lem:gevrey-collar}，得
+\begin{equation}
+\label{eq:ch2-eval}
+\E\bigl[J_h(F) M_{\mathrm{lo}}^{\mathrm{sm}}(F) L(F+h)\bigr] \;=\; \frac{1}{n}\sum_{d \ge 0} \Delta w_{\mathrm{lo}}^{\mathrm{sm}}(d)\,[z^d] B_h(z) + O_q\!\left(q^{-\delta n}\right) \;=\; \frac{\mathfrak S_q(h)}{n^2} + O_q\!\left(q^{-\delta n}\right).
+\end{equation}
+
+为计算 $\E[J_h(F) M_{\mathrm{lo}}^{\mathrm{sm}}(F)\Gamma_{\mathrm{lo}}^{\mathrm{sm}}(F+h)]$，将~\eqref{eq:smooth-mangoldt-id} 中的 $\Gamma_{\mathrm{lo}}^{\mathrm{sm}}(F+h) = M_{\mathrm{lo}}^{\mathrm{sm}}(F+h) - L(F+h) + H_\delta^{\mathrm{sm}}(F+h)$ 代入。由~\eqref{eq:ch1-eval} 与~\eqref{eq:ch2-eval}，前两项相消至误差 $O_q(q^{-\delta n})$（因 $\delta < 5 \cdot 10^{-5} < 0.00035$），余下 $\E[J_h(F) M_{\mathrm{lo}}^{\mathrm{sm}}(F) H_\delta^{\mathrm{sm}}(F+h)]$。该余项中 $i < (\frac{1}{2} - \delta)n$ 且 $j \in [(\frac{1}{2} - 2\delta)n, (\frac{1}{2} + 2\delta)n] \subset [0.4999 n, 0.5001 n]$。若 $i + j + t_0 > n$，则 $i > (1 - 0.5001 - 0.0004)n = 0.4995 n > 0.499 n$，故 $(i, j)$ 落入角区 $[0.499 n, 0.501 n]^2$；将命题~\ref{prop:crt-corner} 对全部 $O(n^2)$ 组指标对求和得 $O_q(n^2 q^{-0.00035 n})$。在 $i + j + t_0 \le n$ 的中国剩余定理区域内，二维分部求和产生 $\sum_{i, j \ge 0} \Delta w_{\mathrm{lo}}^{\mathrm{sm}}(i)\,\Delta h_\delta(j)\, a_{i, j}$。因为 $h_\delta(t)$ 在 $t \le \frac{1}{2} - 2\delta$ 上为零，当 $j < 0.4999 n - 1$ 时 $\Delta h_\delta(j) = 0$，且处处满足 $|\Delta h_\delta(j)| \ll_\psi 1/n$；故无主项，中国剩余定理区域之和为 $O_{q,\psi}(q^{-0.12 n})$。于是
+\[
+\E\bigl[J_h(F) M_{\mathrm{lo}}^{\mathrm{sm}}(F) \Gamma_{\mathrm{lo}}^{\mathrm{sm}}(F+h)\bigr] \;=\; O_{q,\psi}\!\left(q^{-\delta n}\right).
+\]
+作代换 $G = F + h$ 并对 $-h \in \mathcal J_n(q)$ 应用同一估计，即知 $\E[J_h(F)\Gamma_{\mathrm{lo}}^{\mathrm{sm}}(F) M_{\mathrm{lo}}^{\mathrm{sm}}(F+h)]$ 满足同阶上界。
+
+余下处理各领圈项。对于 $\E[J_h(F) H_\delta^{\mathrm{sm}}(F) H_\delta^{\mathrm{sm}}(F+h)]$，其支集上的每对指标 $(i, j)$ 均满足 $i, j \in [0.4999 n, 0.5001 n] \subset [0.499 n, 0.501 n]$，将命题~\ref{prop:crt-corner} 对全部 $O(n^2)$ 组指标对求和即得 $O_{q,\psi}(n^2 q^{-0.00035 n})$。对于 $\E[J_h(F) H_\delta^{\mathrm{sm}}(F) L(F+h)]$，在 $Y = F + h$ 处代入拼接分解~\eqref{eq:splice-split}。在 $\E[J_h(F) H_\delta^{\mathrm{sm}}(F) M_g(F+h)]$ 中，每对指标满足 $i \le (\frac{1}{2} + 2\delta)n < 0.5001 n$ 与 $j \le 0.4993 n$；因 $t_0 \le 0.0004 n$，有
+\[
+i + j + t_0 \;<\; (0.5001 + 0.4993 + 0.0004)n \;=\; 0.9998 n \;<\; n,
+\]
+中国剩余定理余量超过 $0.0002 n$。故截断公式对全部指标对 $(i, j)$ 适用，对 $\Delta h_\delta(i)\,\Delta g(j)$ 作二维分部求和得 $O_{q,g,\psi}(n^2 q^{-0.00035 n})$（因 $i < 0.4999 n - 1$ 时 $\Delta h_\delta(i) = 0$）。在 $\E[J_h(F) H_\delta^{\mathrm{sm}}(F) M_{w-g}(F+h)]$ 中，指标位于 $[0.4999 n, 0.5001 n] \times [0.4991 n, 0.5 n]$。在 $\E[J_h(F) H_\delta^{\mathrm{sm}}(F) \Gamma_{w-g}(F+h)]$ 中，改写 $\Gamma_{w-g}(F+h) = \sum_{D \mid F+h} (w - g)(1 - \frac{\deg D}{n})\mu(D)$ 后除子次数 $j = \deg D$ 位于 $[0.5 n, 0.5009 n]$。两项均值均落在角区 $[0.499 n, 0.501 n]^2$ 内，各贡献 $O_{q,g,\psi}(n^2 q^{-0.00035 n})$。对 $\E[J_{-h}(G) H_\delta^{\mathrm{sm}}(G) L(G - h)]$ 施以相同论证，并注意到当 $n \ge n_0(q, \delta)$ 时因 $\delta < 5 \cdot 10^{-5} < 0.00035$ 有 $n^2 q^{-0.00035 n} \ll_{q,\delta} q^{-\delta n}$，即证得~\eqref{eq:outer-shell-reduction}。
+\end{proof}
+
+\subsection{光滑-粗糙分解与光滑主导情形}
+\label{subsec:case2}
+
+由命题~\ref{prop:outer-shell}，核心任务归结为对所有 $h \in \mathcal J_n(q)$ 估计
+\begin{equation}
+\label{eq:collar-target}
+\mathcal C(n, h; \delta) \;:=\; \E_{F \in \M_n}\!\Bigl[J_h(F)\,\bigl|H_\delta^{\mathrm{sm}}(F)\bigr|\,\bigl|\Gamma_g(F+h)\bigr|\Bigr].
+\end{equation}
+设光滑阈值为 $y := \delta n$。每个首一多项式 $F \in \M_n$ 唯一分解为 $F = U_{\mathrm{sm}} U_{\mathrm{rg}}$，其中 $U_{\mathrm{sm}}$ 的每个不可约因子次数小于 $y$，$U_{\mathrm{rg}}$ 的每个不可约因子次数至少为 $y$。记 $\operatorname{sfh}(F) := \prod_{P^a \parallel F,\, a \ge 2} P^a$ 为 $F$ 的满平方部分（squarefull），定义例外集
+\[
+\mathcal E_{\mathrm{exc}} \;:=\; \bigl\{F \in \M_n : \exists P \in \mathcal P,\ \deg P \ge y,\ P^2 \mid F\bigr\} \;\cup\; \bigl\{F \in \M_n : \deg(\operatorname{sfh}(F)) > y\bigr\}.
+\]
+可以以 $\delta n$ 的指数衰减代价舍去 $\mathcal E_{\mathrm{exc}}$。事实上，第一个子集的密度至多为 $\sum_{d \ge y} \sum_{P \in \mathcal P_d} q^{-2d} \le \sum_{d \ge y} q^{-d} \ll_q q^{-y}$。对于第二个子集，每个 $s$ 次首一满平方多项式 $S$ 唯一表为 $S = A^2 B^3$（$B$ 无平方因子），故 $s$ 次首一满平方多项式至多有 $\sum_{0 \le b \le s/3} q^{(s-b)/2} \ll_q q^{s/2}$ 个，密度满足
+\[
+q^{-n}\,\#\bigl\{F \in \M_n : \deg(\operatorname{sfh}(F)) > y\bigr\} \;\ll_q\; \sum_{s > y} q^{-s/2} \;\ll_q\; q^{-y/2}.
+\]
+因在 $[0, 1]$ 上有 $|h_\delta(t)| < 1$ 与 $|g(t)| \le \frac{1}{2}$，逐点成立 $|H_\delta^{\mathrm{sm}}(F)| \le \tau(F)$ 与 $|\Gamma_g(F+h)| \le \tau(F+h)$，其中 $\tau$ 为首一除数函数。结合 $\E[\tau(F)^4] \ll_q n^{15}$ 与 Cauchy--Schwarz 不等式，得
+\begin{equation}
+\label{eq:exc-bound}
+\E_{F \in \M_n}\!\Bigl[\mathbf{1}_{\mathcal E_{\mathrm{exc}}}(F)\, J_h(F)\,\bigl|H_\delta^{\mathrm{sm}}(F)\bigr|\,\bigl|\Gamma_g(F+h)\bigr|\Bigr] \;\ll_q\; n^{15/2}\, q^{-\delta n / 4} \;\ll_{q,\delta}\; q^{-0.2 \delta n}.
+\end{equation}
+
+将其余多项式 $F \in \M_n \setminus \mathcal E_{\mathrm{exc}}$ 分为两种互补情形：情形 $1$（粗糙主导）满足 $\deg U_{\mathrm{sm}} \le 0.40 n$，从而 $\deg U_{\mathrm{rg}} \ge 0.60 n$ 且 $U_{\mathrm{rg}}$ 无平方因子；情形 $2$（光滑主导）满足 $\deg U_{\mathrm{sm}} > 0.40 n$。分别记其对~\eqref{eq:collar-target} 的贡献为 $\mathcal C_1(n, h; \delta)$ 与 $\mathcal C_2(n, h; \delta)$。下面先用 Rankin 技巧与合并二进 Bonferroni 筛解决情形 $2$。
+
+\begin{proposition}[光滑主导情形]
+\label{prop:collar-case2}
+固定素数幂 $q \ge 2$ 与 $\delta \in (0, 5 \cdot 10^{-5})$。对所有充分大的 $n \ge n_0(q, \delta)$ 与所有 $h \in \mathcal J_n(q)$，有
+\begin{equation}
+\label{eq:case2-bound}
+\mathcal C_2(n, h; \delta) \;\ll_{q, g, \psi}\; \frac{\mathfrak S_q(h)}{n^2}\, e^{-0.03/\delta}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+设 $F \in \M_n \setminus \mathcal E_{\mathrm{exc}}$ 满足 $\deg U_{\mathrm{sm}} > 0.40 n$。因为 $\deg(\operatorname{sfh}(U_{\mathrm{sm}})) \le \deg(\operatorname{sfh}(F)) \le \delta n$，$U_{\mathrm{sm}}$ 的互异不可约因子满足
+\[
+\sum_{P \mid U_{\mathrm{sm}}} \deg P \;\ge\; \deg U_{\mathrm{sm}} - \deg(\operatorname{sfh}(U_{\mathrm{sm}})) \;>\; 0.40 n - \delta n.
+\]
+取参数 $\kappa := 0.1$ 应用 Rankin 技巧，得
+\begin{equation}
+\label{eq:case2-rankin}
+\mathbf{1}_{\deg U_{\mathrm{sm}} > 0.40 n,\, F \notin \mathcal E_{\mathrm{exc}}} \;\le\; e^{-0.04/\delta + 0.1} \prod_{P \mid U_{\mathrm{sm}}} e^{0.1 \deg P / (\delta n)}.
+\end{equation}
+
+接着对 $H_\delta^{\mathrm{sm}}(F)$ 与 $\Gamma_g(F+h)$ 同时应用 Fourier 反演。由~\eqref{eq:smooth-weights} 与~\eqref{eq:reflected-splice}，有
+\begin{align*}
+\bigl|H_\delta^{\mathrm{sm}}(F)\bigr| &\;\le\; \delta \int_{-\infty}^{\infty} |\widehat{\psi}(\xi)| \prod_{P \mid F} \bigl|1 - e^{2\pi i (\xi/\delta)\deg P / n}\bigr|\, d\xi, \\
+\bigl|\Gamma_g(F+h)\bigr| &\;\le\; \int_{-\infty}^{\infty} |\widehat{f}(t)| \prod_{P \mid F+h} \bigl|1 - e^{2\pi i t \deg P / n}\bigr|\, dt.
+\end{align*}
+固定 $(\xi, t) \in \mathbb{R}^2$，定义素因子权函数
+\[
+\omega_F(P) \;:=\; \bigl|1 - e^{2\pi i (\xi/\delta)\deg P / n}\bigr|\cdot
+\begin{cases}
+e^{0.1 \deg P / (\delta n)}, & \deg P < \delta n, \\
+1, & \deg P \ge \delta n,
+\end{cases}
+\qquad
+\omega_Y(P) \;:=\; \bigl|1 - e^{2\pi i t \deg P / n}\bigr|.
+\]
+对每个素多项式 $P$，有 $0 \le \omega_F(P) \le \beta_F := 2 e^{0.1}$ 及 $0 \le \omega_Y(P) \le \beta_Y := 2$。设定小素因子截断
+\[
+z_F \;:=\; \left\lfloor \frac{\delta n}{1000(1 + |\xi|)} \right\rfloor, \qquad z_Y \;:=\; \left\lfloor \frac{n}{1000(1 + |t|)} \right\rfloor,
+\]
+并记 $z_{\min} := \min(z_F, z_Y)$，$z_{\max} := \max(z_F, z_Y)$。当 $\deg P \le z_F$ 时，$\omega_F(P) \le e^{0.0001}\cdot 2\pi |\xi|\deg P / (\delta n) < 0.01 < 1$；同理，当 $\deg P \le z_Y$ 时，$\omega_Y(P) < 0.01 < 1$。
+
+对大素因子采用顺序装箱（next-fit packing）控制。对任意首一多项式 $G \in \M_n$、阈值 $z \ge 0$ 及上界 $\beta \ge 2$，$G$ 中次数超过 $0.01 n$ 的不可约因子至多有 $100$ 个。其余次数落在 $(z, 0.01 n]$ 内的不可约因子可贪心地编组为若干次数不超过 $0.01 n$ 的无平方因子块 $D_1, \dots, D_k$，使每对相邻块的总次数均超过 $0.01 n$。于是 $k \le 200$，由算术-几何平均不等式得
+\begin{equation}
+\label{eq:next-fit-packing}
+\prod_{\substack{P \mid G \\ \deg P > z}} \beta \;\le\; \beta^{100} \prod_{j=1}^{k} \beta^{\omega(D_j)} \;\le\; \beta^{100} \sum_{\substack{D \mid G \\ \deg D \le 0.01 n \\ P^-(D) > z}} \mu^2(D)\, \bigl(\beta^{200}\bigr)^{\omega(D)},
+\end{equation}
+其中 $P^-(D)$ 表示 $D$ 的最小不可约因子次数（约定 $P^-(1) = +\infty$）。分别对 $(G, z, \beta) = (F, z_F, \beta_F)$ 与 $(F+h, z_Y, \beta_Y)$ 应用~\eqref{eq:next-fit-packing}，得满足 $\deg D_F, \deg D_Y \le 0.01 n$ 的无平方因子除子 $D_F \mid F$ 与 $D_Y \mid F+h$。在事件 $J_h(F) = 1$ 上，自动满足 $(D_F D_Y, h) = 1$ 且 $(D_F, D_Y) = 1$。
+
+对一次不可约多项式采用平凡界 $\omega_F(P) \le \beta_F$ 与 $\omega_Y(P) \le \beta_Y$，至多损失依赖于 $q$ 的常数因子。对满足 $2 \le \deg P \le z_{\min}$ 的不可约多项式，每当 $P \nmid h$ 时事件 $P \mid F$ 与 $P \mid F+h$ 互斥，不能将 $F$ 与 $F+h$ 的筛分开相乘。为此逐点合并两筛：对满足 $J_h(F) = 1$ 的每个 $F \in \M_n$ 及满足 $2 \le \deg P \le z_{\min}$ 的每个 $P \in \mathcal P$，令
+\[
+X_P(F) \;:=\;
+\begin{cases}
+\mathbf{1}_{P \mid F}, & P \mid h, \\
+\bigl(1 - \omega_F(P)\bigr)\mathbf{1}_{P \mid F} + \bigl(1 - \omega_Y(P)\bigr)\mathbf{1}_{P \mid F+h}, & P \nmid h.
+\end{cases}
+\]
+由于 $0 \le \omega_F(P), \omega_Y(P) < 1$ 且 $P \nmid h$ 时 $\mathbf{1}_{P \mid F}\mathbf{1}_{P \mid F+h} = 0$，总有 $X_P(F) \in [0, 1]$ 及
+\[
+J_h(F) \prod_{\substack{P \mid F \\ 2 \le \deg P \le z_{\min}}} \omega_F(P) \prod_{\substack{P \mid F+h \\ 2 \le \deg P \le z_{\min}}} \omega_Y(P) \;\le\; \prod_{2 \le \deg P \le z_{\min}} \bigl(1 - X_P(F)\bigr).
+\]
+若 $x_1, \dots, x_m \in [0, 1]$ 且 $\ell \ge 0$ 为整数，将 $x_j$ 视为独立事件的概率并应用截断容斥原理（即 Bonferroni 不等式；其在组合筛法中的用法参见~\cite[第~6~章]{FriedlanderIwaniec2010}），即得
+\begin{equation}
+\label{eq:pointwise-bonferroni}
+\prod_{j=1}^{m} (1 - x_j) \;\le\; \sum_{r = 0}^{2\ell} (-1)^r \sum_{\substack{S \subseteq \{1, \dots, m\} \\ |S| = r}} \prod_{j \in S} x_j.
+\end{equation}
+将 $\{P \in \mathcal P : 2 \le \deg P \le z_{\min}\}$ 划分为二进次数带
+\[
+I_k \;:=\; \bigl\{P \in \mathcal P : 2 \le \deg P \le z_{\min},\ 2^{-k-1} z_{\min} < \deg P \le 2^{-k} z_{\min}\bigr\} \qquad (k \ge 0),
+\]
+在每个带 $I_k$ 上以截断阶 $2\ell_k := 2(k + 2)$ 应用~\eqref{eq:pointwise-bonferroni}。将各非空带相乘，得到支集在无平方因子乘积 $E_{\min}$ 上的非负筛上界，其次数满足
+\[
+\sum_{k = 0}^{\infty} 2(k + 2)\, 2^{-k} z_{\min} \;=\; 12 z_{\min} \;\le\; 0.012 n.
+\]
+而且整除 $E_{\min}$ 的每个素因子次数均不超过 $z_{\min}$，故自动与 $D_F D_Y$ 互素。
+
+下面处理上段区间 $(z_{\min}, z_{\max}]$。先设 $z_F \le z_Y$，即 $z_{\min} = z_F$、$z_{\max} = z_Y$（$z_Y < z_F$ 的情形对换 $F$ 与 $F+h$ 并将 $D_F$ 换成 $D_Y$ 对称处理）。对满足 $z_F < \deg P \le z_Y$ 的每个 $P \in \mathcal P$，当 $P \mid h$ 时令 $Z_P(F) := \mathbf{1}_{P \mid F}$，当 $P \nmid h$ 时令 $Z_P(F) := (1 - \omega_Y(P))\mathbf{1}_{P \mid F+h}$。若 $P \mid D_F$，则在事件 $J_h(F)\mathbf{1}_{D_F \mid F} = 1$ 上有 $P \nmid h$ 与 $P \mid F$，从而 $P \nmid F+h$ 且 $Z_P(F) = 0$。故在施筛前即可从 $\prod_{z_F < \deg P \le z_Y} (1 - Z_P(F))$ 中剔除整除 $D_F$ 的素因子，保证上段筛产生的每个模 $E_Y$ 均满足 $(D_F, E_Y) = 1$。将 $\{P \in \mathcal P : \max(2, z_F + 1) \le \deg P \le z_Y,\ P \nmid D_F\}$ 自顶向下划分为二进次数带并取截断阶 $2(k + 2)$，便得到支集在与 $D_F D_Y E_{\min}$ 互素且次数满足 $\deg E_Y \le 12 z_Y \le 0.012 n$ 的无平方因子乘积 $E_Y$ 上的非负上界筛。
+
+在所得关于 $(D_F, D_Y, E_{\min}, E_Y)$ 的四重展开中，每一项的总模次数满足
+\[
+\deg(D_F D_Y E_{\min} E_Y) \;\le\; 0.01 n + 0.01 n + 0.012 n + 0.012 n \;=\; 0.044 n \;<\; n,
+\]
+且四个模两两互素。由中国剩余定理，关于 $F \in \M_n$ 的均值在每一项上完全分解。对每个 $2 \le \deg P \le z_{\min}$ 的 $P \in \mathcal P$，局部均值 $p_P := \E[X_P(F)]$ 在 $P \mid h$ 时等于 $|P|^{-1}$，在 $P \nmid h$ 时等于 $(2 - \omega_F(P) - \omega_Y(P))/|P|$。因为 $|P| \ge q^2 \ge 4$，有 $p_P \le 2/|P| \le \frac{1}{2}$，故 $1 - p_P \ge e^{-2 p_P}$。在每个二进带 $I_k$ 上，素多项式定理~\cite[定理~2.2]{Rosen2002} 给出 $\pi_q(d) \le q^d/d$，从而带和 $S_k := \sum_{P \in I_k} p_P$ 满足 $S_k \le 2(\log 2 + \frac{1}{2}) < 2.4$。由此带 $I_k$ 上的 Bonferroni 余项满足
+\[
+\left|\sum_{r = 0}^{2(k+2)} (-1)^r \sum_{\substack{S \subseteq I_k \\ |S| = r}} \prod_{P \in S} p_P - \prod_{P \in I_k} (1 - p_P)\right| \;\le\; \frac{S_k^{2k+5}}{(2k+5)!}\, e^{S_k} \;\le\; \frac{(2.4)^{2k+5}}{(2k+5)!}\, e^{7.2} \prod_{P \in I_k} (1 - p_P).
+\]
+对所有 $k \ge 0$ 连乘仅损失绝对常数因子。同一计算适用于 $(z_F, z_Y]$ 上的上段二进带，此时 $p_P \le 1/|P|$ 且剔除 $P \mid D_F$ 只会减小各带和。补回被剔除的因子 $\prod_{P \mid D_F,\, z_F < \deg P \le z_Y} (1 - p_P)^{-1} \le 2^{\omega(D_F)}$ 只需将 $D_F$ 上的装箱权增至 $\alpha_F := 2 \beta_F^{200}$（在 $z_Y < z_F$ 时对称取 $\alpha_Y := 2 \beta_Y^{200}$）。
+
+现在计算局部 Euler 乘积。当 $2 \le \deg P \le z_{\min}$ 时，有恒等式
+\[
+1 - \frac{1}{|P|} \;=\; \left(1 - \frac{1}{|P|}\right)^2 \sigma_h(P) \quad (P \mid h), \qquad
+1 - \frac{2}{|P|} \;=\; \left(1 - \frac{1}{|P|}\right)^2 \sigma_h(P) \quad (P \nmid h),
+\]
+其中 $P \mid h$ 时 $\sigma_h(P) = (1 - |P|^{-1})^{-1}$，$P \nmid h$ 时 $\sigma_h(P) = 1 - (|P| - 1)^{-2}$。对 $P \nmid h$，来自 $\omega_F(P) + \omega_Y(P)$ 的扰动满足
+\[
+\frac{1 - (2 - \omega_F(P) - \omega_Y(P))/|P|}{1 - 2/|P|} \;=\; 1 + \frac{\omega_F(P) + \omega_Y(P)}{|P| - 2} \;\le\; \exp\!\left(\frac{2\omega_F(P) + 2\omega_Y(P)}{|P|}\right).
+\]
+由于 $\sum_{2 \le \deg P \le z_F} \omega_F(P)/|P| \ll \frac{1 + |\xi|}{\delta n} z_F \le 10^{-3}$ 且同理 $\sum_{2 \le \deg P \le z_Y} \omega_Y(P)/|P| \ll 10^{-3}$，这些指数扰动合起来为 $O(1)$。在上段 $z_F < \deg P \le z_Y$ 中，当 $P \mid h$ 时 $1 - |P|^{-1} \le (1 - |P|^{-1})\sigma_h(P)$，当 $P \nmid h$ 时 $1 - |P|^{-1} = (1 - |P|^{-1})\sigma_h(P)\cdot\sigma_h(P)^{-1}$ 且 $\prod_{|P| \ge 4} \sigma_h(P)^{-1} \ll_q 1$。应用 $\Fq[T]$ 上的 Mertens 估计（\cite[第~2~章]{Rosen2002}）与第~\ref{sec:prelim}~节的相对奇异级数界~\eqref{eq:rel-sing-series}，合并后的小素因子乘积满足
+\[
+\left(\prod_{2 \le \deg P \le z_F}\left(1 - \frac{1}{|P|}\right)\right)\left(\prod_{2 \le \deg P \le z_Y}\left(1 - \frac{1}{|P|}\right)\right) \prod_{2 \le \deg P \le z_{\max}} \sigma_h(P) \;\ll_q\; \frac{\mathfrak S_q(h)}{(z_F + 1)(z_Y + 1)}.
+\]
+对任意 $z_F \ge 0$（包括仅在 $\delta n < 1000(1 + |\xi|)$ 时出现的 $z_F = 0$），均有 $(z_F + 1)^{-1} \ll \frac{1 + |\xi|}{\delta n}$ 以及
+\[
+\sum_{\substack{\deg D_F \le 0.01 n \\ P^-(D_F) > z_F}} \frac{\mu^2(D_F)\,\alpha_F^{\omega(D_F)}}{|D_F|} \;\le\; \prod_{z_F < \deg P \le 0.01 n} \left(1 + \frac{\alpha_F}{|P|}\right) \;\ll_q\; \left(\frac{0.01 n + 1}{z_F + 1}\right)^{\alpha_F} \;\ll_q\; \left(\frac{1 + |\xi|}{\delta}\right)^{\alpha_F}.
+\]
+同理，对任意 $z_Y \ge 0$（包括 $z_Y = 0$），有 $(z_Y + 1)^{-1} \ll \frac{1 + |t|}{n}$ 且 $D_Y$ 和为 $\ll_q (1 + |t|)^{\alpha_Y}$。将这些界与 Rankin 前置因子~\eqref{eq:case2-rankin} 及来自 $H_\delta^{\mathrm{sm}}$ 的因子 $\delta$ 相乘，并在 $(\xi, t) \in \mathbb{R}^2$ 上对 $|\widehat{\psi}(\xi)|\,|\widehat{f}(t)|$ 积分（因 $\widehat{\psi}$ 与 $\widehat{f}$ 均属 Schwartz 类而收敛），即得
+\[
+\mathcal C_2(n, h; \delta) \;\ll_{q, g, \psi}\; \frac{\mathfrak S_q(h)}{n^2} \cdot \delta \cdot \frac{1}{\delta} \cdot \delta^{-\alpha_F}\, e^{-0.04/\delta} \;\ll_{q, g, \psi}\; \frac{\mathfrak S_q(h)}{n^2}\, e^{-0.03/\delta},
+\]
+这里用到了 $\delta^{-\alpha_F} e^{-0.01/\delta}$ 在 $(0, 5 \cdot 10^{-5})$ 上有界。
+\end{proof}
+
+\section{分层 $L^2$ 相消与定理~\ref{thm:smooth-collar} 的证明}
+\label{sec:stratified-l2}
+
+下面估计粗糙主导贡献 $\mathcal C_1(n, h; \delta)$，其中 $F = U_{\mathrm{sm}} U_{\mathrm{rg}} \in \M_n \setminus \mathcal E_{\mathrm{exc}}$ 满足 $\deg U_{\mathrm{sm}} \le 0.40 n$、$\deg U_{\mathrm{rg}} \ge 0.60 n$，且 $U_{\mathrm{rg}} = P_1 \cdots P_r$ 是若干互异首一不可约多项式之积，各次数 $d_i \ge y = \delta n$。论证分两步展开。首先，固定 $U_{\mathrm{sm}}$ 与次数数组 $\mathbf d = (d_1, \dots, d_r)$ 后，领圈权 $H_\delta^{\mathrm{sm}}(U_{\mathrm{sm}} P_1 \cdots P_r)$ 与互异不可约多项式 $P_i \in \mathcal P_{d_i}$ 的具体选取无关，因而可借由固定上界筛与曲线上的 Weil Riemann 猜想~\cite{Weil1948Curves} 将 $|\Gamma_g(F+h)|$ 去掉。其次，利用逐层 Cauchy--Schwarz 不等式、精确线性因子恒等式与离散 Parseval 公式估计所得关于 $(U_{\mathrm{sm}}, \mathbf d)$ 的分层和。
+
+\subsection{借由 Weil Riemann 猜想解耦移位因子}
+\label{subsec:case1-decouple}
+
+对任意 $y$-光滑首一多项式 $U_{\mathrm{sm}}$ 及任意整数 $m \in \mathbb{Z}$，定义
+\begin{equation}
+\label{eq:phi-sm-def}
+\Phi_{\mathrm{sm}}(m) \;:=\; \sum_{V \mid U_{\mathrm{sm}}} \mu(V)\, h_\delta\!\left(\frac{m + \deg V}{n}\right).
+\end{equation}
+对任意 $r \ge 1$ 与整数数组 $\mathbf d = (d_1, \dots, d_r)$，令
+\begin{equation}
+\label{eq:H-tuple-def}
+H_\delta^{\mathrm{sm}}(U_{\mathrm{sm}}; \mathbf d) \;:=\; \sum_{S \subseteq \{1, \dots, r\}} (-1)^{|S|}\,\Phi_{\mathrm{sm}}\!\left(\sum_{i \in S} d_i\right).
+\end{equation}
+每当 $P_1, \dots, P_r$ 为次数 $d_1, \dots, d_r \ge y$ 的两两互异不可约多项式时，$U_{\mathrm{sm}} P_1 \cdots P_r$ 的每个首一无平方因子除子 $D$ 均唯一表为 $D = V \prod_{i \in S} P_i$，其中 $V \mid U_{\mathrm{sm}}$ 无平方因子且 $S \subseteq \{1, \dots, r\}$（无论 $U_{\mathrm{sm}}$ 是否无平方因子）。因此 $H_\delta^{\mathrm{sm}}(U_{\mathrm{sm}} P_1 \cdots P_r) = H_\delta^{\mathrm{sm}}(U_{\mathrm{sm}}; \mathbf d)$ 仅依赖于 $U_{\mathrm{sm}}$ 与 $\mathbf d$。
+
+\begin{proposition}[粗糙主导解耦]
+\label{prop:case1-decouple}
+固定素数幂 $q \ge 2$ 与 $\delta \in (0, 5 \cdot 10^{-5})$。对所有充分大的 $n \ge n_0(q, \delta)$ 与所有 $h \in \mathcal J_n(q)$，有
+\begin{align}
+\label{eq:case1-reduced}
+\frac{n^2}{\mathfrak S_q(h)}\, \mathcal C_1(n, h; \delta) \;\ll_{q, g}\;& n \sum_{\substack{U_{\mathrm{sm}}\text{ 为 }y\text{-光滑} \\ \deg U_{\mathrm{sm}} \le 0.40 n}} \frac{1}{|U_{\mathrm{sm}}|} \left(\frac{|U_{\mathrm{sm}}|}{\phi(U_{\mathrm{sm}})}\right)^2 \sum_{r = 2}^{\lfloor 1/\delta \rfloor} \frac{1}{r!} \sum_{\substack{d_1 + \dots + d_r = n - \deg U_{\mathrm{sm}} \\ d_i \ge \delta n}} \frac{\bigl|H_\delta^{\mathrm{sm}}(U_{\mathrm{sm}}; \mathbf d)\bigr|}{d_1 \cdots d_r} \nonumber \\
+&+ O_{q, g, \delta}\!\left(q^{-0.2 \delta n}\right).
+\end{align}
+\end{proposition}
+
+\begin{proof}
+先用~\eqref{eq:reflected-splice} 对 $|\Gamma_g(F+h)|$ 作 Fourier 反演：
+\[
+\bigl|\Gamma_g(F+h)\bigr| \;\le\; \int_{-\infty}^{\infty} |\widehat{f}(t)| \prod_{P \mid F+h} \omega_Y(P)\, dt, \qquad \omega_Y(P) \;:=\; \bigl|1 - e^{2\pi i t \deg P / n}\bigr| \;\le\; 2.
+\]
+固定 $t \in \mathbb{R}$，令 $z_Y := \lfloor \frac{n}{1000(1 + |t|)} \rfloor$，再固定满足 $(U_{\mathrm{sm}}, h) = 1$ 且 $\deg U_{\mathrm{sm}} \le 0.40 n$ 的 $y$-光滑首一多项式 $U_{\mathrm{sm}}$。在事件 $J_h(U_{\mathrm{sm}} U_{\mathrm{rg}}) = 1$ 上，整除 $U_{\mathrm{sm}} h$ 的每个素多项式 $P$ 均不整除 $F + h$：若 $P \mid U_{\mathrm{sm}}$ 则 $P \mid F$ 且 $P \nmid h$，若 $P \mid h$ 则已被 $J_h(F) = 1$ 排除。因此构筛之前，整除 $U_{\mathrm{sm}} h$ 的素因子已不在 $\prod_{P \mid F+h} \omega_Y(P)$ 中出现。
+
+对 $F+h$ 中次数超过 $z_Y$ 的不可约因子，取 $\beta = 2$ 与 $z = z_Y$ 应用顺序装箱~\eqref{eq:next-fit-packing}，得满足 $\deg D \le 0.01 n$、$P^-(D) > z_Y$ 与 $(D, U_{\mathrm{sm}} h) = 1$ 的无平方因子除子 $D$，带权 $\alpha_Y^{\omega(D)}$（其中 $\alpha_Y := 2^{200}$）。以 $O_q(1)$ 代价舍去一次不可约因子，再对 $\{P \in \mathcal P : 2 \le \deg P \le z_Y,\ P \nmid U_{\mathrm{sm}} h\}$ 自顶向下应用二进偶阶 Bonferroni 不等式~\eqref{eq:pointwise-bonferroni}（第 $k$ 带取阶 $2(k+2)$）。因各二进带两两不交且在 $\deg P \le z_Y$ 上 $0 < 1 - \omega_Y(P) \le 1$，所得 Bonferroni 系数 $\lambda_{\mathrm{Bonf}, U_{\mathrm{sm}}, t}^+(E)$ 满足 $|\lambda_{\mathrm{Bonf}, U_{\mathrm{sm}}, t}^+(E)| \le 1$，且支集在满足 $(E, U_{\mathrm{sm}} h) = 1$、$2 \le P^-(E) \le P^+(E) \le z_Y$ 及 $\deg E \le 12 z_Y \le 0.012 n$ 的无平方因子模 $E$ 上。记 $M = D E$（于是 $(D, E) = 1$、$(M, U_{\mathrm{sm}} h) = 1$ 且 $\deg M \le 0.022 n$）与 $\lambda_{U_{\mathrm{sm}}, t}^+(M) := \alpha_Y^{\omega(D)} \lambda_{\mathrm{Bonf}, U_{\mathrm{sm}}, t}^+(E)$，即得非负上界筛
+\[
+\mathcal U_{U_{\mathrm{sm}}, t}(Y) \;:=\; 2^{100} \sum_{\substack{M = DE \\ (M, U_{\mathrm{sm}} h) = 1}} \lambda_{U_{\mathrm{sm}}, t}^+(M)\,\mathbf{1}_{M \mid Y} \;\ge\; 0,
+\]
+每当 $Y = U_{\mathrm{sm}} U_{\mathrm{rg}} + h$ 满足 $J_h(U_{\mathrm{sm}} U_{\mathrm{rg}}) = 1$ 时控制 $\prod_{P \mid Y,\, \deg P \ge 2} \omega_Y(P)$。
+
+记 $N := n - \deg U_{\mathrm{sm}} \ge 0.60 n$ 与 $U_{\mathrm{rg}} = P_1 \cdots P_r$，其中 $1 \le r \le \lfloor 1/\delta \rfloor$ 且 $d_i := \deg P_i \ge \delta n$。首先 $r = 1$ 贡献为零：因为对每个 $V \mid U_{\mathrm{sm}}$ 均有 $\deg V \le \deg U_{\mathrm{sm}} \le 0.40 n$ 且 $\operatorname{supp}(h_\delta) \subseteq [0.4999, 0.5001]$，函数 $x \mapsto \Phi_{\mathrm{sm}}(n x)$ 的支集含于 $[0.0999, 0.5001] \subset [0.09, 0.51]$；当 $r = 1$ 时 $d_1 = N \ge 0.60 n$，故 $\Phi_{\mathrm{sm}}(0) = \Phi_{\mathrm{sm}}(d_1) = 0$，从而 $H_\delta^{\mathrm{sm}}(U_{\mathrm{sm}}; (d_1)) = 0$ 恒成立。
+
+对 $r \ge 2$ 及满足 $d_1 + \dots + d_r = N$、$d_i \ge \delta n$ 的每组次数 $\mathbf d = (d_1, \dots, d_r)$，将 $|H_\delta^{\mathrm{sm}}(U_{\mathrm{sm}}; \mathbf d)|$ 提出至关于互异不可约多项式有序 $r$ 元组 $P_i \in \mathcal P_{d_i}^{(h)} := \{P \in \mathcal P_{d_i} : P \nmid h\}$ 的求和之外，并除以 $r!$。因逐点有 $\mathcal U_{U_{\mathrm{sm}}, t} \ge 0$，可放宽掉互异限制 $P_i \ne P_j$ 得上界。对每个满足 $(M, U_{\mathrm{sm}} h) = 1$ 的模 $M$，模 $M$ Dirichlet 特征的正交性给出
+\begin{equation}
+\label{eq:prod-char-expansion}
+\sum_{P_1 \in \mathcal P_{d_1}^{(h)}} \cdots \sum_{P_r \in \mathcal P_{d_r}^{(h)}} \mathbf{1}_{M \mid U_{\mathrm{sm}} P_1 \cdots P_r + h} \;=\; \frac{1}{\phi(M)} \sum_{\chi \bmod M} \overline{\chi(-h)}\, \chi(U_{\mathrm{sm}}) \prod_{i=1}^{r} \left(\sum_{P_i \in \mathcal P_{d_i}^{(h)}} \chi(P_i)\right).
+\end{equation}
+
+先估计非主特征 $\chi \ne \chi_0 \bmod M$。设 $\chi$ 由模 $M_1 \mid M$（$\deg M_1 \ge 1$）的原特征 $\chi^*$ 诱导。由曲线上的 Weil Riemann 猜想~\cite{Weil1948Curves}（参见~\cite[第~4--5~章]{Rosen2002} 及~\cite[第~11~章]{IwaniecKowalski2004}），多项式 $L$-函数 $L(u, \chi^*)$ 的次数至多为 $\deg M_1 - 1$，除当 $\chi^*$ 为偶特征（在 $\Fq^\times$ 上平凡）时可能出现一个平凡逆根 $\alpha_0 = 1$ 外，其余全部逆根均满足 $|\alpha| = q^{1/2}$。比较 $L(u, \chi^*)$ 的对数导数与 Euler 乘积，得
+\[
+\left|d \sum_{P \in \mathcal P_d} \chi^*(P) + \sum_{\substack{k \ge 2,\, k \mid d \\ P \in \mathcal P_{d/k}}} \frac{d}{k}\,\chi^*(P^k)\right| \;\le\; (\deg M_1 - 1) q^{d/2} + 1.
+\]
+因 $\frac{d}{k}\pi_q(d/k) \le q^{d/k}$，当 $d$ 充分大时 $k \ge 2$ 的素数幂和至多为 $q^{d/2} + d q^{d/3} \le 2 q^{d/2}$。又 $\mathcal P_d$ 中整除 $M h$ 的不可约多项式至多有 $(\deg M + \deg h)/d$ 个。除以 $d \ge \delta n$ 并代入 $\deg M \le 0.022 n$ 与 $\deg h < n$，对充分大的 $n$ 得
+\[
+\left|\sum_{P \in \mathcal P_d^{(h)}} \chi(P)\right| \;\le\; \frac{\deg M + 2}{d}\, q^{d/2} + \frac{\deg M + \deg h}{d} \;\le\; \frac{2}{\delta}\, q^{d/2}.
+\]
+对 $i = 1, \dots, r$ 连乘，得
+\[
+\prod_{i = 1}^{r} \left|\sum_{P_i \in \mathcal P_{d_i}^{(h)}} \chi(P_i)\right| \;\le\; \left(\frac{2}{\delta}\right)^r q^{N/2},
+\]
+这对所有 $\chi \ne \chi_0$ 与所有 $M$ 均成立，即使每个单独的 $d_i$ 均小于 $\deg M$ 亦然，因为连乘积累出了完整的平方根节省 $q^{N/2}$（$N \ge 0.60 n$）。利用 $|H_\delta^{\mathrm{sm}}(U_{\mathrm{sm}}; \mathbf d)| \le \tau(U_{\mathrm{sm}} P_1 \cdots P_r) = q^{o_q(n)}$、$\alpha_Y^{\omega(D)} = q^{o_q(n)}$ 与 $|\lambda_{\mathrm{Bonf}, U_{\mathrm{sm}}, t}^+(E)| \le 1$，对次数不超过 $0.022 n$ 的全部 $M$、次数 $m = n - N \le 0.40 n$ 的全部 $U_{\mathrm{sm}}$（至多 $q^m$ 个）以及至多 $n^{1/\delta}$ 组 $\mathbf d$ 求和。除以 $q^n = q^m q^N$ 消去 $q^m$，再对 $|\widehat{f}(t)|$ 积分，即得非主特征总贡献至多为
+\[
+O_{q, g, \delta}\!\left(q^{(0.022 - 0.30 + o_q(1))n}\right) \;=\; O_{q, g, \delta}\!\left(q^{-0.27 n}\right).
+\]
+
+次计算~\eqref{eq:prod-char-expansion} 中的主特征 $\chi = \chi_0 \bmod M$。对每个 $i$，有
+\[
+\sum_{P_i \in \mathcal P_{d_i}^{(h)}} \chi_0(P_i) \;=\; \tilde\pi_q(d_i; h) - \omega_{d_i}(M),
+\]
+其中 $\tilde\pi_q(d; h) := |\mathcal P_d^{(h)}|$，$\omega_d(M) := \#\{P \in \mathcal P_d^{(h)} : P \mid M\}$。由素多项式定理~\cite[定理~2.2]{Rosen2002}，对充分大的 $n$ 有 $\frac{q^{d_i}}{2 d_i} \le \tilde\pi_q(d_i; h) \le \frac{q^{d_i}}{d_i}$，而 $\omega_{d_i}(M) \le \frac{\deg M}{d_i} \le \frac{1}{\delta}$。展开 $\prod_{i=1}^r (\tilde\pi_q(d_i; h) - \omega_{d_i}(M))$，每个至少含一个 $\omega_{d_i}(M)$ 的交叉项模长均不超过 $O_\delta(\frac{n}{q^{\delta n}}) \frac{q^N}{d_1 \cdots d_r}$。这些交叉项对 $M = D E$ 的和可直接用 $L^1$ 界估计而不必借助 $E$ 的相消：因 $|\lambda_{\mathrm{Bonf}, U_{\mathrm{sm}}, t}^+(E)| \le 1$，对任意 $z_Y \ge 0$（包括 $z_Y = 0$，此时 $0.01 n < 10(1 + |t|)$）有
+\begin{align*}
+\sum_{\substack{M = DE \\ (M, U_{\mathrm{sm}} h) = 1}} \frac{|\lambda_{U_{\mathrm{sm}}, t}^+(M)|}{\phi(M)}
+&\;\le\; \left(\prod_{z_Y < \deg P \le 0.01 n} \left(1 + \frac{\alpha_Y}{|P| - 1}\right)\right)
+\left(\prod_{2 \le \deg P \le z_Y} \left(1 + \frac{1}{|P| - 1}\right)\right) \\
+&\;\ll_q\; (1 + |t|)^{\alpha_Y} n.
+\end{align*}
+结合 $|H_\delta^{\mathrm{sm}}(U_{\mathrm{sm}}; \mathbf d)| \le 2^{\omega(U_{\mathrm{sm}}) + r}$ 与 $\sum_{\deg U_{\mathrm{sm}} \le 0.40 n} 2^{\omega(U_{\mathrm{sm}})}/|U_{\mathrm{sm}}| \ll_q n^2$，并对 $|\widehat{f}(t)|$ 积分，可知交叉项对 $\frac{n^2}{\mathfrak S_q(h)} \mathcal C_1$ 的贡献为 $O_{q, g, \delta}(n^6 q^{-\delta n}) \ll_{q, g, \delta} q^{-0.2 \delta n}$。
+
+最后计算主项首项 $\prod_{i=1}^r \tilde\pi_q(d_i; h) \le \frac{q^N}{d_1 \cdots d_r}$ 乘以
+\[
+\sum_{\substack{M = DE \\ (M, U_{\mathrm{sm}} h) = 1}} \frac{\lambda_{U_{\mathrm{sm}}, t}^+(M)}{\phi(M)} \;=\; \left(\sum_{\substack{\deg D \le 0.01 n \\ P^-(D) > z_Y,\ (D, U_{\mathrm{sm}} h) = 1}} \frac{\mu^2(D)\,\alpha_Y^{\omega(D)}}{\phi(D)}\right)\left(\sum_{\substack{E \\ (E, U_{\mathrm{sm}} h) = 1}} \frac{\lambda_{\mathrm{Bonf}, U_{\mathrm{sm}}, t}^+(E)}{\phi(E)}\right).
+\]
+如上所述，$D$ 和为 $\ll_q (1 + |t|)^{\alpha_Y}$。在 $E$ 和中，第 $k$ 带内每个素多项式 $P$ 满足 $|P| \ge q^2 \ge 4$，故 $p_P := (1 - \omega_Y(P))/(|P| - 1) \le \frac{1}{3}$ 且 $1 - p_P \ge \frac{2}{3} > \frac{1}{2}$，带和满足 $\sum_{P \in I_k} p_P \le \frac{4}{3} \cdot 1.2 = 1.6 < 4$。于是二进 Bonferroni 余项至多带来绝对常数因子，即
+\[
+\sum_{\substack{E \\ (E, U_{\mathrm{sm}} h) = 1}} \frac{\lambda_{\mathrm{Bonf}, U_{\mathrm{sm}}, t}^+(E)}{\phi(E)} \;\ll\; \prod_{\substack{2 \le \deg P \le z_Y \\ P \nmid U_{\mathrm{sm}} h}} \left(1 - \frac{1 - \omega_Y(P)}{|P| - 1}\right) \;\ll\; \prod_{\substack{2 \le \deg P \le z_Y \\ P \nmid U_{\mathrm{sm}} h}} \left(1 - \frac{1}{|P| - 1}\right),
+\]
+其中因 $\sum_{2 \le \deg P \le z_Y} \omega_Y(P)/|P| \ll 10^{-3}$，来自 $\omega_Y(P)$ 的扰动为 $O(1)$。利用局部恒等式
+\[
+1 - \frac{1}{|P| - 1} \;=\; \left(1 - \frac{1}{|P|}\right)\sigma_h(P) \quad (P \nmid h), \qquad
+\left(1 - \frac{1}{|P|}\right)\sigma_h(P) \;=\; 1 \quad (P \mid h),
+\]
+以及对所有 $|P| \ge 3$（从而对 $U_{\mathrm{sm}}$ 的每个次数至少为 $2$ 的素因子 $P$）成立的初等不等式 $(1 - (|P|-1)^{-1})^{-1} = \frac{|P|-1}{|P|-2} \le (\frac{|P|}{|P|-1})^2$，由 $(U_{\mathrm{sm}}, h) = 1$ 乘入 $1 = \prod_{P \mid h,\, 2 \le \deg P \le z_Y} (1 - |P|^{-1})\sigma_h(P)$，再应用 Mertens 估计~\cite[第~2~章]{Rosen2002} 与相对奇异级数界~\eqref{eq:rel-sing-series}，得
+\begin{align*}
+\prod_{\substack{2 \le \deg P \le z_Y \\ P \nmid U_{\mathrm{sm}} h}} \left(1 - \frac{1}{|P| - 1}\right)
+&\;\le\; \left(\frac{|U_{\mathrm{sm}}|}{\phi(U_{\mathrm{sm}})}\right)^2
+\left(\prod_{2 \le \deg P \le z_Y}\left(1 - \frac{1}{|P|}\right)\right)\prod_{2 \le \deg P \le z_Y} \sigma_h(P) \\
+&\;\ll_q\; \left(\frac{|U_{\mathrm{sm}}|}{\phi(U_{\mathrm{sm}})}\right)^2 \frac{1 + |t|}{n}\,\mathfrak S_q(h).
+\end{align*}
+将此界与 $D$ 和 $\ll_q (1 + |t|)^{\alpha_Y}$ 相乘，在 $t \in \mathbb{R}$ 上对 $|\widehat{f}(t)|$ 积分（因 $\widehat{f}$ 属 Schwartz 类而收敛），并注意到 $q^N / q^n = |U_{\mathrm{sm}}|^{-1}$，即证得~\eqref{eq:case1-reduced}。
+\end{proof}
+
+\subsection{分层 $L^2$ 估计的三个解析引理}
+\label{subsec:analytic-lemmas}
+
+为在不损失 $\delta$ 衰减的前提下估计~\eqref{eq:case1-reduced} 的右端，以下先证三个自包含引理：从迭代差分中提取因子 $1/n$ 而不损失因子 $k$ 的代数恒等式、离散余弦核的一致上界，以及光滑部的加权 Euler 和估计。
+
+对任意整数 $d \in \mathbb{Z}$，记 $T_d$ 为作用在函数 $\Phi : \mathbb{Z} \to \mathbb{C}$ 上的前向差分算子 $(T_d \Phi)(m) := \Phi(m) - \Phi(m + d)$。
+
+\begin{lemma}[精确线性因子恒等式]
+\label{lem:linear-factor}
+设 $n \ge 1$，函数 $\Phi : \mathbb{Z} \to \mathbb{C}$ 满足 $\Phi(0) = 0$。定义 $\widetilde{\Phi} : \mathbb{Z} \to \mathbb{C}$ 为：当 $m \ne 0$ 时 $\widetilde{\Phi}(m) := \frac{n}{m}\Phi(m)$，且 $\widetilde{\Phi}(0) := 0$。则对每个整数 $k \ge 1$ 及任意 $d_1, \dots, d_k \in \mathbb{Z}$，有
+\begin{equation}
+\label{eq:linear-factor}
+\bigl(T_{d_1} \cdots T_{d_k} \Phi\bigr)(0) \;=\; -\frac{1}{n} \sum_{j = 1}^{k} d_j \left(\Bigl(\prod_{i \ne j} T_{d_i}\Bigr)\widetilde{\Phi}\right)(d_j).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+展开迭代差分得
+\[
+\bigl(T_{d_1} \cdots T_{d_k} \Phi\bigr)(0) \;=\; \sum_{S \subseteq \{1, \dots, k\}} (-1)^{|S|}\,\Phi\!\left(\sum_{i \in S} d_i\right).
+\]
+因 $\Phi(0) = 0$，空集贡献为零。对每个非空子集 $S$，代入恒等式 $\Phi(\sum_{i \in S} d_i) = \frac{1}{n}\sum_{j \in S} d_j\,\widetilde{\Phi}(\sum_{i \in S} d_i)$，再令 $S = \{j\} \cup R$（$R \subseteq \{1, \dots, k\} \setminus \{j\}$）交换求和次序，得
+\begin{align*}
+\bigl(T_{d_1} \cdots T_{d_k} \Phi\bigr)(0)
+&\;=\; \frac{1}{n} \sum_{j = 1}^{k} d_j \sum_{R \subseteq \{1, \dots, k\} \setminus \{j\}} (-1)^{|R| + 1}\,\widetilde{\Phi}\!\left(d_j + \sum_{i \in R} d_i\right) \\
+&\;=\; -\frac{1}{n} \sum_{j = 1}^{k} d_j \left(\Bigl(\prod_{i \ne j} T_{d_i}\Bigr)\widetilde{\Phi}\right)(d_j),
+\end{align*}
+此即~\eqref{eq:linear-factor}。
+\end{proof}
+
+\begin{lemma}[一致余弦核界]
+\label{lem:cosine-kernel}
+对任意整数 $1 \le a \le b$ 及任意实数 $\theta \in \mathbb{R}$，有
+\begin{equation}
+\label{eq:cosine-kernel}
+K(\theta; a, b) \;:=\; \sum_{d = a}^{b} \frac{|1 - e^{2\pi i \theta d}|^2}{d} \;\le\; 2\log\frac{b}{a} + 9.4 \;<\; 2\log\frac{b}{a} + 12.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+由关于 $\theta$ 的 $1$-周期性与偶性，不妨设 $0 < \theta \le \frac{1}{2}$（$\theta = 0$ 时结论显然）。利用 $|1 - e^{2\pi i \theta d}|^2 = 2 - 2\cos(2\pi\theta d)$，得
+\[
+K(\theta; a, b) \;=\; 2 \sum_{d = a}^{b} \frac{1}{d} - 2 \sum_{d = a}^{b} \frac{\cos(2\pi\theta d)}{d}.
+\]
+第一项满足 $2\sum_{d = a}^{b} \frac{1}{d} \le 2(\frac{1}{a} + \int_a^b \frac{dt}{t}) \le 2\log\frac{b}{a} + 2$。为估计余弦和，令 $m_1 := \lfloor \frac{1}{4\theta} \rfloor$，$m_2 := \lfloor \frac{1}{2\theta} \rfloor \ge 1$，$m_* := \max(a - 1, \min(b, m_2)) \ge 1$，并将 $d$ 的范围分为三段。当 $d \le m_1$ 时，$0 < 2\pi\theta d \le \frac{\pi}{2}$，故 $-2\cos(2\pi\theta d)/d \le 0$。当 $m_1 < d \le m_2$ 时，放缩 $-\cos(2\pi\theta d) \le 1$；若 $m_1 = 0$ 则 $m_2 = 1$，贡献至多为 $2$；若 $m_1 \ge 1$ 则 $m_2 \le 2 m_1 + 1$，从而
+\[
+2 \sum_{d = m_1 + 1}^{m_2} \frac{1}{d} \;\le\; 2\left(\frac{1}{m_1 + 1} + \log\frac{m_2}{m_1 + 1}\right) \;\le\; 2\left(\frac{1}{2} + \log 2\right) \;<\; 2.4.
+\]
+对余下范围 $m_* < d \le b$（若非空），记 $\mathcal D_m(\theta) := \sum_{d = 1}^{m} \cos(2\pi\theta d)$（$m \ge 1$）。由 Dirichlet 核恒等式及在 $(0, \frac{1}{2}]$ 上 $\sin(\pi\theta) \ge 2\theta$，有
+\[
+|\mathcal D_m(\theta)| \;=\; \left|\frac{\sin(\pi(2m + 1)\theta)}{2\sin(\pi\theta)} - \frac{1}{2}\right| \;\le\; \frac{1}{4\theta} + \frac{1}{2} \;\le\; \frac{1}{2\theta}.
+\]
+作分部求和，再由 $m_* \ge m_2 \ge \frac{1}{2\theta} - 1$ 推出 $m_* + 1 > \frac{1}{2\theta}$，得
+\[
+\left|-2 \sum_{d = m_* + 1}^{b} \frac{\cos(2\pi\theta d)}{d}\right| \;\le\; \frac{1}{\theta}\left(\frac{1}{b} + \frac{1}{m_* + 1} + \sum_{d = m_* + 1}^{b - 1}\left(\frac{1}{d} - \frac{1}{d + 1}\right)\right) \;=\; \frac{2}{\theta(m_* + 1)} \;<\; 4.
+\]
+将三段相加，即得
+\[
+K(\theta; a, b) \;\le\; 2\log\frac{b}{a} + 2 + 2.4 + 4 \;=\; 2\log\frac{b}{a} + 8.4 \;<\; 2\log\frac{b}{a} + 9.4. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[加权光滑部 Euler 界]
+\label{lem:smooth-euler}
+对任意实数 $Y \ge 1$ 与 $\xi \in \mathbb{R}$，令
+\[
+E(\xi; Y) \;:=\; \sum_{\deg P < Y} \frac{(1 - |P|^{-1})^{-4}\,|1 - e^{2\pi i \xi \deg P / Y}|^2}{(|P| - 1)(\deg P / Y)^{1/4}}.
+\]
+存在仅依赖于 $q$ 的常数 $C_q > 0$，使得对所有 $Y \ge 1$ 与 $\xi \in \mathbb{R}$ 一致地有
+\begin{equation}
+\label{eq:smooth-euler}
+E(\xi; Y) \;\le\; C_q\,(1 + |\xi|)^{1/4}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+对每个 $j \ge 1$ 次素多项式 $P$，均有 $(1 - |P|^{-1})^{-4} \le 16$、$\pi_q(j)/(q^j - 1) \le 2/j$ 及 $|1 - e^{2\pi i \xi j / Y}|^2 = 4\sin^2(\pi\xi j / Y) \le \min(4, 4\pi^2 \xi^2 j^2 / Y^2)$，故
+\[
+E(\xi; Y) \;\le\; 128\, Y^{1/4} \sum_{1 \le j < Y} \frac{\min(1, \pi^2 \xi^2 j^2 / Y^2)}{j^{5/4}}.
+\]
+若 $|\xi| \le 1$，全程采用第一界 $\pi^2 \xi^2 j^2 / Y^2$ 得
+\[
+E(\xi; Y) \;\le\; 128\pi^2 Y^{-7/4} \sum_{1 \le j < Y} j^{3/4} \;\le\; 128\pi^2 Y^{-7/4} \int_0^{Y + 1} t^{3/4}\, dt \;\ll\; 1.
+\]
+若 $|\xi| > 1$，令 $j_0 := \lfloor Y / |\xi| \rfloor \ge 0$ 并将和式在 $j_0$ 处截开。对 $1 \le j \le j_0$（$j_0 = 0$ 时为空），有 $j_0 + 1 \le 2 j_0 \le 2 Y / |\xi|$，从而
+\[
+\pi^2 \xi^2 Y^{-7/4} \sum_{j = 1}^{j_0} j^{3/4} \;\le\; \frac{4\pi^2}{7}\,\xi^2 Y^{-7/4} (j_0 + 1)^{7/4} \;\le\; \frac{4\pi^2 \cdot 2^{7/4}}{7}\,|\xi|^{1/4}.
+\]
+对 $j > j_0$ 分两种情形。若 $j_0 = 0$（即 $Y < |\xi|$），则
+\[
+Y^{1/4} \sum_{j \ge 1} j^{-5/4} \;\le\; 5 Y^{1/4} \;<\; 5 |\xi|^{1/4}.
+\]
+若 $j_0 \ge 1$，则 $j_0 > Y/(2|\xi|)$，故
+\[
+Y^{1/4} \sum_{j > j_0} j^{-5/4} \;\le\; Y^{1/4} \int_{j_0}^{\infty} t^{-5/4}\, dt \;=\; 4 Y^{1/4} j_0^{-1/4} \;\le\; 4 \cdot 2^{1/4} |\xi|^{1/4}.
+\]
+合并两段即证得~\eqref{eq:smooth-euler}（且 $C_q$ 实际上与 $q$ 无关）。
+\end{proof}
+
+\subsection{光滑领圈上的分层 $L^2$ 相消}
+\label{subsec:stratified-main}
+
+下面结合命题~\ref{prop:collar-case2}、命题~\ref{prop:case1-decouple} 与引理~\ref{lem:linear-factor}--\ref{lem:smooth-euler}，证明一致光滑领圈界。
+
+\begin{theorem}[一致光滑领圈分层 $L^2$ 界]
+\label{thm:smooth-collar-l2}
+固定素数幂 $q \ge 2$ 与 $\delta \in (0, 5 \cdot 10^{-5})$。设 $H_\delta^{\mathrm{sm}}$ 如~\eqref{eq:smooth-weights} 所示，$g$ 如~\eqref{eq:fixed-splice} 所示，则
+\begin{equation}
+\label{eq:collar-final-bound}
+\limsup_{n \to \infty}\; \sup_{h \in \mathcal J_n(q)}\; \frac{n^2}{\mathfrak S_q(h)}\, \E_{F \in \M_n}\!\Bigl[J_h(F)\,\bigl|H_\delta^{\mathrm{sm}}(F)\bigr|\,\bigl|\Gamma_g(F+h)\bigr|\Bigr] \;\ll_{q, g, \psi}\; \delta^{\frac{3}{2} - \sqrt{2}} \log(1/\delta) + e^{-0.03/\delta},
+\end{equation}
+其中 $\frac{3}{2} - \sqrt{2} = 0.085786\dots > 0$。特别地，当 $\delta \downarrow 0$ 时，\eqref{eq:collar-final-bound} 右端趋于 $0$。
+\end{theorem}
+
+\begin{proof}
+由~\eqref{eq:exc-bound} 与命题~\ref{prop:collar-case2}，只需估计命题~\ref{prop:case1-decouple} 中~\eqref{eq:case1-reduced} 右端的主项。固定满足 $\deg U_{\mathrm{sm}} \le 0.40 n$ 的 $y$-光滑首一多项式 $U_{\mathrm{sm}}$，令 $N := n - \deg U_{\mathrm{sm}} \ge 0.60 n$，并固定整数 $r \in [2, \lfloor 1/\delta \rfloor]$。对数组 $\mathbf d = (d_1, \dots, d_r)$ 应用 Cauchy--Schwarz 不等式，得
+\begin{equation}
+\label{eq:layer-cs}
+\frac{1}{r!} \sum_{\substack{d_1 + \dots + d_r = N \\ d_i \ge \delta n}} \frac{\bigl|H_\delta^{\mathrm{sm}}(U_{\mathrm{sm}}; \mathbf d)\bigr|}{d_1 \cdots d_r} \;\le\; \sqrt{A_r(N; \delta)}\,\sqrt{B_r(U_{\mathrm{sm}}, N; \delta)},
+\end{equation}
+其中
+\[
+A_r(N; \delta) \;:=\; \frac{1}{r!} \sum_{\substack{d_1 + \dots + d_r = N \\ d_i \ge \delta n}} \frac{1}{d_1 \cdots d_r}, \qquad
+B_r(U_{\mathrm{sm}}, N; \delta) \;:=\; \frac{1}{r!} \sum_{\substack{d_1 + \dots + d_r = N \\ d_i \ge \delta n}} \frac{\bigl|H_\delta^{\mathrm{sm}}(U_{\mathrm{sm}}; \mathbf d)\bigr|^2}{d_1 \cdots d_r}.
+\]
+
+以下依次估计 $A_r$ 与 $B_r$。每组满足 $d_1 + \dots + d_r = N$ 的数组必有某一分量至少为 $N/r \ge 0.60 n / r$。利用 $r$ 个分量的对称性（以代价 $r$ 固定 $d_r \ge N/r$），记 $L_\delta := \log(1/\delta) \ge 1$，并利用 $\delta n \ge 1$ 时 $\sum_{\lceil \delta n \rceil \le d \le n} 1/d \le L_\delta + 1$，即得
+\begin{equation}
+\label{eq:Ar-bound}
+A_r(N; \delta) \;\le\; \frac{r}{(r - 1)!\, 0.60 n}\,(L_\delta + 1)^{r - 1}.
+\end{equation}
+
+为估计 $B_r$，同样利用对称性以代价 $r$ 限制 $d_r \ge N/r \ge 0.60 n / r$。在~\eqref{eq:H-tuple-def} 中，按 $r \notin S$ 与 $r \in S$ 拆分 $S \subseteq \{1, \dots, r\}$。当 $r \in S$ 时，记 $S_0 := \{1, \dots, r-1\} \setminus S$，则 $\sum_{i \in S} d_i = N - \sum_{i \in S_0} d_i$ 且 $(-1)^{|S|} = (-1)^r (-1)^{|S_0|}$。定义反射离散函数 $\Phi_{\mathrm{rev}}(m) := \Phi_{\mathrm{sm}}(N - m)$（$m \in \mathbb{Z}$），则
+\[
+H_\delta^{\mathrm{sm}}(U_{\mathrm{sm}}; \mathbf d) \;=\; \bigl(T_{d_1} \cdots T_{d_{r-1}} \Phi_{\mathrm{sm}}\bigr)(0) + (-1)^r \bigl(T_{d_1} \cdots T_{d_{r-1}} \Phi_{\mathrm{rev}}\bigr)(0).
+\]
+应用 $(a + b)^2 \le 2 a^2 + 2 b^2$，得
+\begin{equation}
+\label{eq:Br-split}
+B_r(U_{\mathrm{sm}}, N; \delta) \;\le\; \frac{2 r}{0.60 n}\Bigl(\mathcal Q_{r - 1}(\Phi_{\mathrm{sm}}) + \mathcal Q_{r - 1}(\Phi_{\mathrm{rev}})\Bigr),
+\end{equation}
+其中对任意整数 $k \ge 1$ 与函数 $\Phi : \mathbb{Z} \to \mathbb{C}$，定义
+\[
+\mathcal Q_k(\Phi) \;:=\; \frac{1}{k!} \sum_{\substack{d_1, \dots, d_k \ge \delta n \\ d_1 + \dots + d_k \le N}} \frac{\bigl|(T_{d_1} \cdots T_{d_k} \Phi)(0)\bigr|^2}{d_1 \cdots d_k}.
+\]
+因为 $\Phi_{\mathrm{sm}}(m)$ 在 $m/n \notin [0.09, 0.51]$ 时为零且 $N/n \in [0.60, 1]$，故 $\Phi_{\mathrm{rev}}(m)$ 在 $m/n \notin [0.09, 0.91]$ 时为零。因此 $\Phi \in \{\Phi_{\mathrm{sm}}, \Phi_{\mathrm{rev}}\}$ 均满足 $\Phi(0) = 0$，且对所有 $m \in \mathbb{Z}$ 有 $|\widetilde{\Phi}(m)| = \frac{n}{|m|}|\Phi(m)| \le \frac{1}{0.09}|\Phi(m)|$。对 $(T_{d_1} \cdots T_{d_k} \Phi)(0)$ 应用引理~\ref{lem:linear-factor}，再对关于 $j = 1, \dots, k$ 的求和以权 $\sqrt{d_j}$ 与 $\sqrt{d_j}$ 应用 Cauchy--Schwarz 不等式（利用 $\sum_{j=1}^k d_j \le N \le n$，不损失因子 $k$），得
+\[
+\bigl|\bigl(T_{d_1} \cdots T_{d_k} \Phi\bigr)(0)\bigr|^2 \;\le\; \frac{1}{n} \sum_{j = 1}^{k} d_j \left|\left(\Bigl(\prod_{i \ne j} T_{d_i}\Bigr)\widetilde{\Phi}\right)(d_j)\right|^2.
+\]
+除以 $d_1 \cdots d_k$ 约去 $d_j$。由关于 $j = 1, \dots, k$ 的对称性（将 $k!$ 降为 $(k - 1)!$）并将对 $d_j$ 的求和放宽至全体 $m \in \mathbb{Z}$，推得
+\[
+\mathcal Q_k(\Phi) \;\le\; \frac{1}{n} \cdot \frac{1}{(k - 1)!} \sum_{d_1, \dots, d_{k - 1} \in [\lceil \delta n \rceil, n]} \frac{1}{d_1 \cdots d_{k - 1}} \sum_{m \in \mathbb{Z}} \Bigl|\bigl(T_{d_1} \cdots T_{d_{k - 1}} \widetilde{\Phi}\bigr)(m)\Bigr|^2.
+\]
+记 $\widehat{\widetilde{\Phi}}(\theta) := \sum_{m \in \mathbb{Z}} \widetilde{\Phi}(m) e^{-2\pi i \theta m}$。结合 $\mathbb{Z}$ 上的离散 Parseval 公式与引理~\ref{lem:cosine-kernel}（取 $a = \lceil \delta n \rceil$，$b = n$，故 $b/a \le 1/\delta$），得
+\begin{align*}
+\mathcal Q_k(\Phi) &\;\le\; \frac{1}{n} \cdot \frac{1}{(k - 1)!} \int_{-1/2}^{1/2} \bigl|\widehat{\widetilde{\Phi}}(\theta)\bigr|^2 \bigl(K(\theta; \lceil \delta n \rceil, n)\bigr)^{k - 1}\, d\theta \\
+&\;\le\; \frac{1}{n} \cdot \frac{(2 L_\delta + 12)^{k - 1}}{(k - 1)!} \sum_{m \in \mathbb{Z}} \bigl|\widetilde{\Phi}(m)\bigr|^2 \;\le\; \frac{1}{0.09^2\, n} \cdot \frac{(2 L_\delta + 12)^{k - 1}}{(k - 1)!} \sum_{m \in \mathbb{Z}} \bigl|\Phi(m)\bigr|^2.
+\end{align*}
+因 $\sum_{m \in \mathbb{Z}} |\Phi_{\mathrm{rev}}(m)|^2 = \sum_{m \in \mathbb{Z}} |\Phi_{\mathrm{sm}}(m)|^2 =: \Sigma(U_{\mathrm{sm}})$，取 $k = r - 1$ 代入~\eqref{eq:Br-split} 即得
+\begin{equation}
+\label{eq:Br-bound}
+B_r(U_{\mathrm{sm}}, N; \delta) \;\ll\; \frac{r}{n^2} \cdot \frac{(2 L_\delta + 12)^{r - 2}}{(r - 2)!}\,\Sigma(U_{\mathrm{sm}}) \qquad (r \ge 2).
+\end{equation}
+
+现将~\eqref{eq:layer-cs} 对 $r \ge 2$ 求和。令 $j := r - 2 \ge 0$，则 $\frac{r}{\sqrt{(r - 1)!\,(r - 2)!}} = \frac{j + 2}{\sqrt{j + 1}\, j!} \le \frac{2\sqrt{j + 1}}{j!}$，而由算术-几何平均不等式有 $(L_\delta + 1)^{(j+1)/2}(2 L_\delta + 12)^{j/2} \le \sqrt{L_\delta + 1}\, X^j$，其中 $X := \sqrt{2}(L_\delta + 6)$。将~\eqref{eq:Ar-bound} 与~\eqref{eq:Br-bound} 相乘，再对 $\sum_{j = 0}^{\infty} \frac{\sqrt{j + 1}}{j!} X^j \le (\sum \frac{X^j}{j!})^{1/2}(\sum \frac{(j + 1) X^j}{j!})^{1/2} = \sqrt{X + 1}\, e^X$ 应用 Cauchy--Schwarz 不等式，得
+\begin{equation}
+\label{eq:r-sum-bound}
+\begin{aligned}
+\sum_{r = 2}^{\lfloor 1/\delta \rfloor} \sqrt{A_r(N; \delta)\, B_r(U_{\mathrm{sm}}, N; \delta)}
+&\;\ll\; \frac{1}{n^{3/2}}\, \sqrt{L_\delta + 1}\,\sqrt{X + 1}\, e^X\,\sqrt{\Sigma(U_{\mathrm{sm}})} \\
+&\;\ll\; \frac{\delta^{-\sqrt{2}} \log(1/\delta)}{n^{3/2}}\,\sqrt{\Sigma(U_{\mathrm{sm}})}.
+\end{aligned}
+\end{equation}
+
+其次用 Poisson 求和公式表出 $\Sigma(U_{\mathrm{sm}})$。记 $\phi_{\mathrm{sm}}(x) := \sum_{V \mid U_{\mathrm{sm}}} \mu(V) h_\delta(x + \frac{\deg V}{n})$，则 $\Phi_{\mathrm{sm}}(m) = \phi_{\mathrm{sm}}(m/n)$。因为 $\widehat{h_\delta}(u) = \delta^2 e^{-\pi i u}\widehat{\psi}(\delta u)$，$\phi_{\mathrm{sm}}$ 的连续 Fourier 变换为
+\[
+\widehat{\phi_{\mathrm{sm}}}(u) \;=\; \delta^2\, e^{-\pi i u}\,\widehat{\psi}(\delta u) \prod_{P \mid U_{\mathrm{sm}}} \bigl(1 - e^{2\pi i u \deg P / n}\bigr).
+\]
+在 $\mathbb{Z}$ 上对 $|\phi_{\mathrm{sm}}(m/n)|^2$ 应用 Poisson 求和公式，得
+\[
+\Sigma(U_{\mathrm{sm}}) \;=\; \sum_{m \in \mathbb{Z}} \left|\phi_{\mathrm{sm}}\!\left(\frac{m}{n}\right)\right|^2 \;=\; n \sum_{k \in \mathbb{Z}} \int_{-\infty}^{\infty} \widehat{\phi_{\mathrm{sm}}}(u)\,\overline{\widehat{\phi_{\mathrm{sm}}}(u - k n)}\, du.
+\]
+在 $k = 0$ 项中令 $\xi = \delta u$ 得 $n \delta^3\,\mathcal I(U_{\mathrm{sm}})$，其中
+\[
+\mathcal I(U_{\mathrm{sm}}) \;:=\; \int_{-\infty}^{\infty} |\widehat{\psi}(\xi)|^2 \prod_{P \mid U_{\mathrm{sm}}} \bigl|1 - e^{2\pi i \xi \deg P / y}\bigr|^2\, d\xi.
+\]
+对每个 $k \ne 0$，均有 $\max(|u|, |u - k n|) \ge |k|n / 2$ 且 $|\prod_{P \mid U_{\mathrm{sm}}} (1 - e^{2\pi i \cdot})| \le 2^{\omega(U_{\mathrm{sm}})}$。对绝对值较大的变元用引理~\ref{lem:gevrey-collar}，对另一因子在 $\mathbb{R}$ 上积分，每项 $k \ne 0$ 均不超过 $O_\psi(n \delta^3\, 4^{\omega(U_{\mathrm{sm}})} e^{-c_1 \sqrt{|k|\delta n / 2}})$。对 $k \ne 0$ 求和并开平方，得
+\[
+\sqrt{\Sigma(U_{\mathrm{sm}})} \;\le\; n^{1/2} \delta^{3/2} \sqrt{\mathcal I(U_{\mathrm{sm}})} + O_\psi\!\left(n^{1/2} \delta^{3/2}\, 2^{\omega(U_{\mathrm{sm}})}\, e^{-\frac{c_1}{2\sqrt{2}}\sqrt{\delta n}}\right).
+\]
+
+将上式与~\eqref{eq:r-sum-bound} 代入~\eqref{eq:case1-reduced}，因子 $n \cdot n^{-3/2} \cdot n^{1/2}$ 恰好约去。混叠尾项直接由 Euler 求和控制：
+\[
+\sum_{U_{\mathrm{sm}}\text{ 为 }y\text{-光滑}} \frac{1}{|U_{\mathrm{sm}}|} \left(\frac{|U_{\mathrm{sm}}|}{\phi(U_{\mathrm{sm}})}\right)^2 2^{\omega(U_{\mathrm{sm}})} \;=\; \prod_{\deg P < y}\left(1 + \frac{2(1 - |P|^{-1})^{-2}}{|P| - 1}\right) \;\ll_q\; (\delta n)^{16}.
+\]
+故总混叠误差为 $O_{q, g, \psi, \delta}((\delta n)^{16} e^{-\frac{c_1}{2\sqrt{2}}\sqrt{\delta n}})$，对每个固定 $\delta > 0$ 当 $n \to \infty$ 时趋于 $0$。
+
+对于含 $\sqrt{\mathcal I(U_{\mathrm{sm}})}$ 的主项，在全体 $y$-光滑首一多项式 $U_{\mathrm{sm}}$ 上应用加权 Cauchy--Schwarz 不等式。在 $y$-光滑首一多项式上定义乘性权 $W$：
+\[
+W(P^v) \;:=\; \frac{(\deg P / y)^{1/4}}{|P|^v} \qquad (v \ge 1,\ \deg P < y).
+\]
+则
+\begin{align*}
+\sum_{U_{\mathrm{sm}}\text{ 为 }y\text{-光滑}} \frac{1}{|U_{\mathrm{sm}}|} \left(\frac{|U_{\mathrm{sm}}|}{\phi(U_{\mathrm{sm}})}\right)^2 \sqrt{\mathcal I(U_{\mathrm{sm}})}
+&\;\le\; \left(\sum_{U_{\mathrm{sm}}\text{ 为 }y\text{-光滑}} W(U_{\mathrm{sm}})\right)^{1/2} \\
+&\quad \times \left(\sum_{U_{\mathrm{sm}}\text{ 为 }y\text{-光滑}} \frac{1}{|U_{\mathrm{sm}}|^2 W(U_{\mathrm{sm}})} \left(\frac{|U_{\mathrm{sm}}|}{\phi(U_{\mathrm{sm}})}\right)^4 \mathcal I(U_{\mathrm{sm}})\right)^{1/2}.
+\end{align*}
+由 $\pi_q(j)/(q^j - 1) \le 2/j$，第一因子满足
+\[
+\sum_{U_{\mathrm{sm}}\text{ 为 }y\text{-光滑}} W(U_{\mathrm{sm}}) \;=\; \prod_{\deg P < y}\left(1 + \frac{(\deg P / y)^{1/4}}{|P| - 1}\right) \;\le\; \exp\!\left(2 y^{-1/4} \sum_{1 \le j < y} j^{-3/4}\right) \;\le\; e^8,
+\]
+不依赖于 $q$、$\delta$ 与 $n$。对于第二因子，由 Tonelli 定理交换关于 $U_{\mathrm{sm}}$ 的求和与 $\xi$-积分，并代入 $\sum_{v \ge 1} |P|^{-v} = (|P| - 1)^{-1}$，得
+\begin{align*}
+\sum_{U_{\mathrm{sm}}\text{ 为 }y\text{-光滑}} &\frac{1}{|U_{\mathrm{sm}}|^2 W(U_{\mathrm{sm}})} \left(\frac{|U_{\mathrm{sm}}|}{\phi(U_{\mathrm{sm}})}\right)^4 \mathcal I(U_{\mathrm{sm}}) \\
+&\;=\; \int_{-\infty}^{\infty} |\widehat{\psi}(\xi)|^2 \prod_{\deg P < y}\left(1 + \frac{(1 - |P|^{-1})^{-4}\,|1 - e^{2\pi i \xi \deg P / y}|^2}{(|P| - 1)(\deg P / y)^{1/4}}\right) d\xi \\
+&\;\le\; \int_{-\infty}^{\infty} |\widehat{\psi}(\xi)|^2 \exp\bigl(E(\xi; y)\bigr)\, d\xi.
+\end{align*}
+由引理~\ref{lem:smooth-euler} 与引理~\ref{lem:gevrey-collar}，被积函数不超过 $C_\psi^2 \exp(-2 c_1 |\xi|^{1/2} + C_q(1 + |\xi|)^{1/4})$，在 $\mathbb{R}$ 上可积且积分值为不依赖于 $\delta$ 与 $n$ 的 $O_{q,\psi}(1)$。结合~\eqref{eq:r-sum-bound}、命题~\ref{prop:collar-case2} 及当 $n \to \infty$ 时指数衰减的误差项，即完成~\eqref{eq:collar-final-bound} 的证明。
+\end{proof}
+
+\begin{remark}[与 Ford 常数的比较及边界光滑化的机制]
+\label{rem:ford-comparison}
+定理~\ref{thm:smooth-collar-l2} 中的指数 $\frac{3}{2} - \sqrt{2} \approx 0.08579$ 略低于文献~\cite{Ford2008} 中 Ford 的除数集中指数
+\[
+\delta_{\mathrm{Ford}} \;:=\; 1 - \frac{1 + \log\log 2}{\log 2} \;\approx\; 0.08607,
+\]
+该指数刻画在 $[(\frac{1}{2} - \delta)n, \frac{1}{2}n]$ 内拥有除子的整数或多项式的比例。这一比较也说明了何以两种更简单的方案均会失败。第一，若在 $H_\delta^{\mathrm{sm}}$ 的 Fourier 表示中将绝对值移入积分内，$L^2$ 核 $\sum_{d = \delta n}^n |1 - e^{2\pi i \theta d}|^2 / d \sim 2\log(1/\delta)$ 会退化为 $L^1$ 核 $\sum_{d = \delta n}^n |1 - e^{2\pi i \theta d}| / d \sim \frac{4}{\pi}\log(1/\delta)$，从而得到发散指数 $\delta^{1 - 4/\pi} = \delta^{-0.273\dots} \to \infty$（$\delta \downarrow 0$）。第二，若光滑化整个 von Mangoldt 权 $\Lambda$（或取高度为 $1$ 而非振幅为 $\delta$ 的领圈隆起），则 $\int |h_\delta(t)|^2\, dt \asymp \delta$ 取代 $\delta^3$，得出同样发散的指数 $\delta^{\frac{1}{2} - \sqrt{2}} = \delta^{-0.914\dots} \to \infty$。本文的光滑半边领圈借助 $t = \frac{1}{2}$ 附近的线性消没 $\frac{1}{2} - t = O(\delta)$ 在 $L^2$ 中额外获得因子 $\delta^2$，从而将指数由 $\frac{1}{2} - \sqrt{2}$ 提升至 $\frac{3}{2} - \sqrt{2} > 0$。
+\end{remark}
+
+\subsection{定理~\ref{thm:smooth-collar} 的证明}
+\label{subsec:proof-thm12}
+
+下面汇合命题~\ref{prop:outer-shell} 与定理~\ref{thm:smooth-collar-l2} 证明定理~\ref{thm:smooth-collar}。
+
+\begin{proof}[定理~\ref{thm:smooth-collar} 的证明]
+首先由不可约多项式对计数 $N_n(q; h)$ 过渡到 von Mangoldt 相关和。因 $0 \le L(F) \le 1$，且除至多 $\sum_{2 \le k \le n} q^{n/k} \ll_q q^{n/2}$ 个真素数幂 $P^k \in \M_n$（$k \ge 2$）外恒有 $L(F) = \mathbf{1}_{\mathcal P_n}(F)$，故对每个 $h \in \mathcal J_n(q)$ 有
+\[
+\E_{F \in \M_n}\!\bigl[J_h(F) L(F) L(F+h)\bigr] \;=\; \frac{N_n(q; h)}{q^n} + O_q\!\left(q^{-n/2}\right),
+\]
+其中因 $\deg h < n$，对每个 $P \in \mathcal P_n$ 自动满足 $\gcd(P, h) = 1$。两端乘以 $n^2/\mathfrak S_q(h)$ 并应用命题~\ref{prop:uniform-euler} 中的一致下界 $\mathfrak S_q(h) \ge c_q > 0$，得
+\[
+\frac{n^2\, N_n(q; h)}{q^n\,\mathfrak S_q(h)} \;=\; \frac{n^2\,\E[J_h(F) L(F) L(F+h)]}{\mathfrak S_q(h)} + O_q\!\left(n^2 q^{-n/2}\right).
+\]
+
+现固定 $\delta \in (0, 5 \cdot 10^{-5})$。由命题~\ref{prop:outer-shell} 与三角不等式，对所有充分大的 $n \ge n_0(q, \delta)$ 及每个 $h \in \mathcal J_n(q)$，有
+\begin{align*}
+\left|\frac{n^2\, N_n(q; h)}{q^n\,\mathfrak S_q(h)} - 1\right|
+&\;\le\; \frac{n^2\,\bigl|K_h(w_{\mathrm{lo}}^{\mathrm{sm}})\bigr|}{\mathfrak S_q(h)}
++ \frac{n^2}{\mathfrak S_q(h)}\,\E\bigl[J_h(F)\bigl|H_\delta^{\mathrm{sm}}(F)\bigr|\,\bigl|\Gamma_g(F+h)\bigr|\bigr] \\
+&\quad + \frac{n^2}{\mathfrak S_q(-h)}\,\E\bigl[J_{-h}(F)\bigl|H_\delta^{\mathrm{sm}}(F)\bigr|\,\bigl|\Gamma_g(F-h)\bigr|\bigr] \\
+&\quad + O_{q, g, \psi}\!\left(n^2 q^{-\delta n}\right),
+\end{align*}
+其中用到了 $\mathfrak S_q(-h) = \mathfrak S_q(h)$ 及 $n^2 q^{-n/2} \ll_q n^2 q^{-\delta n}$。因 $h \mapsto -h$ 是 $\mathcal J_n(q)$ 上的对合（偶特征下为恒等映射，奇特征下为反射对称），对 $h \in \mathcal J_n(q)$ 取上确界后两项领圈上界相同。令 $n \to \infty$ 取上极限，误差项 $O_{q, g, \psi}(n^2 q^{-\delta n})$ 为零，而定理~\ref{thm:smooth-collar-l2} 将两项领圈均界定为 $O_q(\delta^{\frac{3}{2} - \sqrt{2}} \log(1/\delta) + e^{-0.03/\delta})$（$g$ 与 $\psi$ 均独立于 $q$、$\delta$、$h$ 与 $n$ 固定）。这就对仅依赖于 $q$ 的常数 $C_0(q) > 0$ 证得了定理~\ref{thm:smooth-collar} 的第一条不等式。
+
+特别地，若~\eqref{eq:compact-box} 对每个固定的 $\delta \in (0, 5 \cdot 10^{-5})$ 成立，则右端第二个上极限对每个这样的 $\delta$ 均为 $0$。因左端不依赖于 $\delta$ 且 $\frac{3}{2} - \sqrt{2} > 0$，令 $\delta \downarrow 0$ 即得
+\[
+\lim_{n \to \infty}\; \sup_{h \in \mathcal J_n(q)}\; \left|\frac{n^2\, N_n(q; h)}{q^n\,\mathfrak S_q(h)} - 1\right| \;=\; 0,
+\]
+定理~\ref{thm:smooth-collar} 证毕。
+\end{proof}
+
+\section{特征 $2$ 长轴估计}\label{sec:char2-long-axis}
+
+在第~\ref{sec:char2-long-axis}--\ref{sec:proof-main}~节中，始终固定偶素数幂 $q = 2^a \ge 2$，令 $u = \lceil \log_2 n \rceil$，并沿用第~\ref{sec:prelim}--\ref{sec:smooth-collar}~节的全部多项式记号（$\M_j$、$\mathcal P_j$、$V_j$、$|P|$、$\tau$、$\omega$、$\operatorname{rad}$、$\operatorname{sfh}$ 及形式导数 $P'$）。
+
+先看定理~\ref{thm:smooth-collar} 中的光滑紧权 $w_{\mathrm{lo}}^{\mathrm{sm}}$ 如何将紧箱相关和归约至单个次数格点。固定 $\delta \in (0, 5 \cdot 10^{-5})$。因 $w_{\mathrm{lo}}^{\mathrm{sm}}(t)$ 的支集含于 $[0, \frac{1}{2} - \delta]$ 且满足
+\[
+ 0 \le w_{\mathrm{lo}}^{\mathrm{sm}}(t) \le \frac{1}{2} - t \le \frac{1}{2},
+\]
+将 $\Gamma_{\mathrm{lo}}^{\mathrm{sm}}(F)$ 与 $\Gamma_{\mathrm{lo}}^{\mathrm{sm}}(F+h)$ 按次数展开，对每个 $h \in \mathcal J_n(q)$ 即得
+\begin{equation}\label{eq:compact-box-triangle}
+\begin{aligned}
+ \bigl|K_h(w_{\mathrm{lo}}^{\mathrm{sm}})\bigr|
+ &= \Bigl|\E_{F \in \M_n}\bigl[J_h(F)\,\Gamma_{\mathrm{lo}}^{\mathrm{sm}}(F)\,\Gamma_{\mathrm{lo}}^{\mathrm{sm}}(F+h)\bigr]\Bigr| \\
+ &\le \frac{1}{4}\sum_{0 \le d, e \le (\frac{1}{2}-\delta)n}
+ \Bigl|\E_{F \in \M_n}\bigl[J_h(F)\,\Gamma_d(F)\,\Gamma_e(F+h)\bigr]\Bigr|.
+\end{aligned}
+\end{equation}
+右端共有 $O(n^2)$ 对次数 $(d,e)$，故非对角格点上只要有 $O_{q,\delta}(n^{-5})$ 的估计，其总和便不超过 $O_{q,\delta}(n^{-3}) = o_{q,\delta}(n^{-2})$。因此在下述长轴估计中只需取固定多项式指数 $B = 5$，从而只需采用多项式平方部截断 $\deg s \le u^2$，不必追求指数型节省。
+
+\begin{proposition}[长轴相消]\label{prop:long-axis}
+固定偶素数幂 $q = 2^a \ge 2$、$\delta \in (0, 1/8]$、$\kappa \ge 0$ 及 $B > 0$。存在阈值 $C_1(q,\delta) > 0$，使得当 $n \ge C_1(q,\delta)$ 时，对任意满足 $\deg h < n$ 的非零多项式 $h \in \Fq[T]$、任意满足
+\[
+ 0 \le \ell \le d - 6 u^4, \qquad d \le \Bigl(\frac{1}{2} - \delta\Bigr)n
+\]
+的整数对 $(d, \ell)$ 以及任意非负整数 $z_* \le \delta^2 n / (4 \cdot 10^5)$，下述结论成立。设 $\alpha, \beta : \Fq[T]^+ \to \mathbb{C}$ 与 $c : \Fq[T]^+ \times \Fq[T]^+ \to \mathbb{C}$ 满足
+\[
+ |\alpha(A)| \le \tau(A)^\kappa, \qquad |\beta(D)| \le \tau(D)^\kappa, \qquad |c(M,E)| \le \tau(M)^\kappa \tau(E)^\kappa,
+\]
+并定义短除子掩码
+\[
+ K_*(M,Y) = \sum_{\substack{E \mid Y,\ \deg E \le z_* \\ E \text{ 首一无平方因子}}} c(M,E).
+\]
+则关于 $h$ 一致地有
+\begin{equation}\label{eq:long-axis}
+ q^{-n} \sum_{\substack{D \in \M_d,\ A \in \M_{n-d},\ M \in \M_\ell \\ \gcd(DM,h)=1,\ M \mid DA+h}}
+ \beta(D)\,\alpha(A)\,\mu\!\left(\frac{DA+h}{M}\right) K_*\!\left(M, \frac{DA+h}{M}\right)
+ \ll_{B,\kappa,\delta,q} n^{-B}.
+\end{equation}
+\end{proposition}
+
+应用时将示性函数 $\mathbf{1}_{\gcd(A,h)=1}$ 并入 $\alpha(A)$。由于 $F = DA$ 且 $F + h \equiv F \pmod h$，条件 $\gcd(D,h) = \gcd(A,h) = 1$ 与 $M \mid DA + h$ 自动蕴含 $\gcd(M,h) = \gcd(M,D) = 1$，恰好还原互素示性函数 $J_h(F) = \mathbf{1}_{\gcd(F,h)=1}$。
+
+\subsection{特征 $2$ 局部恒等式与三次叶界}\label{subsec:char2-local}
+
+定义特征 $2$ 半导数 $\partial_1 : \Fq[T] \to \Fq[T]$ 为 $\partial_1(P) = \sqrt{P'}$，即提取 $P$ 的奇次项并对各系数施以逆 Frobenius 自同构 $c \mapsto c^{q/2}$。于是对任意 $P, S, B \in \Fq[T]$ 及 $c \in \Fq$，有
+\[
+ (\partial_1 P)^2 = P', \qquad \partial_1(S^2 B) = S\,\partial_1(B), \qquad \partial_1(cB) = c^{q/2}\partial_1(B).
+\]
+因当 $q > 2$ 时 $\partial_1$ 仅为 $\mathbb{F}_2$-线性而非 $\Fq$-线性，下文中一切方向计数均表述为有限集双射或 $\Fq$-线性映射与逆 Frobenius 映射的复合。
+
+下面汇总命题~\ref{prop:long-axis} 与第~\ref{sec:low-diagonal}~节用到的三条特征 $2$ 局部引理，其基础为 Stickelberger--Pellet--Berlekamp 奇偶律~\cite{Pellet1878, Stickelberger1897, Swan1962, Berlekamp1976} 及其特征 $2$ Frobenius 分裂形式~\cite{WDS2026}（亦见~\cite{CappuChiraPartI, DuPartIII}）。
+
+\begin{lemma}[奇行分解、二元立方分箱与三次叶界]\label{lem:char2-local}
+设 $q = 2^a \ge 2$ 为固定偶素数幂。
+\begin{enumerate}
+\item[(a)] 设 $C \in \M_k$ 为 $k$ 次首一多项式，$G \in \Fq[T]$ 满足 $\deg G \le k$。当 $G$ 在模 $T^2 \operatorname{sfh}(C)^2$ 的固定剩余类中变动时，存在仅依赖于 $a$、$k$、$C$ 以及 $G \bmod T^2 \operatorname{sfh}(C)^2$ 所在剩余类的常数 $\varepsilon_0 \in \{0, \pm 1\}$，使得
+\[
+ \mu(G^2 + T C^2) = \varepsilon_0 \prod_{P \parallel C} \chi_P(G; C).
+\]
+这里对 $C$ 的每个单首一不可约因子 $P \parallel C$，记剩余域 $L_P = \Fq[T]/(P)$，$d_P = \overline{\partial_1 C} \in L_P^\times$，$\bar T^{1/4} \in L_P$ 为 $\bar T = T \bmod P$ 的四次方根（当 $P = T$ 时取 $\bar T^{1/4} = 0$），并定义
+\[
+ \chi_P(G; C) = \mathbf{1}_{P \nmid G}\,
+ (-1)^{\operatorname{Tr}_{L_P/\mathbb{F}_2}\!\left(\frac{(\overline{\partial_1 G} + \bar T^{1/4} d_P)^3}{d_P^2 \sqrt{\bar G}}\right)},
+\]
+其中 $\operatorname{Tr}_{L_P/\mathbb{F}_2}$ 是从 $L_P$ 到 $\mathbb{F}_2$ 的绝对迹映射。
+
+\item[(b)] 设 $m_0 \ge 1$，$C_0, C_1$ 为首一多项式，$G_i(y) = G_{i,0} + \lambda_i y$（$i \in \{0,1\}$）是以 $y \in V_{m_0}$ 为指标的仿射族，满足 $\deg G_i(y) \le \deg C_i$ 且 $T^2 \operatorname{sfh}(C_0)^2 \operatorname{sfh}(C_1)^2 \mid \lambda_i$。固定单素因子 $P \parallel C_0$ 满足 $P \nmid C_1 \lambda_0$，将 $\operatorname{lcm}(C_0, C_1)$ 中除 $P$ 以外的其余单素因子划分为 $K$ 个两两互素的首一乘积 $B_1, \dots, B_K$，各 $B_j$ 与 $P$ 互素且次数满足 $\deg B_j < m_0$。令 $S = 3K$，让 $y_{j,\nu}$（$1 \le j \le K$，$1 \le \nu \le 3$）在 $V_{m_0 - \deg B_j}$ 上独立均匀取值，并记 $f_{j,\nu} = B_j y_{j,\nu}$。则
+\begin{equation}\label{eq:bin-cube-bound}
+ \Bigl|\E_{y \in V_{m_0}}\bigl[\mu(G_0(y)^2 + T C_0^2)\,\mu(G_1(y)^2 + T C_1^2)\bigr]\Bigr|^{2^S}
+ \le \E_{\mathbf y}\Bigl|\E_{y \in V_{m_0}} \prod_{\omega \in \{0,1\}^S}
+ \chi_P\!\Bigl(G_0\bigl(y + \textstyle\sum_{j,\nu} \omega_{j,\nu} f_{j,\nu}\bigr); C_0\Bigr)\Bigr|.
+\end{equation}
+
+\item[(c)] 在~(b) 的设定下，假设 $m_0 \ge 2 \deg P$，并固定一组移位 $f_{j,\nu}$，使其极点增量 $\eta_{j,\nu} = \sqrt{\overline{\lambda_0 f_{j,\nu}}} \in L_P$ 在 $\mathbb{F}_2$ 上线性无关。将变量分解为 $y = y_0 + P z$（$z \in V_{m_0 - \deg P}$），则对每片叶 $y_0$ 均有
+\begin{equation}\label{eq:cubic-leaf-bound}
+ \Bigl|\E_{z \in V_{m_0 - \deg P}} \prod_{\omega \in \{0,1\}^S}
+ \chi_P\!\Bigl(G_0\bigl(y_0 + P z + \textstyle\sum_{j,\nu} \omega_{j,\nu} f_{j,\nu}\bigr); C_0\Bigr)\Bigr|
+ \le 2\,q^{-(\deg P)/2}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+对于~(a)，令 $F = G^2 + T C^2$，它是 $2k + 1$ 次奇次首一多项式，导数为 $F' = C^2$。由于 $\gcd(F, F') = \gcd(G^2, C^2)$，$F$ 无平方因子当且仅当 $\gcd(G, C) = 1$：这逐一确定了每个 $P \parallel C$ 的因子 $\mathbf{1}_{P \nmid G}$，且对整除 $\operatorname{sfh}(C)$ 的素因子在模 $\operatorname{sfh}(C)^2$ 的固定剩余类上保持一致。当 $F$ 无平方因子时，特征 $2$ 下的 Stickelberger--Berlekamp 定理~\cite{Berlekamp1976, Swan1962} 将 $\mu(F) = (-1)^{2k + 1 - \omega(F)}$ 表为 $(-1)^{\operatorname{Tr}_{\Fq/\mathbb{F}_2}(\operatorname{Ber}(F))}$，其中 Berlekamp 不变量 $\operatorname{Ber}(F)$ 是将 $\sum_{\alpha : F(\alpha)=0} \alpha$ 提升至长度为 $2$ 的 Witt 向量后在无穷远点 Laurent 展开的 $T^{-1}$ 系数（等价地，等于在 $F' = C^2$ 的各根以及 $T = 0, \infty$ 处的局部留数之和；参见~\cite[第~2~节]{WDS2026}）。在每个单素因子 $P \parallel C$（包括 $P = T$，此时 $\bar T^{1/4} = 0$）处，利用 $C' = (\partial_1 C)^2$ 与 $G' = (\partial_1 G)^2$ 将 $F = G^2 + T C^2$ 的 $2$-进提升模 $P$ 展开，即得局部留数贡献 $\operatorname{Tr}_{L_P/\mathbb{F}_2}((\overline{\partial_1 G} + \bar T^{1/4} d_P)^3 / (d_P^2 \sqrt{\bar G}))$，其中因 $P \parallel C$ 有 $d_P = \overline{\partial_1 C} \in L_P^\times$。在 $T = 0$（当 $T^2 \mid C$ 时）、$\infty$ 以及整除 $\operatorname{sfh}(C)$ 的素因子处的局部贡献仅依赖于 $a$、$k$、$C$ 以及 $G \bmod T^2 \operatorname{sfh}(C)^2$ 所在剩余类，合起来给出常数因子 $\varepsilon_0 \in \{0, \pm 1\}$。同时，$\operatorname{Tr}_{L_P/\mathbb{F}_2}$ 是次数为 $|L_P|/2 < |L_P|$ 的非零多项式，故即便 $[L_P : \mathbb{F}_2] = a \deg P$ 为偶数仍满射到 $\mathbb{F}_2$。
+
+对于~(b)，考察分箱 $B_j$ 及子群 $H_j := B_j V_{m_0 - \deg B_j} \subset V_{m_0}$。对任意素因子 $\widetilde P \mid B_j$ 与任意移位 $h \in H_j$，剩余类 $\overline{G_i(y + h)} = \overline{G_i(y)} \in L_{\widetilde P}$ 在每个陪集 $c + H_j$ 上为常数，从而固定示性函数 $\mathbf{1}_{\widetilde P \nmid G_i(c)}$ 与分母 $\sqrt{\overline{G_i(c)}}$，而映射 $h \mapsto \overline{\partial_1 G_i(c + h)}$ 关于 $h$ 是仿射且 $\mathbb{F}_2$-线性的。在特征 $2$ 下，立方映射 $x \mapsto x^3 = x^2 \cdot x$ 是两个 $\mathbb{F}_2$-线性映射的乘积；故在每个满足 $\widetilde P \nmid G_i(c)$ 的陪集 $c + H_j$ 上，相位
+\[
+ \phi_{\widetilde P, i}(c + h) \;:=\; \operatorname{Tr}_{L_{\widetilde P}/\mathbb{F}_2}\!\left(\frac{(\overline{\partial_1 G_i(c + h)} + \bar T^{1/4} d_{\widetilde P})^3}{d_{\widetilde P}^2 \sqrt{\overline{G_i(c)}}}\right)
+\]
+是 $h \in H_j$ 的 $\mathbb{F}_2$-二次函数：其关于 $h$ 的二阶差分关于两个移位增量双线性且与 $h$ 无关，因而三阶差分恒为零。我们沿 $H_j$ 施行 $3$ 步子群 Cauchy--Schwarz 不等式以消去所有 $\widetilde P \mid B_j$ 的因子 $\chi_{\widetilde P}(G_i; C_i)$：第一步保留全部示性函数在内，拆分 $\E_{y \in V_{m_0}} = \E_c \E_{h \in H_j}$，对 $c$ 应用 Cauchy--Schwarz 不等式，将平方展开为差分移位 $f_{j,1} \in H_j$，再合并 $\E_c \E_h = \E_y$。以移位 $f_{j,2} \in H_j$ 重复一次后，在每个满足 $\widetilde P \nmid G_i(c)$ 的陪集 $c + H_j$ 上，二阶差分后的相位与 $h \in H_j$ 无关。在第三步再次拆分 $\E_{y \in V_{m_0}} = \E_c \E_{h \in H_j}$ 时，整个 $\widetilde P$-因子（单位模的二阶差分相位乘以 $\mathbf{1}_{\widetilde P \nmid G_i(c)} \in \{0, 1\}$）仅依赖于 $c$、$f_{j,1}$ 与 $f_{j,2}$，可提出至 $|\E_{h \in H_j}[\cdots]|^2$ 之外且模长至多为 $1$。在此第三步将其舍去（同时也安全地去掉了 $\widetilde P \mid G_i(c)$ 的陪集），以移位 $f_{j,3} \in H_j$ 展开第三次平方并重新合并 $\E_c \E_h = \E_y$，便同时消去了所有 $\widetilde P \mid B_j$，同时将左端升至 $8$ 次幂。任何在一个导子中为满平方因子而在另一导子中为单素因子的素多项式 $\widetilde P$（例如 $\widetilde P^2 \mid C_0$ 且 $\widetilde P \parallel C_1$）由假设满足 $\widetilde P^2 \mid \lambda_1$，故 $G_1(y) \equiv G_{1,0} \pmod{\widetilde P}$ 且 $\partial_1 G_1(y) = \partial_1 G_{1,0} + \widetilde P\,\partial_1((\lambda_1/\widetilde P^2) y) \equiv \partial_1 G_{1,0} \pmod{\widetilde P}$，因此 $\chi_{\widetilde P}(G_1(y); C_1)$ 在 $V_{m_0}$ 上为常数并在差分前即可提出。对 $j = 1, \dots, K$ 迭代，消去 $\operatorname{lcm}(C_0, C_1)$ 中除 $P$ 以外的全部其余单素因子，即得~\eqref{eq:bin-cube-bound}。
+
+下证~(c)。记 $V \subset L_P$ 为增量 $\eta_{j,\nu}$ 张成的 $S$ 维 $\mathbb{F}_2$-子空间，并令 $\xi_0 = \sqrt{\overline{G_0(y_0)}} \in L_P$。在叶 $y = y_0 + P z$ 上，顶点 $\omega \in \{0,1\}^S$ 处的分母等于 $\xi_0 + v_\omega$，其中 $v_\omega = \sum_{j,\nu} \omega_{j,\nu} \eta_{j,\nu}$ 双射地跑遍 $V$。若 $\xi_0 \in V$，则存在 $\omega$ 使 $\xi_0 + v_\omega = 0$，从而连乘在该叶上为零。
+
+以下设 $\xi_0 \notin V$，并令 $M_{\mathrm{leaf}} = \lambda_0 P$。因 $P \nmid \lambda_0$，有 $P \parallel M_{\mathrm{leaf}}$，故 $\overline{(M_{\mathrm{leaf}})'} \in L_P^\times$，于是映射 $z \mapsto w(z) = \overline{\partial_1(M_{\mathrm{leaf}} z)} \in L_P$ 满足
+\[
+ w(z)^2 = \overline{(M_{\mathrm{leaf}})'}\,\bar z.
+\]
+由于 $m_0 - \deg P \ge \deg P$，当 $z$ 跑遍 $V_{m_0 - \deg P}$ 时剩余类 $\bar z$ 在 $L_P$ 上均匀分布；又因平方在 $L_P$ 上为双射，故 $w(z)$ 在 $L_P$ 上均匀分布。将 $(\overline{\partial_1 G_0} + \bar T^{1/4} d_P)^3$ 按 $w(z)$ 的幂次展开，叶均值除去不依赖于 $w$ 的单位模常数外化为完全三次加性特征和
+\[
+ \frac{1}{|L_P|} \sum_{w \in L_P} (-1)^{\operatorname{Tr}_{L_P/\mathbb{F}_2}(\theta_0 w^3 + \theta_2 w^2 + \theta_1 w)},
+\]
+其三次首项系数为
+\[
+ \theta_0 = d_P^{-2} \sum_{v \in V} (\xi_0 + v)^{-1} = d_P^{-2}\,\frac{F_V'(\xi_0)}{F_V(\xi_0)}, \qquad F_V(X) = \prod_{v \in V} (X + v).
+\]
+由有限域上的线性化多项式理论~\cite[第~3.4~节]{LidlNiederreiter1997}，$F_V(X)$ 是 $\mathbb{F}_2$-加性可分多项式，其导数 $F_V'(X)$ 为非零常数。因为 $\xi_0 \notin V$，有 $F_V(\xi_0) \neq 0$，故 $\theta_0 \neq 0$。
+
+对完全三次和取模长平方并作平移 $w \mapsto w + t$，得
+\[
+ \Bigl|\frac{1}{|L_P|} \sum_{w \in L_P} (-1)^{\operatorname{Tr}_{L_P/\mathbb{F}_2}(\theta_0 w^3 + \theta_2 w^2 + \theta_1 w)}\Bigr|^2
+ = \frac{1}{|L_P|^2} \sum_{t \in L_P} \pm \sum_{w \in L_P} (-1)^{\operatorname{Tr}_{L_P/\mathbb{F}_2}(\theta_0 t^2 w + \theta_0 t w^2)}.
+\]
+利用 $\operatorname{Tr}_{L_P/\mathbb{F}_2}(x^2) = \operatorname{Tr}_{L_P/\mathbb{F}_2}(x)$，迹内自变量化为 $(\theta_0 t^2 + \sqrt{\theta_0 t}) w$。由绝对迹的非退化性，关于 $w$ 的内层和仅当 $\theta_0 t^2 + \sqrt{\theta_0 t} = 0$ 时非零，两边平方即得
+\[
+ \theta_0 t\bigl(\theta_0 t^3 + 1\bigr) = 0.
+\]
+因 $\theta_0 \neq 0$，该方程在 $L_P$ 中至多有 $4$ 个解 $t$。于是模长平方至多为 $4/|L_P|$，开平方即得~\eqref{eq:cubic-leaf-bound}。
+\end{proof}
+
+\subsection{预截断、导子同余与提升}\label{subsec:conductor}
+
+下面以全层除数矩与多项式预截断开始命题~\ref{prop:long-axis} 的证明。记 $\mu_{\mathrm{tr}}$ 为赋予~\eqref{eq:long-axis} 中每组容许三元组 $(D,A,M)$ 以权重 $q^{-n}$ 的测度，并记 $Y = (DA+h)/M$。对每个固定整数 $j \ge 1$，由 $\tau(F)^j \le \tau_{2^j}(F)$ 得 $\E_{F \in \M_n}[\tau(F)^j] \ll_j n^{O_j(1)}$。因对任意 $\deg h < n$ 映射 $F \mapsto F + h$ 均为 $\M_n$ 上的双射，且每个 $F \in \M_n$ 至多有 $\tau(F)\tau(F+h)$ 种表法为 $(D,A,M)$，由 Cauchy--Schwarz 不等式得关于 $h$ 一致的估计
+\begin{equation}\label{eq:full-layer-moments}
+ \int \bigl(\tau(D)\tau(A)\tau(M)\tau(Y)\bigr)^j\,d\mu_{\mathrm{tr}} \ll_j n^{O_j(1)}.
+\end{equation}
+在次数 $\frac{1}{2}\log_q n$ 处拆分素因子，亦得对每个次数为 $O(n)$ 的非零 $P \in \Fq[T]$ 成立的标准逐点除数界
+\begin{equation}\label{eq:pointwise-tau}
+ \tau(P) \le q^{O_q(n/\log n)}.
+\end{equation}
+
+将每个 $D \in \M_d$ 唯一分解为 $D = s^2 Q$，其中 $s$ 与 $Q$ 均首一且 $Q$ 无平方因子（允许 $\gcd(s,Q) > 1$），从而 $\deg Q = d - 2\deg s$。在插入任何轴权之前，先将~\eqref{eq:long-axis} 限制在 $\deg s \le u^2$ 与 $|\alpha(A)| \le n^{C_0}$ 上。记 $M_\kappa$ 为~\eqref{eq:full-layer-moments} 在 $j = 2\lceil \kappa \rceil + 2$ 处 $n$ 的指数，即 $\int (\tau(D)\tau(A)\tau(M)\tau(Y))^{2\lceil \kappa \rceil + 2}\,d\mu_{\mathrm{tr}} \ll_{\kappa,q} n^{M_\kappa}$，并取 $C_0 = C_0(B,\kappa) > 2B + 2 M_\kappa + 2$。满足 $\deg s > u^2$ 的 $D \in \M_d$ 所占比例至多为 $\sum_{j > u^2} q^{-j} \ll q^{-u^2}$；对 $|\alpha(A)| \le \tau(A)^\kappa$ 在指数 $2$ 处应用 Markov 不等式，得 $\mu_{\mathrm{tr}}(|\alpha(A)| > n^{C_0}) \le n^{-2 C_0}\int \tau(A)^{2\kappa}\,d\mu_{\mathrm{tr}} \ll_{B,\kappa,q} n^{-2B - M_\kappa - 2}$。因 $|K_*(M,Y)| \le \tau(M)^\kappa \tau(Y)^{\kappa+1}$，结合 Cauchy--Schwarz 不等式与~\eqref{eq:full-layer-moments} 可知两段舍去尾项的总贡献均为 $O_{B,\kappa,q}(n^{-B})$。下文始终保留这两项截断。
+
+对每对满足 $\gcd(D,M) = \gcd(DM,h) = 1$ 的容许对 $(D,M)$，记 $a_* \in V_\ell$ 为唯一满足 $D a_* \equiv h \pmod M$ 的多项式（当 $M = 1$ 时取 $a_* = 0$）。令 $n_0 = n - d - \ell$ 并写 $A = a_* + M X_0$（$X_0 \in \M_{n_0}$），得
+\[
+ Y = \frac{DA + h}{M} = D X_0 + b_*, \qquad b_* = \frac{D a_* + h}{M}.
+\]
+因 $M b_* = D a_* + h \equiv h \pmod D$ 且 $\gcd(D,h) = 1$，有 $\gcd(b_*, D) = 1$。当 $\deg h$ 逼近 $n$（特别是 $\deg h = n - 1$）时，未必有 $\deg b_* < d$，但恒有
+\begin{equation}\label{eq:bstar-deg}
+ \deg b_* \le \max(d + \ell - 1, \deg h) - \ell \le n - 1 - \ell = d + n_0 - 1.
+\end{equation}
+于是测度 $\mu_{\mathrm{tr}}$ 化为 $(D,M,X_0) \in \M_d \times \M_\ell \times \M_{n_0}$ 上的归一化均值，带上 $(D,M)$ 的容许掩码，并将 $\mathbf{1}_{\gcd(A,h)=1}$ 留在 $\alpha(a_* + M X_0)$ 中。
+
+选取线性轴次数
+\[
+ r = \max(0, 3d - \ell - n) + \lfloor \delta n / 3 \rfloor + \epsilon_r,
+\]
+其中 $\epsilon_r \in \{0,1\}$ 选作使 $n_0 + r$ 为奇数，并令
+\[
+ k = \frac{n_0 + r - 1}{2}, \qquad m = \frac{n_0 - r + 1}{2} = k - r + 1.
+\]
+利用 $d \le (\frac{1}{2} - \delta)n$ 与 $\ell \le d - 6 u^4$ 直接验算即知，当 $n \ge C_1(q,\delta)$ 时有 $r < n_0$ 且 $m \ge \frac{5}{6}\delta n - O(1)$。对每个满足 $\pi \nmid Dh$ 的不可约多项式 $\pi \in \mathcal P_r$，令 $U_\pi = \partial_1(\pi X_0) \in \M_k$。两个输入 $X_0, \widetilde X_0 \in \M_{n_0}$ 给出同一 $U_\pi$ 当且仅当 $\pi(X_0 - \widetilde X_0)$ 是 $\Fq[T]$ 中的平方，这等价于 $X_0 - \widetilde X_0 = \pi x^2$（$x \in V_m$ 唯一）。由于 $k + m = n_0$，像 $U_\pi$ 在 $\M_k$ 上均匀分布且每条纤维大小均为 $q^m$。
+
+定义导子
+\[
+ C_\pi(U_\pi) = \partial_1(\pi Q Y) = s Q U_\pi + v_\pi, \qquad v_\pi = \partial_1(\pi Q b_*),
+\]
+并记 $k_C = k + d - \deg s$。由~\eqref{eq:bstar-deg} 得
+\[
+ \deg(\pi Q b_*) \le r + (d - 2\deg s) + (d + n_0 - 1) = (2k + 1) + 2(d - \deg s) - 1 = 2 k_C.
+\]
+因 $2 k_C$ 为偶数，特征 $2$ 下的形式导数消去 $T^{2 k_C}$ 项，迫使 $\deg v_\pi \le k_C - 1$。从而对任意满足 $\deg h < n$（包括 $\deg h = n - 1$）的非零多项式 $h$，$C_\pi(U_\pi)$ 均为 $k_C$ 次首一多项式，且 $\pi Q Y = G^2 + T C_\pi^2$ 为 $2 k_C + 1$ 次奇次首一多项式（$\deg G \le k_C$）。两边平方得 $C_\pi^2 = (\pi Q Y)' \equiv \pi Q' Y \equiv \pi Q' b_* \pmod Q$，再乘以 $M$ 并利用 $M b_* = s^2 Q a_* + h \equiv h \pmod Q$，便得导子同余式
+\begin{equation}\label{eq:conductor-congruence}
+ M C_\pi(U_\pi)^2 \equiv \pi Q' h \pmod Q.
+\end{equation}
+此式不要求 $\gcd(s,Q) = 1$，也不需要 $\deg h < n$ 以外的任何假设。由于 $Q$ 无平方因子且 $\gcd(Q, M \pi h) = 1$，\eqref{eq:conductor-congruence} 右端每个因子模 $Q$ 均可逆，故 $\gcd(C_\pi(U_\pi), Q) = 1$。
+
+\subsection{联合 Bessel 不等式与非首一行列式}\label{subsec:joint-bessel}
+
+令
+\[
+ H = \left\lfloor \frac{\delta^2 n}{10^5} \right\rfloor, \qquad t = d + r + \left\lfloor \frac{\delta n}{100} \right\rfloor, \qquad J_0 = \left\lceil \frac{64}{\delta} \right\rceil.
+\]
+容易看出 $t < n$。选取 $J_0$ 个和为 $t$ 的互异整数次数 $\rho_1 < \dots < \rho_{J_0}$，使其各自与 $t/J_0$ 相差 $O_\delta(1)$（取 $t/J_0$ 附近的连续整数，并将余数分配到最大的若干项各加 $1$）。当 $n \ge C_1(q,\delta)$ 时，满足
+\[
+ 8 H < \frac{\delta^2 n}{256} \le \rho_1 < \dots < \rho_{J_0} < \min\!\left(\frac{r}{2}, \frac{m}{3}\right).
+\]
+对首一多项式 $C$，记 $\mathcal N(C)$ 为满足 $P_j \mid C$ 且 $P_j \nmid D$ 的有序元组 $(P_1, \dots, P_{J_0}) \in \mathcal P_{\rho_1} \times \dots \times \mathcal P_{\rho_{J_0}}$ 的个数。则 $\mathcal N(C) \le \prod_{j=1}^{J_0} \lfloor k_C / \rho_j \rfloor \ll_\delta 1$，而其参考密度
+\[
+ p(D) = \prod_{j=1}^{J_0} q^{-\rho_j} \#\{P \in \mathcal P_{\rho_j} : P \nmid D\} \asymp_{q,\delta} n^{-J_0}
+\]
+仅依赖于 $D$，与 $M$、$\pi$、$h$ 均无关。
+
+通过 $1 = W + (1 - W)$ 插入轴权
+\begin{equation}\label{eq:axis-weight}
+ W(X_0; D, M) = p(D)^{-1} \E_{\pi \in \mathcal P_r}\bigl[\mathbf{1}_{\pi \nmid D Y h}\,\mathcal N(C_\pi(U_\pi(X_0)))\bigr].
+\end{equation}
+在~\eqref{eq:axis-weight} 中纳入示性函数 $\mathbf{1}_{\pi \nmid h}$ 以排除整除 $h$ 的轴素多项式，代价仅为 $O_q(n r q^{-r})$，因为 $\omega(h) \le n$ 且由素多项式定理~\cite[定理~2.2]{Rosen2002} 知 $|\mathcal P_r| \asymp q^r / r$。
+
+\begin{lemma}[联合 Bessel 方差界]\label{lem:joint-bessel}
+在命题~\ref{prop:long-axis} 的假设下，存在仅依赖于 $\delta$ 的常数 $c_*(\delta) > 0$，使得对每个满足 $\deg s \le u^2$ 的容许多项式 $D = s^2 Q \in \M_d$，关于 $h$ 一致地有
+\[
+ q^{-\ell} \sum_{\substack{M \in \M_\ell \\ \gcd(M, Dh) = 1}} \E_{X_0 \in \M_{n_0}}
+ \bigl|1 - W(X_0; D, M)\bigr|^2 \ll_{q,\delta} q^{-c_*(\delta) n}.
+\]
+\end{lemma}
+
+\begin{proof}
+关于 $\pi, \tau \in \mathcal P_r$ 展开平方。满足 $\pi \mid D h$ 的素多项式贡献 $O_q(n r q^{-r})$，对角项 $\pi = \tau$ 贡献 $O_{q,\delta}(n^{2 J_0} r q^{-r})$。当 $\pi \nmid D$ 时，事件 $\pi \mid Y$ 在 $X_0 \in \M_{n_0}$ 中的比例为 $q^{-r}$，故去掉 $\mathbf{1}_{\pi \nmid Y}$ 对均方的改变量为 $O_{q,\delta}(n^{2 J_0} q^{-r})$。同理，对每个固定的 $M \in \M_\ell$，整除 $M$ 的素多项式 $\pi \in \mathcal P_r$ 至多有 $\omega(M) \le \ell \le n$ 个，故满足 $\pi \mid M$ 或 $\tau \mid M$ 的对贡献 $O_{q,\delta}(n^{2 J_0 + 1} r q^{-r})$，在应用 $|x_1 x_2| \le (|x_1|^2 + |x_2|^2)/2$ 之前予以舍去。
+
+对不整除 $D h$ 的互异素多项式 $\pi, \tau \in \mathcal P_r$，定义非首一行列式
+\[
+ \Delta = \partial_1(\pi \tau) \in V_r \setminus \{0\}, \qquad j = \deg \Delta \le r - 1, \qquad \sigma = r - 1 - j.
+\]
+固定 $U_\tau$ 将 $X_0$ 限制在纤维 $X_0 \mapsto X_0 + \tau x^2$（$x \in V_m$）上，沿此纤维 $U_\pi$ 平移 $\Delta x$，从而 $U_\pi$ 扫过 $\M_k$ 中 $\Delta V_m$ 的一个陪集 $g$。这样的陪集共有 $q^{r-1}$ 个且彼此等大；又因映射 $X_0 \mapsto U_\pi$ 与 $X_0 \mapsto U_\tau$ 的核交集平凡且 $q^{r-1+2m} = q^{n_0}$，给定匹配陪集标签 $g$ 后，两个导子条件独立。
+
+用 $p(D)$ 对 $\mathcal N$ 中心化并应用 $|x_1 x_2| \le (|x_1|^2 + |x_2|^2)/2$，非对角方差（差因子 $p(D)^{-2} \asymp_{q,\delta} n^{2 J_0}$）归结为对有序 $\pi \neq \tau$、匹配标签 $g$ 及容许 $M$（$\pi \nmid M$）求下式的平均：
+\[
+ \Bigl|q^{-m}\sum_{x \in V_m} \mathcal N(C_0 + s Q \Delta x) - p(D)\Bigr|^2, \qquad C_0 = s Q U_0 + v_\pi,
+\]
+其中 $U_0 \in \M_k$ 是 $g$ 的固定代表元。应用特征正交性之前，先从 $\mathcal N$ 中删去所有包含素因子 $P \mid \Delta$ 的元组。因为 $\rho_1 > \deg s$ 且 $\gcd(C_\pi, Q) = 1$，任意此类素因子 $P \in \mathcal P_{\rho_i}$ 与 $s Q$ 互素，故当 $U_\pi \in \M_k$ 均匀取值时 $P \mid C_\pi(U_\pi)$ 的概率恰为 $q^{-\rho_i}$。在每个陪集上用 Jensen 不等式再对 $g$ 取平均，删去 $P \mid \Delta$ 对均方与 $p(D)$ 的改变量均为 $O_{q,\delta}(n q^{-\rho_1})$。
+
+记 $\widehat\Delta = \Delta / \operatorname{lc}(\Delta)$ 为 $\Delta$ 的首一化，并令
+\[
+ g_1 = \gcd(C_0, s Q \widehat\Delta) = \gcd(C_0, s \widehat\Delta), \qquad R = \frac{s Q \widehat\Delta}{g_1},
+\]
+其中 $g_1$ 取首一。于是 $g_1$ 在陪集 $g$ 上为常数，由 $\gcd(C_0, Q) = 1$ 知 $Q \mid R$，且无论 $\gcd(s, Q)$ 或 $\gcd(\widehat\Delta, Q)$ 为何，总有 $\gcd(C_0 / g_1, R) = 1$。对任意满足 $\gcd(g_1, Q) = 1$ 的候选除子 $g_1 \mid s \widehat\Delta$，整除条件 $g_1 \mid C_\pi(U)$ 限制 $U$ 模 $g_1 / \gcd(g_1, s)$ 的剩余类，因而在均匀 $U \in \M_k$ 下发生的概率至多为 $q^{-\min(k, \deg g_1 - \deg s)}$。由~\eqref{eq:pointwise-tau} 对至多 $\tau(s \widehat\Delta) = q^{o(n)}$ 个除子求和，便可以代价 $q^{-m/4 + \deg s + o(n)}$ 舍去 $\deg g_1 > m/4$。
+
+现将余下的四元组 $(\pi, \tau, g, M)$ 按 $(D, \Delta, g_1)$ 分桶，注意保留完整的非首一多项式 $\Delta \in V_r \setminus \{0\}$。固定一个桶 $(D, \Delta, g_1)$，考察 Hayes 射线类群
+\[
+ \mathcal G_{R,\sigma} = (\Fq[T]/R)^\times \times \bigl(1 + \zeta \Fq[\zeta]/(\zeta^{\sigma+1})\bigr).
+\]
+令 $\gamma \in \mathcal G_{R,\sigma}$ 记录 $C_0 / g_1 \bmod R$ 的剩余类以及首一多项式 $C_0 / g_1$ 的最高 $\sigma$ 个非首项系数（以其互反多项式模 $\zeta^{\sigma+1}$ 编码）。由于
+\[
+ \deg R + \sigma + m = (d - \deg s + j - \deg g_1) + (r - 1 - j) + (k - r + 1) = k_C - \deg g_1
+\]
+且 $\Delta V_m = \widehat\Delta V_m$，陪集 $\{C_0 / g_1 + (s Q \Delta / g_1) x : x \in V_m\}$ 恰好是射线类 $\gamma$ 中全体 $k_C - \deg g_1$ 次首一多项式之集。
+
+下面证明每个 $\gamma \in \mathcal G_{R,\sigma}$ 在桶 $(D, \Delta, g_1)$ 中的重数至多为 $q^\nu$，其中
+\begin{equation}\label{eq:ratio-mult}
+ \nu = (r + \ell - \deg Q)_+ = (r + \ell - d + 2\deg s)_+.
+\end{equation}
+设同桶中的 $(\pi, \tau, g, M)$ 与 $(\widetilde\pi, \widetilde\tau, \widetilde g, \widetilde M)$ 对应同一射线类 $\gamma$。则 $C_0 \equiv \widetilde C_0 \pmod{g_1 R}$，由 $Q \mid R$ 推得 $C_0 \equiv \widetilde C_0 \pmod Q$。应用~\eqref{eq:conductor-congruence} 并约去模 $Q$ 可逆元 $Q' h$，得 $\pi \widetilde M \equiv \widetilde\pi M \pmod Q$。在该模 $Q$ 比例类中固定代表元 $(\pi_0, M_0)$，记得 $\pi_0 \nmid M_0$。因 $\pi M_0$ 与 $\pi_0 M$ 均为 $r + \ell$ 次首一多项式，首项相消，由此得到良定义的映射
+\[
+ (\pi, M) \longmapsto \frac{\pi M_0 - \pi_0 M}{Q} \in V_\nu.
+\]
+此映射为单射：若像相等，则 $(\pi - \widetilde\pi) M_0 = \pi_0 (M - \widetilde M)$；由 $\gcd(\pi_0, M_0) = 1$ 推得 $\pi_0 \mid (\pi - \widetilde\pi)$，而 $\deg(\pi - \widetilde\pi) < r$，故 $\pi = \widetilde\pi$ 且 $M = \widetilde M$。进一步，$\pi$ 与完整的非首一多项式 $\Delta$ 唯一确定 $\tau$：若 $\partial_1(\pi \tau) = \partial_1(\pi \widetilde\tau)$，则 $\pi(\tau - \widetilde\tau)$ 是 $\Fq[T]$ 中的平方，迫使 $\pi \mid (\tau - \widetilde\tau)$，从而 $\tau = \widetilde\tau$。最后，既已证得 $\pi = \widetilde\pi$ 且 $M = \widetilde M$，即有 $v_\pi = \widetilde v_{\widetilde\pi}$；于是 $C_0 \equiv \widetilde C_0 \pmod{g_1 R}$ 消去 $v_\pi$ 并推出 $\widehat\Delta \mid (U_0 - \widetilde U_0)$，而 $C_0 / g_1$ 的最高 $\sigma$ 个系数相同迫使 $\deg(U_0 - \widetilde U_0) < k - \sigma = j + m$，于是 $U_0 - \widetilde U_0 \in \Delta V_m$，即 $g = \widetilde g$。因此每个射线类 $\gamma$ 至多来自桶中的 $q^\nu$ 组 $(\pi, \tau, g, M)$。
+
+令
+\[
+ w = k_C - \deg g_1 - t = m - 1 - \deg s - \left\lfloor \frac{\delta n}{100} \right\rfloor - \deg g_1,
+\]
+则 $w \ge \frac{3}{4}m - \frac{\delta n}{100} - \deg s - 1 \gg_\delta n$。在修正后的标记计数中，被排除的素因子为整除 $s Q \widehat\Delta$ 者。将射线类 $\gamma$ 的示性函数按 $\mathcal G_{R,\sigma}$ 的特征 $\chi$（在模 $R$ 非可逆元处延拓为零）展开。因为 $\M_w$ 中与 $R$ 互素的多项式个数为 $q^w \phi(R)/|R| + O(\tau(R))$ 且 $|R|/\phi(R) \le \tau(R)$，主特征与修正密度之差至多为 $O(q^{-w + o(n)})$。非主特征贡献为
+\[
+ \mathcal E_{\mathrm{np}}(\gamma) = \frac{1}{q^m |\mathcal G_{R,\sigma}|}
+ \sum_{\chi \neq 1} \bar\chi(\gamma)\,A(\chi)\,B(\chi),
+\]
+其中
+\[
+ A(\chi) = \prod_{i=1}^{J_0} \sum_{\substack{P \in \mathcal P_{\rho_i} \\ P \nmid s Q \widehat\Delta}} \chi(P),
+ \qquad B(\chi) = \sum_{V \in \M_w} \chi(V).
+\]
+由 Hayes 射线类特征的 Weil--Rhin 界~\cite{Weil1948Curves, Hayes1965, Rhin1972}，对任意含平方因子模 $R$ 及非原特征 $\chi$（由导子为 $(R_1, \sigma_1)$、满足 $\deg R_1 \le \deg R$ 且 $\sigma_1 \le \sigma$ 的原特征 $\chi^*$ 诱导，其 $L$-函数次数至多为 $\deg R_1 + \sigma_1 - 1$，仅当 $\sigma_1 = 0$ 且 $\chi^*$ 为偶特征时至多含一个平凡根 $\alpha_0 = 1$，而真素数幂总贡献至多为 $2 q^{v/2}$）均成立，故每个非主特征 $\chi$ 满足
+\[
+ \Bigl|\sum_{P \in \mathcal P_v} \chi(P)\Bigr| \le \frac{(\sigma + \deg R + 2)\,q^{v/2}}{v}.
+\]
+剔除 $O(n/\rho_i)$ 个整除 $s Q \widehat\Delta$ 的素因子后仍保持 $|A(\chi)|^2 \ll_\delta q^t$。若 $w \ge \deg R + \sigma$，则 $\mathcal G_{R,\sigma}$ 的每个射线类包含等量的 $w$ 次首一多项式，故对所有 $\chi \neq 1$ 有 $B(\chi) = 0$；若 $w < \deg R + \sigma$，则 $\M_w$ 中与 $R$ 互素的元素单射嵌入 $\mathcal G_{R,\sigma}$，由正交性得 $\sum_{\chi} |B(\chi)|^2 \le |\mathcal G_{R,\sigma}|\,q^w$。两种情形下结合 Parseval 恒等式与~\eqref{eq:ratio-mult} 均有
+\[
+ \sum_{(\pi,\tau,g,M)\text{ 在桶内}} |\mathcal E_{\mathrm{np}}(\gamma)|^2
+ \le q^\nu \sum_{\gamma \in \mathcal G_{R,\sigma}} |\mathcal E_{\mathrm{np}}(\gamma)|^2
+ \ll_\delta q^{\nu + t + w - 2m}
+ = q^{\nu + d - \deg s + r - 1 - \deg g_1 - m}.
+\]
+
+非零多项式 $\Delta \in V_r \setminus \{0\}$ 至多有 $q^r$ 种取法，$g_1$ 至多有 $\tau(s \widehat\Delta) = q^{o(n)}$ 种取法。除以归一化因子 $|\mathcal P_r|^2 q^{r-1} q^\ell$，方差的非主特征总贡献至多为
+\[
+ q^{d - \deg s - \ell - r - m + \nu + o(n)}
+ = q^{\max\bigl(\frac{3d - \ell - n - r - 1}{2} - \deg s,\; -m + \deg s\bigr) + o(n)}.
+\]
+由 $r$ 与 $m$ 的选取，上述最大值中的两项均不超过 $-\frac{1}{6}\delta n + o(n)$。合并对角项、素因子剔除误差与主特征误差，引理证毕。
+\end{proof}
+
+\begin{remark}[非首一行列式分桶]\label{rem:nonmonic-delta}
+当 $q = 2$ 时每个非零多项式天然首一，故自动有 $\Delta = \widehat\Delta$。然而在 $\mathbb{F}_4$、$\mathbb{F}_8$ 及任意更大的偶特征域 $\Fq$ 上，若按首一化 $\widehat\Delta$ 而非完整多项式 $\Delta$ 分桶便会失效：用 $\Fq^\times$ 中的非平凡元素数乘 $\partial_1(\pi \tau)$ 会产生互异的轴 $\tau_1 \neq \tau_2$，却具有完全相同的 $(\pi, M, \widehat\Delta, g_1, \gamma)$，即便 $\nu = 0$ 亦然。同理，构造比例映射前剔除 $\pi \mid M$ 亦不可或缺，否则形如 $(\pi, \pi M_1)$ 的对会一同坍缩至 $V_\nu$ 中的 $0$。
+\end{remark}
+
+\subsection{命题~\ref{prop:long-axis} 证明的完成}\label{subsec:proof-long-axis}
+
+将 $1 = W + (1 - W)$ 代入预截断后的和式~\eqref{eq:long-axis}。由于引理~\ref{lem:joint-bessel} 中关于容许 $M$ 的 $q^{-\ell}$-归一化求和与测度 $\mu_{\mathrm{tr}}$ 直接匹配，由 Cauchy--Schwarz 不等式、引理~\ref{lem:joint-bessel} 与~\eqref{eq:full-layer-moments}，$1 - W$ 余项贡献至多为 $q^{-c_*(\delta) n / 2 + o(n)} \ll_{B,\kappa,\delta,q} n^{-B}$。
+
+为估计 $W$ 主项，固定满足 $\deg s \le u^2$ 的 $s$、满足 $\gcd(M, s h) = 1$ 的 $M \in \M_\ell$ 以及 $Q \bmod M$ 的一个可逆剩余类，从而对类内全部 $Q$ 固定 $a_*$。记 $N_{\mathrm{cls}} = q^{d - 2\deg s - \ell}$ 为该剩余类中 $d - 2\deg s$ 次首一多项式 $Q$ 的个数，并通过置零权施加 $Q$ 无平方因子与 $\gcd(Q,h) = 1$ 的条件。对 $(s, M, Q \bmod M\text{ 剩余类}, \pi, X_0)$ 施加一次联合 Cauchy--Schwarz 不等式：赋予每组 $(s, M, \text{剩余类})$ 外层测度 $q^{-d-\ell} N_{\mathrm{cls}}$，对 $\pi \in \mathcal P_r$ 与 $X_0 \in \M_{n_0}$ 取归一化均值。外层总测度满足
+\[
+ \sum_{\deg s \le u^2} q^{\deg s} q^\ell q^\ell q^{-d-\ell} q^{d - 2\deg s - \ell}
+ = \sum_{\deg s \le u^2} q^{-\deg s} \le 2.
+\]
+将 $\alpha(a_* + M X_0)$ 置入第一因子（其上界为 $n^{C_0}$），则第二因子为下式的外层平均：
+\[
+ \Bigl|N_{\mathrm{cls}}^{-1} \sum_Q \frac{\beta(s^2 Q)}{p(s^2 Q)}\,
+ \mathbf{1}_{\pi \nmid D Y h}\,\mathcal N(C_\pi(U_\pi))\,\mu(Y)\,K_*(M,Y)\Bigr|^2.
+\]
+
+关于对 $(Q_0, Q_1)$ 展开平方，并在展开 $K_*$ 之前先估计对角项 $Q_0 = Q_1$。在对角项上保留一个因子
+\[
+ N_{\mathrm{cls}}^{-1} \le q^{-(d - \ell - 2u^2)} \le q^{-6u^4 + 2u^2},
+\]
+再将 $D = s^2 Q$ 唯一复原。结合 $|\alpha(A)| \le n^{C_0}$、$|K_*(M,Y)| \le \tau(M)^\kappa \tau(Y)^{\kappa+1}$ 与~\eqref{eq:full-layer-moments}，乘以外层因子 $n^{2 C_0}$ 后对角贡献不超过
+\[
+ n^{2 C_0 + O_{\delta,\kappa}(1)} q^{-6 u^4 + 2 u^2}
+ \int \bigl(\tau(D)\tau(M)\tau(Y)\bigr)^{O_\kappa(1)}\,d\mu_{\mathrm{tr}}
+ \ll_{B,\kappa,\delta,q} n^{-2B},
+\]
+因 $q^{6 u^4} = \exp(\Omega((\log n)^4))$ 支配 $n$ 的任意固定幂次。
+
+余下估计非对角对 $Q_0 \neq Q_1$：对 $i \in \{0,1\}$ 记 $D_i = s^2 Q_i$、$Y_i = D_i X_0 + b_{*,i}$ 及 $C_i = s Q_i U_\pi + v_i$（其中 $v_i = \partial_1(\pi Q_i b_{*,i})$），并设 $\pi \nmid D_0 D_1 h$。固定 $U_\pi \in \M_k$，将其纤维参数化为 $X_0 = X_* + \pi x^2$（$x \in V_m$），则在此纤维上 $\mathcal N(C_i)$ 与 $\mathbf{1}_{\pi \nmid Y_i}$ 均为常数。当掩码非零时，$\pi Q_i$ 无平方因子且与 $Y_i$ 互素，故 $\mu(Y_i) = \mu(\pi Q_i)\,\mu(\pi Q_i Y_i)$，且
+\[
+ \pi Q_i Y_i = (G_{i,0} + \pi s Q_i x)^2 + T C_i^2, \qquad \deg(G_{i,0} + \pi s Q_i x) \le k_C.
+\]
+进一步，若 $\mathcal N(C_0), \mathcal N(C_1) > 0$，去掉一组选定的标记素因子后余因子的次数为
+\[
+ k_C - t = m - 1 - \deg s - \left\lfloor \frac{\delta n}{100} \right\rfloor \le m - 8H,
+\]
+故 $C_i$ 的每个不可约因子次数均不超过 $m - 8H$。
+
+在不以 $\mathcal N(C_i)$ 为条件的均匀变量 $U_\pi \in \M_k$ 上，排除两个例外事件。首先考虑事件 $\deg \operatorname{sfh}(C_i) > H$。若存在次数 $\deg P > H/4$ 的素因子满足 $P^2 \mid C_i$，则 $P \nmid s$（当 $n \ge C_1(q,\delta)$ 时 $u^2 < H/4$）且由~\eqref{eq:conductor-congruence} 知 $P \nmid Q_i$，故 $\Pr_{U_\pi}[P^2 \mid C_i] \le q^{-\min(k, 2\deg P)}$；分 $\deg P \le k/2$ 与 $k/2 < \deg P \le m - 8H$ 求和，总概率为 $O(q^{-H/4} + q^{m - 8H - k})$。若 $C_i$ 的全部重素因子次数均不超过 $H/4$ 而 $\deg \operatorname{sfh}(C_i) > H$，将各 $P^e$ 写成平方与立方之积并贪心累乘，便得与 $Q_i$ 互素且满足 $H \le \deg B_0 \le 2H \le k$ 的满平方除子 $B_0 \mid C_i$；每个这样的 $B_0$ 满足 $B_0 \mid C_i$ 的概率至多为 $q^{\deg s - \deg B_0}$。因 $j$ 次首一满平方多项式（均可表为 $A_1^2 B_1^3$）至多有 $(j+1)q^{j/2}$ 个，对 $H \le j \le 2H$ 求和的代价为 $O(n^2 q^{\deg s - H/2})$。
+
+其次排除 $C_0$ 的 $\rho_1$ 次标记素因子 $P \mid C_0$ 与第二导子 $C_1$ 的碰撞。若 $P \mid C_0$ 且 $P \mid C_1$，则 $P \mid (Q_1 v_0 + Q_0 v_1)$。因两行共用同一 $a_*$，特征 $2$ 下 $s^2 a_* + s^2 a_* = 0$，由此得有理恒等式
+\[
+ \frac{(Q_1 v_0 + Q_0 v_1)^2}{(Q_0 Q_1)^2}
+ = \left(\frac{\pi h (Q_0 + Q_1)}{M Q_0 Q_1}\right)'.
+\]
+因为 $Q_0$ 与 $Q_1$ 是互异的同次首一无平方因子多项式，必存在某个不可约因子整除其一而不整除另一。该素因子不整除 $M \pi h$，因而是导数内分式的一阶极点。在特征 $2$ 下，平方有理函数仅有偶数阶极点，故导数不可能为零，从而 $Q_1 v_0 + Q_0 v_1 \neq 0$。因其次数为 $O(n)$，至多有 $O(n)$ 个不可约因子，每个整除 $C_0$ 的概率为 $q^{-\rho_1}$，故总碰撞概率为 $O(n q^{-\rho_1})$。因为外层权 $|\beta(s^2 Q_i)|\,|K_*(M, Y_i)|$ 由~\eqref{eq:pointwise-tau} 逐点不超过 $q^{o_q(n)}$，而 $p(s^2 Q_i)^{-2} \ll_{q,\delta} n^{2 J_0}$ 且 $n^{2 C_0}$ 为 $n$ 的多项式，上述两项指数稀少 $U_\pi$ 事件的加权总贡献为 $q^{-\Omega_\delta(n)} \ll_{B,\kappa,\delta,q} n^{-2B}$。
+
+避开上述指数稀少的 $U_\pi$ 例外事件后，因 $\deg \operatorname{sfh}(C_0) \le H < 2 \rho_1$，每个 $\rho_1$ 次标记素因子 $P \mid C_0$ 自动为单素因子（$P \parallel C_0$）；固定满足 $P \nmid C_1 \pi s Q_0$ 的这样一个素因子 $P \parallel C_0$，并将 $K_*(M, Y_0)$ 与 $K_*(M, Y_1)$ 按次数不超过 $z_*$ 的无平方因子首一除子 $E_0, E_1$ 展开。由~\eqref{eq:pointwise-tau}，对 $(E_0, E_1)$ 的个数与除子幂权均为 $q^{o(n)}$。对 $i \in \{0,1\}$，若 $\gcd(E_i, D_i) > 1$，因 $\gcd(b_{*,i}, D_i) = 1$ 不可能有 $E_i \mid Y_i$；否则由 $\deg E_i \le z_* < r$ 知 $\pi$ 模 $E_i$ 可逆，又因 $E_i$ 无平方因子，$\Fq[T]/(E_i)$ 是若干特征 $2$ 有限域的直积，平方在其上为双射，故 $E_i \mid Y_i$ 将 $x \bmod E_i$ 唯一确定到一个剩余类。若两条同余式不相容则贡献为零；否则将其与奇行冻结模合并，令
+\begin{equation}\label{eq:frozen-modulus-LA}
+ Z_0 = \operatorname{lcm}\!\left(T^2 \prod_{i=0,1} \operatorname{sfh}(C_i)^2,\; E_0,\; E_1\right),
+ \qquad \deg Z_0 \le 4H + 2 + 2 z_* \le 5H.
+\end{equation}
+这里 $Z_0$ 不含 $h$（互素示性函数 $J_h$ 已由 Cauchy--Schwarz 之外的 $\alpha$ 携带），且当 $n \ge C_1(q,\delta)$ 时 $2 + 2 z_* \le H$。由于 $\rho_1 > 8H > \deg Z_0$，有 $P \nmid Z_0$。
+
+令 $x = x_0 + Z_0 y$，其中 $y \in V_{m_0}$ 且 $m_0 = m - \deg Z_0$。将 $C_0$ 中除 $P$ 外的每个选定标记素因子以及 $C_1$ 中尚未置入的每个选定标记素因子各自单独成箱，再将 $C_0$ 其余单素因子与 $C_1 / \gcd(C_0, C_1)$ 其余单素因子分别归入两个互不相交的余箱，共得 $K \le 2 J_0 + 1$ 个箱，各箱多项式 $B_j$ 与 $P$ 互素且次数不超过 $m - 8H \le m_0 - 3H$。应用引理~\ref{lem:char2-local}(b)，使用 $S = 3K \le 6 J_0 + 3$ 个独立移位 $f_{j,\nu} = B_j y_{j,\nu}$（$y_{j,\nu} \in V_{m_0 - \deg B_j}$）。每个映射 $\widetilde y \mapsto \overline{\pi s Q_0 Z_0 B_j \widetilde y} \in L_P$ 满射到一个 $\Fq$-维数为 $\min(\rho_1, m_0 - \deg B_j) \ge H$ 的 $\Fq$-子空间上；因在 $L_P$ 中开平方是双射，每个极点增量 $\eta_{j,\nu} = \sqrt{\overline{\pi s Q_0 Z_0 f_{j,\nu}}}$ 命中 $L_P$ 中任意给定元素的概率至多为 $q^{-H}$。前 $i$ 个增量张成的 $\mathbb{F}_2$-子空间大小至多为 $2^i$，由并界知这组增量 $\mathbb{F}_2$-线性相关的概率至多为
+\[
+ \sum_{i=0}^{S-1} 2^i q^{-H} = (2^S - 1) q^{-H}.
+\]
+对每组 $\mathbb{F}_2$-线性无关的移位元组，因 $m_0 - \rho_1 \ge m - 5H - m/3 > \rho_1$，引理~\ref{lem:char2-local}(c) 将每片叶界定为至多 $2 q^{-\rho_1 / 2}$。对冻结类 $x_0$ 取平均，即得非对角纤维界
+\[
+ \bigl((2^S - 1) q^{-H} + 2 q^{-\rho_1 / 2}\bigr)^{2^{-S}} \le q^{-c_2(\delta) n},
+\]
+其中常数 $c_2(\delta) > 0$ 仅依赖于 $\delta$。乘以 $q^{o(n)}$ 的掩码与除子幂因子，并与对角项及 $1 - W$ 估计合并，即证得命题~\ref{prop:long-axis}。\qed
+
+
+\section{低对角区域}\label{sec:low-diagonal}
+
+命题~\ref{prop:long-axis} 要求次数差满足 $d - \ell \ge 6 u^4$。本节引入同时作用于两个余因子的同步轴，处理不假定 $d$ 与 $e$ 之间有间隙的低对角方区 $0 \le d, e \le 0.11 n$。
+
+\begin{proposition}[低对角相消]\label{prop:low-diagonal}
+固定偶素数幂 $q = 2^a \ge 2$ 与 $B > 0$。存在阈值 $C_2(q) > 0$，使得当 $n \ge C_2(q)$ 时，对任意满足 $\deg h < n$ 的非零多项式 $h \in \Fq[T]$ 及所有满足 $0 \le d, e \le 0.11 n$ 的整数，有
+\begin{equation}\label{eq:low-diagonal}
+ \Bigl|\E_{F \in \M_n}\bigl[J_h(F)\,\Gamma_d(F)\,\Gamma_e(F+h)\bigr]\Bigr| \ll_{B,q} n^{-B}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+记 $F = D A$ 与 $F + h = M B$，其中 $D \in \M_d$、$M \in \M_e$。在 $J_h(F)$ 的支集上，有 $\gcd(D, M) = \gcd(DM, h) = 1$。对每对这样的容许对 $(D, M)$，令 $a_* \in V_e$ 为唯一满足 $D a_* \equiv h \pmod M$ 的多项式（$M = 1$ 时取 $a_* = 0$）。设 $n_0 = n - d - e \ge 0.78 n$，以 $X_0 \in \M_{n_0}$ 参数化全部解：
+\[
+ A = M X_0 + a_*, \qquad B = D X_0 + b_*, \qquad b_* = \frac{D a_* + h}{M}.
+\]
+下面直接检验两种边界情形。当 $M = 1$（$e = 0$）时，$a_* = 0$ 且 $b_* = h$（包含 $D = M = 1$ 的角点，此时 $A = X_0$、$B = X_0 + h$）。当 $D = 1$（$d = 0$）且 $e = \deg M > \deg h$ 时，同余式 $a_* \equiv h \pmod M$ 与 $\deg a_* < e$ 迫使 $a_* = h$，从而在特征 $2$ 下 $b_* = (a_* + h)/M = 0$。在一切情形（包括 $a_* = 0$ 与 $b_* = 0$）下，均有 $\gcd(a_*, M) = \gcd(b_*, D) = 1$、$\deg a_* < e \le n - d$ 以及 $\deg b_* \le n - 1 - e < n - e$。于是~\eqref{eq:low-diagonal} 中的均值即为 $\mathbf{1}_{\gcd(D,M)=\gcd(DM,h)=1}\,J_h(DA)\,\mu(A)\mu(B)$ 在 $(D, M, X_0) \in \M_d \times \M_e \times \M_{n_0}$ 上的归一化平均。
+
+令 $M_0 = M$、$M_1 = D$、$e_0 = a_*$、$e_1 = b_*$，并唯一分解 $M_i = s_i^2 Q_i$，其中 $s_i, Q_i$ 首一且 $Q_i$ 无平方因子（$i \in \{0,1\}$）。因 $|\mu(A)\mu(B)| J_h \le 1$，舍去满足 $\max(\deg s_0, \deg s_1) > u^2$ 的对 $(D, M)$ 的代价为 $O_q(q^{-u^2}) \ll_{B,q} n^{-B}$。固定满足 $\deg s_0, \deg s_1 \le u^2$ 的容许对 $(D, M)$，取轴次数 $r = u^2 + \epsilon_r$（$\epsilon_r \in \{0,1\}$）使 $n_0 + r$ 为奇数，并令
+\[
+ k = \frac{n_0 + r - 1}{2}, \qquad m = \frac{n_0 - r + 1}{2} \ge 0.39 n - o(n).
+\]
+对每个不整除 $D M h$ 的不可约多项式 $\pi \in \mathcal P_r$，令 $U_\pi = \partial_1(\pi X_0) \in \M_k$，并定义两个导子
+\[
+ C_i = s_i Q_i U_\pi + v_i, \qquad v_i = \partial_1(\pi Q_i e_i) \qquad (i \in \{0,1\}).
+\]
+记 $k_{C,i} = k + \deg M_i - \deg s_i$，则 $\deg(\pi Q_i e_i) \le 2 k_{C,i}$（当 $b_* = 0$ 时 $v_1 = 0$）。特征 $2$ 下偶最高次项的导数消没保证了每个 $C_i$ 均为 $k_{C,i}$ 次首一多项式，且满足 $\gcd(C_i, Q_i) = 1$。
+
+在低对角情形，每行只需一个标记素因子。选取互异整数次数 $\rho_0 \neq \rho_1$，令 $\rho_i = \deg M_i + \lfloor 0.02 n \rfloor + \epsilon_i$（$\epsilon_i \in \{0,1\}$），使
+\[
+ 0.02 n \le \rho_i \le 0.13 n + 1, \qquad r < \rho_i, \qquad \rho_0 + \rho_1 \le 0.26 n + 2 < m.
+\]
+记 $\mathcal N_i(C_i)$ 为满足 $P \nmid D M$ 的 $C_i$ 的 $\rho_i$ 次首一不可约因子个数，并设
+\[
+ p_i = q^{-\rho_i} \#\{P \in \mathcal P_{\rho_i} : P \nmid D M\} \asymp_q n^{-1}.
+\]
+由于 $\mathcal N_i$ 与 $p_i$ 仅排除整除 $D M$ 的素因子而不排除整除 $h$ 的素因子，$p_0$ 与 $p_1$ 不依赖于 $h$。定义
+\[
+ W_{\mathrm{low}}(X_0; D, M) = (p_0 p_1)^{-1} \E_{\pi \in \mathcal P_r}
+ \bigl[\mathbf{1}_{\pi \nmid D M h A B}\,\mathcal N_0(C_0)\,\mathcal N_1(C_1)\bigr].
+\]
+
+先在展开 $J_h$ 之前对无限制的 $X_0 \in \M_{n_0}$ 计算 $\E_{X_0 \in \M_{n_0}} |1 - W_{\mathrm{low}}|^2$，以避免因子 $\tau(h) = q^{o(n)}$ 乘入轴误差。排除 $\pi \mid D M h$、$\pi \mid A B$（对每个 $\pi \nmid D M$，因 $X_0$ 扫过模 $\pi$ 的完整周期，此事件概率至多为 $2 q^{-r}$）以及对角项 $\pi = \tau$ 的总代价为 $O_q(n^4 r q^{-r})$。对不整除 $D M h$ 的互异 $\pi, \tau \in \mathcal P_r$，如引理~\ref{lem:joint-bessel} 按模 $\Delta V_m$（$\Delta = \partial_1(\pi \tau)$）的匹配陪集标签 $g$ 作条件化。每个满足 $P_i \nmid D M$ 的候选素因子 $P_i \in \mathcal P_{\rho_i}$ 均有 $\rho_i > r > \deg \Delta$，故 $P_i \nmid s_i Q_i \Delta$。因 $\rho_0 \neq \rho_1$ 蕴含 $P_0 \neq P_1$ 且 $\rho_0 + \rho_1 < m$，在 $x \in V_m$ 上应用中国剩余定理，对每个标签 $g$ 均有
+\[
+ \E\bigl[\mathcal N_0(C_0)\,\mathcal N_1(C_1) \mid g\bigr] = p_0 p_1.
+\]
+由给定 $g$ 时 $\pi$-导子与 $\tau$-导子的条件独立性，非对角协方差恒为零。于是
+\[
+ \E_{X_0 \in \M_{n_0}} \bigl|1 - W_{\mathrm{low}}(X_0; D, M)\bigr|^2 \ll_q n^4 r q^{-r} \ll_{B,q} n^{-2B},
+\]
+再对 $|\mu(A)\mu(B)| J_h \le 1$ 应用 Cauchy--Schwarz 不等式，即知 $1 - W_{\mathrm{low}}$ 余项贡献至多为 $O_{B,q}(n^{-B})$。
+
+下面在 $A$ 上展开互素示性函数以处理 $W_{\mathrm{low}}$ 主项：
+\[
+ J_h(F) = \mathbf{1}_{\gcd(A,h)=1} = \sum_{R \mid \operatorname{rad}(h)} \mu(R)\,\mathbf{1}_{R \mid A}.
+\]
+取 $H_{\mathrm{low}} = \lfloor 0.001 n \rfloor$。因 $\gcd(DM, h) = 1$，每个 $R \mid \operatorname{rad}(h)$ 与 $D M$ 互素，故同余式 $M X_0 + a_* \equiv 0 \pmod R$ 将 $X_0$ 限制到模 $R$ 的唯一剩余类。从而 $\Pr_{X_0 \in \M_{n_0}}[R \mid A] \le q^{-\min(n_0, \deg R)}$（即使 $\deg R > n_0$ 亦成立）。结合 $\sup |W_{\mathrm{low}}| \ll_q n^2$ 与~\eqref{eq:pointwise-tau}，$\deg R > H_{\mathrm{low}}$ 的尾项至多为
+\[
+ O_q\bigl(n^2 \tau(h)\,q^{-H_{\mathrm{low}}}\bigr) = q^{-H_{\mathrm{low}} + o(n)}.
+\]
+
+对每个满足 $\deg R \le H_{\mathrm{low}}$ 的短除子 $R \mid \operatorname{rad}(h)$，固定 $\pi \in \mathcal P_r$（$\pi \nmid D M h$），转入 $U_\pi$-纤维 $X_0 = X_* + \pi x^2$（$x \in V_m$）。因 $\pi D M$ 模无平方因子多项式 $R$ 可逆且平方在 $\Fq[T]/(R)$ 上为双射，条件 $R \mid A$ 将 $x \bmod R$ 固定到唯一剩余类。在存活纤维上，有 $\mu(A)\mu(B) = \mu(\pi Q_0)\mu(\pi Q_1)\,\mu(\pi Q_0 A)\mu(\pi Q_1 B)$，且 $\pi Q_0 A$ 与 $\pi Q_1 B$ 均为奇行形式 $G_i^2 + T C_i^2$。去掉其 $\rho_i$ 次标记素因子后，每个导子 $C_i$ 的剩余次数为
+\[
+ k - \deg s_i - \lfloor 0.02 n \rfloor + O(1) \le m - 8 H_{\mathrm{low}},
+\]
+同时 $\rho_i \le 0.13 n + 1 \le m - 8 H_{\mathrm{low}}$。仿照第~\ref{subsec:proof-long-axis}~小节的论证，满平方例外事件 $\deg \operatorname{sfh}(C_i) > H_{\mathrm{low}}$ 在均匀 $U_\pi \in \M_k$ 下的概率为 $O(q^{-H_{\mathrm{low}}/4} + n^2 q^{u^2 - H_{\mathrm{low}}/2})$。
+
+若 $C_0$ 的 $\rho_0$ 次标记素因子 $P \mid C_0$ 同时整除 $C_1$，则 $P \mid (s_1 Q_1 v_0 + s_0 Q_0 v_1)$。由于特征 $2$ 下 $M Q_0 = (s_0 Q_0)^2$ 与 $D Q_1 = (s_1 Q_1)^2$ 均为平方，有恒等式
+\[
+ (s_1 Q_1 v_0 + s_0 Q_0 v_1)^2
+ = \bigl(\pi Q_0 Q_1 (D a_* + M b_*)\bigr)'
+ = (\pi Q_0 Q_1 h)'.
+\]
+因 $\pi \nmid D M h$，多项式 $\pi Q_0 Q_1 h$ 的 $\pi$-进赋值为奇数 $1$，故不是 $\Fq[T]$ 中的平方，其导数非零。此结论在 $h$ 为平方、非零常数或 $b_* = 0$（此时恒等式化为 $v_0^2 = (\pi Q_0 h)' \neq 0$）时一概有效。于是 $s_1 Q_1 v_0 + s_0 Q_0 v_1$ 至多有 $O(n)$ 个不可约因子，碰撞概率为 $O(n q^{-\rho_0})$。
+
+在其余良纤维上，将 $x$ 冻结在模
+\[
+ Z_0 = \operatorname{lcm}\!\left(R,\; T^2 \prod_{i=0,1} \operatorname{sfh}(C_i)^2\right),
+ \qquad \deg Z_0 \le 5 H_{\mathrm{low}} + 2
+\]
+之下。因 $\deg R \le H_{\mathrm{low}} = \lfloor 0.001 n \rfloor < 0.02 n \le \rho_0$，自动有 $P \nmid R$，故 $P \nmid Z_0$。将 $C_0$ 的余因子、$C_1$ 的标记素因子与 $C_1$ 的余因子置入 $3$ 个箱，各箱次数均不超过 $m - 8 H_{\mathrm{low}} \le m_0 - 3 H_{\mathrm{low}}$（其中 $m_0 = m - \deg Z_0$）。引理~\ref{lem:char2-local}(b) 由此至多使用 $S \le 9$ 个移位。此外，
+\[
+ m_0 - \rho_0 \ge 0.39 n - 0.005 n - 0.13 n - o(n) > \rho_0,
+\]
+故引理~\ref{lem:char2-local}(c) 给出纤维界
+\[
+ \bigl((2^9 - 1) q^{-H_{\mathrm{low}}} + 2 q^{-\rho_0 / 2}\bigr)^{2^{-9}} \le q^{-c_3 n},
+\]
+其中 $c_3 > 0$ 为绝对常数。对至多 $\tau(h) = q^{o(n)}$ 个短除子 $R$ 求和并乘以 $(p_0 p_1)^{-1} \ll_q n^2$，即得 $q^{-c_3 n / 2} \ll_{B,q} n^{-B}$，命题证毕。
+\end{proof}
+
+
+\section{四路 Brun 细缝}\label{sec:thin-seam}
+
+紧箱 $[0, (\frac{1}{2}-\delta)n]^2$ 尚未覆盖的部分是满足 $d, e \ge 0.1 n$ 且 $|d - e| \le 6 u^4$ 的细对角缝。本节通过四路截断 Brun 望远镜将全部带号项跨越次数间隙送入命题~\ref{prop:long-axis}，仅留下一项量级为 $O_{q,\delta}(u^{28}/n^4)$ 的非负筛余项。
+
+\begin{proposition}[细缝对角界]\label{prop:thin-seam}
+固定偶素数幂 $q = 2^a \ge 2$ 与 $\delta \in (0, 5 \cdot 10^{-5})$。存在阈值 $C_3(q,\delta) > 0$，使得当 $n \ge C_3(q,\delta)$ 时，对任意满足 $\deg h < n$ 的非零多项式 $h \in \Fq[T]$ 以及所有满足 $0.1 n \le d, e \le (\frac{1}{2} - \delta)n$ 且 $|d - e| \le 6 u^4$ 的整数，有
+\begin{equation}\label{eq:thin-seam}
+ \Bigl|\E_{F \in \M_n}\bigl[J_h(F)\,\Gamma_d(F)\,\Gamma_e(F+h)\bigr]\Bigr|
+ \ll_{q,\delta} \frac{u^{28}}{n^4}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+设定筛参数
+\[
+ y_0 = 30 u^4, \qquad z_0 = \left\lfloor \frac{n}{u^3} \right\rfloor, \qquad R_0 = 2 \lceil 12 u \rceil, \qquad z_* = R_0 z_0 = O\!\left(\frac{n}{u^2}\right).
+\]
+记 $\mathcal I = \bigcup_{y_0 \le j \le z_0} \mathcal P_j$ 为次数位于 $[y_0, z_0]$ 的首一不可约多项式带（保留 $\mathcal I$ 中整除 $h$ 的素因子），并定义偶阶 Bonferroni 权
+\[
+ \Theta(V) = \sum_{\substack{E \mid V,\ \operatorname{supp}(E) \subseteq \mathcal I \\ \omega(E) \le R_0}} \mu(E).
+\]
+因 $R_0$ 为偶数，对每个非零 $V \in \Fq[T]$ 均有 $0 \le \Theta(V) \le \tau(V)$。
+
+记 $\mathcal B_{\mathrm{rep}}$ 为存在 $P \in \mathcal I$ 使 $P^2 \mid F$ 或 $P^2 \mid (F + h)$ 的事件，其概率至多为 $2 \sum_{P \in \mathcal I} |P|^{-2} \ll_q q^{-y_0}$。由 Cauchy--Schwarz 不等式与~\eqref{eq:full-layer-moments}，剔除 $\mathcal B_{\mathrm{rep}}$（以及在下文各重标号步骤后将其补回）对任意固定除子幂权均值的改变量至多为 $O_q(n^{O(1)} q^{-y_0 / 2}) \ll_q n^{-5}$。
+
+在 $\mathcal B_{\mathrm{rep}}$ 之外，对 $F = DA$ 与 $F + h = M B$，将 $\mu(A)\mu(B)J_h(F)$ 乘以裂项恒等式
+\begin{align*}
+ 1 &= \bigl(1 - \Theta(D)\bigr) + \Theta(D)\bigl(1 - \Theta(M)\bigr)
+      + \Theta(D)\Theta(M)\bigl(1 - \Theta(A)\bigr) \\
+   &\quad + \Theta(D)\Theta(M)\Theta(A)\bigl(1 - \Theta(B)\bigr)
+      + \Theta(D)\Theta(M)\Theta(A)\Theta(B).
+\end{align*}
+在前四项中，因子 $1 - \Theta(V) = -\sum_{E \mid V} \mu(E)$ 遍历满足 $\operatorname{supp}(E) \subseteq \mathcal I$ 且 $1 \le \omega(E) \le R_0$ 的非平凡无平方因子除子 $E$，从而 $y_0 \le \deg E \le z_*$。将这四项各自按 $g = \deg E \in [y_0, z_*]$ 拆分。因在 $\mathcal B_{\mathrm{rep}}$ 之外 $F$ 与 $F + h$ 不含 $\mathcal I$ 中素因子的平方，$E$ 与 $F = DA$ 或 $F + h = MB$ 中的互补因子互素，故 $\mu$ 在重标号时满足乘性分解。
+
+在第一分支 $(1 - \Theta(D))$ 中，令 $D = D_0 E$ 与 $\widetilde A = E A$，则 $-\mu(E)\mu(A) = -\mu(\widetilde A)$；取 $M B = F + h$ 为自由侧（短次数 $e$）、$D_0$ 为提升模（次数 $d - g$），便得~\eqref{eq:long-axis} 的形式，其中 $\beta(M) = 1$、$\alpha(B) = \mu(B)\mathbf{1}_{\gcd(B,h)=1}$，短掩码 $K_*(D_0, \widetilde A) = -\sum_{E \mid \widetilde A} 1$ 限于次数为 $g$ 的容许 $E$。在第二分支 $\Theta(D)(1 - \Theta(M))$ 中，对称重标号 $M = M_0 E$ 与 $\widetilde B = E B$ 将 $\beta(D) = \Theta(D)$ 置为自由短变量权，并将次数 $e - g$ 的 $M_0$ 作为提升模。在第三分支 $\Theta(D)\Theta(M)(1 - \Theta(A))$ 中，令 $A = E A_0$ 与 $\widetilde D = D E$，则 $-\mu(E)\mu(A) = -\mu(A_0)$；此时 $\widetilde D A_0 = F$ 为自由侧（短次数 $d + g$）、$M$ 为提升模（次数 $e$），短权 $\beta(\widetilde D) = -\sum_{E \mid \widetilde D} \Theta(\widetilde D / E)$ 对次数为 $g$ 的容许 $E$ 求和，$\alpha(A_0) = \mu(A_0)\mathbf{1}_{\gcd(A_0,h)=1}$，且 $0$ 次提升权为 $K_*(M, B) = \Theta(M)$。在第四分支 $\Theta(D)\Theta(M)\Theta(A)(1 - \Theta(B))$ 中，对称重标号 $B = E B_0$ 与 $\widetilde M = M E$ 将 $\beta(\widetilde M) = -\sum_{E \mid \widetilde M} \Theta(\widetilde M / E)$ 置于 $\widetilde M$、$\alpha(B_0) = \mu(B_0)\mathbf{1}_{\gcd(B_0,h)=1}$ 置于 $B_0$，并保留 $\Theta(D)\Theta(A)$ 作为作用在 $\mu(A)$ 上的耦合短掩码 $K_*(D, A) = \Theta(D)\Theta(A)$。
+
+在全部四个分支中，新的短次数间隙均满足
+\[
+ g - |d - e| \ge y_0 - 6 u^4 = 24 u^4 \ge 6 u^4,
+\]
+较大的短次数至多为 $(\frac{1}{2} - \delta)n + z_* \le (\frac{1}{2} - \frac{\delta}{2})n$，且权界对 $\kappa = 2$ 成立。补回 $\mathcal B_{\mathrm{rep}}$，对每个 $g \in [y_0, z_*]$ 以 $B = 5$ 及余量 $\delta/2$ 应用命题~\ref{prop:long-axis}，即得前四个分支的总和为 $O_{q,\delta}(n \cdot n^{-5}) = O_{q,\delta}(n^{-4})$。
+
+下面估计第五项。利用 $|\mu(A)\mu(B)| J_h(F) \le 1$ 与 $\Theta \ge 0$，舍去 M\"obius 符号及 $A, B$ 上的互素示性函数，同时在外层求和中保留 $\gcd(D, M) = \gcd(DM, h) = 1$，得上界
+\begin{equation}\label{eq:branch5-upper}
+ \sum_{\substack{D \in \M_d,\ M \in \M_e \\ \gcd(D,M) = \gcd(DM,h) = 1}} \Theta(D)\,\Theta(M)\,
+ \E_{F \in \M_n}\bigl[\mathbf{1}_{D \mid F,\ M \mid F+h}\,\Theta(F/D)\,\Theta((F+h)/M)\bigr].
+\end{equation}
+固定容许对 $(D, M)$，将 $\Theta(F/D)$ 按 $E_1$ 展开、$\Theta((F+h)/M)$ 按 $E_2$ 展开，其中 $\operatorname{supp}(E_i) \subseteq \mathcal I$ 且 $\omega(E_i) \le R_0$。因当 $n \ge C_3(q,\delta)$ 时有 $d + e + 2 z_* \le (1 - 2\delta)n + O(n/u^2) < n$，对每对 $(E_1, E_2)$ 均可用中国剩余定理精确计算 $D E_1 \mid F$ 且 $M E_2 \mid (F + h)$ 的概率。
+
+在条件 $D \mid F$ 且 $M \mid (F + h)$（其概率为 $|DM|^{-1}$）下，每个素因子 $P \in \mathcal I$ 落入四种情形之一。若 $P \nmid D M h$，则 $P \mid F/D$ 与 $P \mid (F+h)/M$ 分别要求不相交的同余条件 $F \equiv 0 \pmod P$ 与 $F \equiv -h \pmod P$，故同时命中的概率为 $0$，局部筛因子为 $1 - 2/|P|$。若 $P \mid D$ 且 $P^\nu \parallel D$（$\nu \ge 1$），则 $P \nmid M h$，故不可能有 $P \mid (F+h)/M$（因 $P \mid F$ 且 $P \nmid h$），而 $P \mid F/D$ 要求 $P^{\nu+1} \mid F$，条件概率为 $1/|P|$，局部因子为 $1 - 1/|P|$。若 $P \mid M$，对称论证给出同时命中概率为 $0$ 且局部因子为 $1 - 1/|P|$。最后，若 $P \mid h$，则 $P \nmid D M$ 且 $F + h \equiv F \pmod P$，故 $P \mid F/D$ 与 $P \mid (F+h)/M$ 施加同一同余条件 $F \equiv 0 \pmod P$，同时命中的条件概率为 $1/|P|$，局部因子为
+\[
+ 1 - \frac{1}{|P|} - \frac{1}{|P|} + \frac{1}{|P|} = 1 - \frac{1}{|P|}.
+\]
+
+因此~\eqref{eq:branch5-upper} 的内层均值等于
+\[
+ \frac{1}{|DM|} \sum_{\substack{\operatorname{supp}(E_1), \operatorname{supp}(E_2) \subseteq \mathcal I \\ \omega(E_1), \omega(E_2) \le R_0}}
+ \mu(E_1)\,\mu(E_2)\,\rho_{D,M,h}(E_1, E_2),
+\]
+其中 $\rho_{D,M,h}(E_1, E_2)$ 是由上述四种局部情形确定的乘性函数。特别地，仅当 $\gcd(E_1, M) = \gcd(E_2, D) = 1$ 且 $G = \gcd(E_1, E_2)$ 整除 $h$ 时 $\rho_{D,M,h}(E_1, E_2) \neq 0$，此时
+\[
+ \rho_{D,M,h}(E_1, E_2) = \frac{|G|}{|E_1|\,|E_2|} = \frac{1}{|E_1|\,|\widetilde E_2|}, \qquad \widetilde E_2 = \frac{E_2}{G}.
+\]
+去掉截断 $\omega(E_1), \omega(E_2) \le R_0$ 得到 Euler 乘积
+\[
+ \prod_{P \in \mathcal I}\!\left(1 - \frac{2}{|P|}\right)
+ \prod_{\substack{P \in \mathcal I \\ P \mid D M h}} \frac{1 - 1/|P|}{1 - 2/|P|}
+ \ll_q \left(\frac{y_0}{z_0}\right)^2.
+\]
+这里第二个乘积因 $\omega(D M h) \le 2n$ 而不超过 $\exp(2 n q^{-y_0}) = 1 + o(1)$，第一个乘积由素多项式定理~\cite[定理~2.2]{Rosen2002} 给出
+\[
+ L_{\mathcal I} = \sum_{P \in \mathcal I} \frac{1}{|P|} = \log\!\left(\frac{z_0}{y_0}\right) + O_q(1) \le \log n + O_q(1),
+\]
+从而为 $O_q((y_0 / z_0)^2)$。
+
+为估计 $\max(\omega(E_1), \omega(E_2)) > R_0$ 的截断误差，由对称性只需对 $\omega(E_1) > R_0$、$\omega(E_2) \ge 0$ 无限制的和加倍。对每个满足 $\omega(E_1) = k > R_0$ 的 $E_1$，记 $E_2 = G \widetilde E_2$，其中 $G \mid E_1$ 且 $\gcd(\widetilde E_2, E_1) = 1$。$G$ 至多有 $2^k$ 种取法，而对支集在 $\mathcal I$ 上的无平方因子 $\widetilde E_2$ 求和 $|\widetilde E_2|^{-1}$ 至多为 $\exp(L_{\mathcal I})$。因此截断误差至多为
+\[
+ 2 \exp(L_{\mathcal I}) \sum_{k > R_0} \frac{(2 L_{\mathcal I})^k}{k!}.
+\]
+因 $R_0 = 2 \lceil 12 u \rceil \ge (24 / \log 2)\log n$ 且 $L_{\mathcal I} \le \log n + O_q(1)$，Stirling 不等式 $k! \ge (k/e)^k$ 给出对数指数
+\[
+ 1 + \frac{24}{\log 2}\log\!\left(\frac{2 e \log 2}{24}\right) = -63.1048\ldots < -60,
+\]
+故截断尾项为 $O_q(n^{-60}) \ll (y_0 / z_0)^2$。
+
+将所得界 $O_q(|DM|^{-1}(y_0/z_0)^2)$ 代入~\eqref{eq:branch5-upper}，并利用 $\Theta(D), \Theta(M) \ge 0$ 放宽外层互素条件 $\gcd(D,M) = \gcd(DM,h) = 1$，便将上界分解为
+\[
+ O_q\!\left(\frac{y_0^2}{z_0^2}\right)
+ \Bigl(q^{-d}\sum_{D \in \M_d} \Theta(D)\Bigr)
+ \Bigl(q^{-e}\sum_{M \in \M_e} \Theta(M)\Bigr).
+\]
+因 $z_* < 0.1 n \le \min(d, e)$，在两个一维筛展开上分别应用中国剩余定理，各因子均为 $O_q(y_0 / z_0)$（附带同样的 $O_q(n^{-60})$ 截断尾项）。将各因子相乘即得
+\[
+ O_q\!\left(\frac{y_0^4}{z_0^4}\right) \ll_{q,\delta} \frac{u^{28}}{n^4},
+\]
+与前四分支的 $O_{q,\delta}(n^{-4})$ 合并即证得~\eqref{eq:thin-seam}。
+\end{proof}
+
+
+\section{定理~\ref{thm:char2-box} 与定理~\ref{thm:main} 的证明}\label{sec:proof-main}
+
+下面汇合命题~\ref{prop:long-axis}、命题~\ref{prop:low-diagonal} 与命题~\ref{prop:thin-seam}，证明定理~\ref{thm:char2-box} 并推出定理~\ref{thm:main}。
+
+\begin{proof}[定理~\ref{thm:char2-box} 的证明]
+固定偶素数幂 $q = 2^a \ge 2$ 与 $\delta \in (0, 5 \cdot 10^{-5})$。选取不依赖于 $h$ 的充分大阈值 $C(q,\delta) \ge \max(C_1(q,\delta), C_1(q,\delta/2), C_2(q), C_3(q,\delta))$，使对所有 $n \ge C(q,\delta)$ 均有
+\[
+ 6 u^4 \le 0.01 n, \qquad z_* = 2 \lceil 12 u \rceil \left\lfloor \frac{n}{u^3} \right\rfloor \le \frac{\delta^2 n}{16 \cdot 10^5}, \qquad (1 - 2\delta)n + 2 z_* < n.
+\]
+任取 $n \ge C(q,\delta)$ 与 $h \in \mathcal J_n(q)$。
+
+从~\eqref{eq:compact-box-triangle} 出发，用三个交叠区域覆盖整点对 $(d,e) \in [0, (\frac{1}{2}-\delta)n]^2$。首先，对满足 $|d - e| > 6 u^4$ 的非对角整点对，由 $F$ 与 $F + h$ 的对称性不妨设 $e < d - 6 u^4$；以 $\ell = e$、$\beta \equiv 1$、$\alpha(A) = \mu(A)\mathbf{1}_{\gcd(A,h)=1}$、$K_* \equiv 1$ 及 $B = 5$ 应用命题~\ref{prop:long-axis}，每个此类格点均不超过 $O_{q,\delta}(n^{-5})$，对至多 $n^2$ 对求和得 $O_{q,\delta}(n^{-3})$。其次，对满足 $0 \le d, e \le 0.11 n$ 的低对角整点对，以 $B = 5$ 应用命题~\ref{prop:low-diagonal} 得每格点 $O_q(n^{-5})$，对至多 $n^2$ 对求和得 $O_q(n^{-3})$。再次，对满足 $0.1 n \le d, e \le (\frac{1}{2} - \delta)n$ 且 $|d - e| \le 6 u^4$ 的细缝整点对，命题~\ref{prop:thin-seam} 给出每格点 $O_{q,\delta}(u^{28}/n^4)$，因这类整点对共有 $O(n u^4)$ 个，总贡献为 $O_{q,\delta}(u^{32}/n^3)$。
+
+因 $6 u^4 \le 0.01 n$，凡满足 $|d - e| \le 6 u^4$ 且 $\min(d,e) < 0.1 n$ 的整点对必满足 $\max(d,e) < 0.11 n$，故上述三个区域完全覆盖 $[0, (\frac{1}{2} - \delta)n]^2$。将三部分相加得
+\[
+ \sup_{h \in \mathcal J_n(q)} \bigl|K_h(w_{\mathrm{lo}}^{\mathrm{sm}})\bigr|
+ \ll_{q,\delta} \frac{u^{32}}{n^3} = o_{q,\delta}(n^{-2}).
+\]
+由一致下界 $\inf_{h \in \mathcal J_n(q)} \mathfrak S_q(h) \gg_q 1$，立得
+\[
+ \lim_{n \to \infty} \sup_{h \in \mathcal J_n(q)} \frac{n^2\,\bigl|K_h(w_{\mathrm{lo}}^{\mathrm{sm}})\bigr|}{\mathfrak S_q(h)} = 0,
+\]
+定理~\ref{thm:char2-box} 证毕。
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:main} 的证明]
+固定偶素数幂 $q = 2^a \ge 2$，任取 $\varepsilon > 0$。由定理~\ref{thm:smooth-collar}，存在常数 $C_0(q) > 0$，使得对每个固定的 $\delta \in (0, 5 \cdot 10^{-5})$，有
+\begin{align*}
+ \limsup_{n \to \infty} \sup_{h \in \mathcal J_n(q)}
+ \left|\frac{n^2\,\#\{P \in \mathcal P_n : P + h \in \mathcal P_n\}}{q^n\,\mathfrak S_q(h)} - 1\right|
+ &\le C_0(q)\,\Bigl(\delta^{\frac{3}{2}-\sqrt{2}}\log(1/\delta) + e^{-0.03/\delta}\Bigr) \\
+ &\quad + \limsup_{n \to \infty} \sup_{h \in \mathcal J_n(q)}
+ \frac{n^2\,\bigl|K_h(w_{\mathrm{lo}}^{\mathrm{sm}})\bigr|}{\mathfrak S_q(h)}.
+\end{align*}
+由定理~\ref{thm:char2-box}，右端第二个上极限对每个固定的 $\delta \in (0, 5 \cdot 10^{-5})$ 均为 $0$。因 $\frac{3}{2} - \sqrt{2} > 0$，可取足够小的 $\delta$ 使 $C_0(q)(\delta^{\frac{3}{2}-\sqrt{2}}\log(1/\delta) + e^{-0.03/\delta}) < \varepsilon$，从而左端上极限不超过 $\varepsilon$。令 $\varepsilon \downarrow 0$ 即得关于 $h \in \mathcal J_n(q)$ 一致的渐近公式。特别地，取 $\varepsilon = 1/2$ 即得不依赖于 $h$ 的阈值 $n_*(q)$，使对任意 $n \ge n_*(q)$ 及任意 $h \in \mathcal J_n(q)$ 均存在首一不可约多项式 $P, \widetilde P \in \mathcal P_n$ 满足 $P + \widetilde P = h$（特征 $2$ 下取 $\widetilde P = P + h$）。
+\end{proof}
+
+对每个固定的 $\delta \in (0, 5 \cdot 10^{-5})$，定理~\ref{thm:char2-box} 中的次数阈值 $C(q,\delta)$ 不依赖于 $h$ 且原则上有效；同理，虽然第~\ref{sec:prelim}--\ref{sec:stratified-l2}~节中的每个常数原则上均可有效计算，本文未对 $\delta = \delta(n) \downarrow 0$ 作优化，也未追踪 $n_*(q)$ 对 $q$ 的显式依赖。
+
+\begin{remark}[紧性与特征 $2$ 壁垒]\label{rem:char-barrier}
+定理~\ref{thm:smooth-collar} 对任意固定素数幂 $q \ge 2$（不论奇偶）成立，将一致孪生素数与 Goldbach 渐近公式归约至紧箱 $[0, (\frac{1}{2}-\delta)n]^2$。对偶特征的限制仅出现在定理~\ref{thm:char2-box} 中：在特征 $p$ 下，Frobenius 核纤维 $X_0 \mapsto X_0 + \pi x^p$ 的维数约为 $n_0 / p$。当 $p = 2$ 时，该纤维维数约为 $n_0 / 2$，恰与紧箱的半次边界 $(\frac{1}{2}-\delta)n$ 匹配，并在整个紧箱内保持正的线性余量 $m \ge \frac{5}{6}\delta n - O(1)$。在奇特征 $p \ge 3$ 下，相应的 Frobenius 核维数跌至 $n_0 / p \le n_0 / 3$，在到达紧箱边缘之前即提前退化，在 $1/2$ 下方留下空缺。因此，对固定奇素数幂 $q$，目前仅当 $q$ 充分大时可借由 \'etale 上同调与单值群得到一致两点素数相关估计~\cite{SawinShusterman2022, Sawin2024}，而本文的特征 $2$ 紧箱闭合方法一路直达 $q = 2$。
+\end{remark}
+
+% -----------------------------------------------------------------------------
+\section{特征 $2$ 下的一致强二元 Goldbach 渐近公式}
+\label{sec:strong-goldbach}
+
+本节将第~\ref{sec:prelim}--\ref{sec:proof-main}~节的方法推广至不等次二元 Goldbach 问题 $P + Q = H$（$(P, Q) \in \mathcal P_n \times \mathcal P_{n-1}$），从而证明定理~\ref{thm:strong-gb}。第~\ref{subsec:gb-collar}~小节对任意固定素数幂 $q \ge 2$（不论奇偶）建立不等次光滑领圈归约；第~\ref{subsec:gb-long-axis}--\ref{subsec:gb-proof-main}~小节随后限定于偶素数幂 $q = 2^a \ge 2$，通过双向长轴相消、适用于异奇偶低对角区域的偶次局部分解以及四路 Brun 细缝论证完成紧带号箱的估计。本节通篇以 $H \in \mathcal H_n(q)$ 表示 Goldbach 目标多项式（而非第~\ref{sec:prelim}~节中的 $\operatorname{rad}(h)$ 或第~\ref{sec:char2-long-axis}~节中的满平方截断参数），需要处均显式记作 $\operatorname{rad}(H)$ 与 $H_{\mathrm{la}}$。
+
+\subsection{深度 $1$ 短区间光滑领圈归约}
+\label{subsec:gb-collar}
+
+设 $q = p^a \ge 2$ 为任意固定素数幂（不论奇偶），$n \ge 3$。定义 $n$ 次局部容许首一目标之集
+\[
+\mathcal H_n(q) \;:=\;
+\begin{cases}
+\bigl\{H \in \M_n : T(T + 1) \mid H\bigr\}, & q = 2, \\
+\M_n, & q \ge 3,
+\end{cases}
+\]
+并对 $H \in \mathcal H_n(q)$ 记
+\[
+G_n(q; H) \;:=\; \#\bigl\{(P, Q) \in \mathcal P_n \times \mathcal P_{n-1} : P + Q = H\bigr\}.
+\]
+对任意首一不可约多项式 $R \in \mathcal P$ 及任意 $H \in \M_n$，剩余类 $a \in (\Fq[T]/(R))^\times$ 只要满足 $a \not\equiv H \pmod R$，便给出模 $R$ 可逆元 $H - a$，于是 $R \mid H$ 时留有 $|R| - 1$ 对，$R \nmid H$ 时留有 $|R| - 2$ 对。由此可见，局部障碍仅在 $|R| = 2$ 且 $R \nmid H$ 时出现，即局限于 $q = 2$ 与 $R \in \{T, T + 1\}$；当 $q \ge 3$ 时，全部 $n$ 次首一多项式均局部容许。此外，若 $(P, Q) \in \mathcal P_n \times \mathcal P_{n-1}$ 满足 $P + Q = H$，则 $Q \mid H$ 将推出 $Q \mid (H - Q) = P$，因 $\deg Q = n - 1 < n$ 而与 $P$ 不可约矛盾。因此互素示性函数 $J_H(Q) := \mathbf{1}_{\gcd(Q, H) = 1}$ 在满足 $P + Q = H$ 的每对不可约多项式 $(P, Q) \in \mathcal P_n \times \mathcal P_{n-1}$ 上自动取值为 $1$。
+
+对任意次数 $d \ge 1$ 的首一多项式 $X \in \Fq[T]^+$，定义其多项式迹 $\operatorname{tr}(X) := [T^{d-1}] X \in \Fq$（并约定 $\operatorname{tr}(1) := 0$），同时保留 $\operatorname{Tr}_{\Fq/\mathbb F_p}$ 表示域迹。记 $F := Q \in \M_{n-1}$ 与 $G := H - F$（特征 $2$ 下即 $F + H$），则 $[T^n](H - F) = 1$ 且 $[T^{n-1}](H - F) = c_H := \operatorname{tr}(H) - 1 \in \Fq$，其余 $n - 1$ 个系数在 $\Fq^{n-1}$ 上自由取值。于是 $F \mapsto H - F$ 是从 $\M_{n-1}$ 到深度 $1$ 短区间
+\[
+\mathcal I_1^-(H) \;:=\; \bigl\{G \in \M_n : \operatorname{tr}(G) = c_H\bigr\}, \qquad \bigl|\mathcal I_1^-(H)\bigr| \;=\; q^{n-1}
+\]
+上的双射。因为对所有 $A \in \M_d$ 与 $B \in \M_e$ 均有 $[T^{d+e-1}](AB) = \operatorname{tr}(A) + \operatorname{tr}(B)$，多项式迹在 $\Fq[T]^+$ 上具有可加性。从而对每个加性特征 $\psi_0 \in \widehat{\Fq}$，函数 $\psi_\infty(X) := \psi_0(\operatorname{tr}(X))$ 是 $\Fq[T]^+$ 上导子为 $(1, 1)$ 的完全乘性 Hayes 特征。每当 $\psi_0$ 非平凡时，对所有 $m \ge 1$ 有
+\[
+\sum_{X \in \M_m} \psi_\infty(X) \;=\; q^{m-1} \sum_{a \in \Fq} \psi_0(a) \;=\; 0,
+\]
+故其 $L$-函数恒等于 $L(u, \psi_\infty) \equiv 1$。取对数导数 $u L'(u, \psi_\infty)/L(u, \psi_\infty) \equiv 0$，即知对所有 $n \ge 1$ 及任意非平凡 $\psi_0 \in \widehat{\Fq}$ 均有 $\sum_{G \in \M_n} \psi_\infty(G)\,\Lambda(G) = 0$。结合 $\widehat{\Fq}$ 上的特征正交性与恒等式 $\sum_{G \in \M_n} \Lambda(G) = q^n$~\cite[命题~2.1]{Rosen2002}，对每个 $n \ge 1$ 及 $H \in \M_n$ 得
+\begin{equation}
+\label{eq:gb-mangoldt-interval}
+\sum_{G \in \mathcal I_1^-(H)} \Lambda(G)
+\;=\; \frac{1}{q} \sum_{\psi_0 \in \widehat{\Fq}} \overline{\psi_0(c_H)} \sum_{G \in \M_n} \psi_\infty(G)\,\Lambda(G)
+\;=\; q^{n-1}.
+\end{equation}
+由此知 $\mathcal I_1^-(H)$ 上的 von Mangoldt 密度恰为 $1$，无穷远位无额外局部因子，故 $G_n(q; H)$ 的奇异级数与~\eqref{eq:sing-series-def} 中的 $\mathfrak S_q(H) := \prod_{P \in \mathcal P} \sigma_H(P)$ 完全相同。又因命题~\ref{prop:uniform-euler} 的证明仅用到界 $\#\{P \mid H : \deg P > D_0\} \le \deg H = n$，该命题对 $n$ 次目标 $H \in \mathcal H_n(q)$ 原样成立。
+
+为明确区分两个次数尺度，对每个整数 $k \ge 1$ 与 $X \in \M_k$ 记 $L_k(X) := \Lambda(X)/k$，并对任意权函数 $v : [0, 1] \to \mathbb R$ 记
+\[
+M_v^k(X) \;:=\; \sum_{D \mid X} v\!\left(\frac{\deg D}{k}\right)\mu(D), \qquad
+\Gamma_v^k(X) \;:=\; \sum_{E \mid X} v\!\left(\frac{\deg E}{k}\right)\mu(X/E),
+\]
+同时记前向差分为 $\Delta_k v(i) := v(i/k) - v((i+1)/k)$。沿用~\eqref{eq:smooth-weights} 中的 Gevrey-$G^2$ 光滑权 $w_{\mathrm{lo}}^{\mathrm{sm}}$、$h_\delta$ 以及~\eqref{eq:fixed-splice} 中的固定拼接权 $g$，以 $M_{\mathrm{lo}}^{\mathrm{sm}, k}$、$\Gamma_{\mathrm{lo}}^{\mathrm{sm}, k}$、$H_\delta^{\mathrm{sm}, k}$、$M_g^k$ 与 $\Gamma_g^k$ 表示相应的尺度 $k$ 除数和，并定义不等次紧带号箱
+\[
+K_H^{\mathrm{GB}}(w_{\mathrm{lo}}^{\mathrm{sm}}) \;:=\; \E_{F \in \M_{n-1}}\!\Bigl[J_H(F)\,\Gamma_{\mathrm{lo}}^{\mathrm{sm}, n-1}(F)\,\Gamma_{\mathrm{lo}}^{\mathrm{sm}, n}(H - F)\Bigr].
+\]
+
+\begin{proposition}[不等次光滑领圈归约]
+\label{prop:gb-collar}
+设 $q \ge 2$ 为任意固定素数幂（不论奇偶）。存在仅依赖于 $q$ 的常数 $C_0^{\mathrm{GB}}(q) > 0$，使得对每个固定的 $\delta \in (0, 5 \cdot 10^{-5})$，有
+\begin{align}
+\label{eq:gb-collar-reduction}
+\limsup_{n \to \infty}\; \sup_{H \in \mathcal H_n(q)}
+\left|\frac{n(n - 1)\,G_n(q; H)}{q^{n-1}\,\mathfrak S_q(H)} - 1\right|
+\;\le\;& C_0^{\mathrm{GB}}(q)\,\Bigl(\delta^{\frac{3}{2}-\sqrt{2}}\log(1/\delta) + e^{-0.03/\delta}\Bigr) \nonumber \\
+&+ \limsup_{n \to \infty}\; \sup_{H \in \mathcal H_n(q)}
+\frac{n(n - 1)\,\bigl|K_H^{\mathrm{GB}}(w_{\mathrm{lo}}^{\mathrm{sm}})\bigr|}{\mathfrak S_q(H)}.
+\end{align}
+\end{proposition}
+
+\begin{proof}
+下面逐项检验将 $(F, F+h) \in \M_n^2$ 替换为 $(F, H-F) \in \M_{n-1} \times \mathcal I_1^-(H)$ 后，第~\ref{sec:prelim}--\ref{sec:stratified-l2}~节所需作出的相应调整。
+
+首先，由 $G_n(q; H)$ 过渡到 von Mangoldt 相关和。因 $J_H(Q) = 1$ 对满足 $P + Q = H$ 的每对 $(P, Q) \in \mathcal P_n \times \mathcal P_{n-1}$ 均成立，而 $\M_{n-1}$ 中真素数幂个数为 $O_q(q^{(n-1)/2})$，$\mathcal I_1^-(H) \subset \M_n$ 中真素数幂至多有 $O_q(q^{n/2})$ 个，除以 $|\M_{n-1}| = q^{n-1}$ 即得
+\begin{equation}
+\label{eq:gb-prime-power}
+\E_{F \in \M_{n-1}}\!\bigl[J_H(F)\, L_{n-1}(F)\, L_n(H - F)\bigr]
+\;=\; \frac{G_n(q; H)}{q^{n-1}} + O_q\!\left(q^{-n/2}\right).
+\end{equation}
+
+其次，在 $\M_{n-1}$ 上以 $t_0 := \lfloor 0.0004 n \rfloor$ 建立命题~\ref{prop:crt-corner} 的对应估计：对所有充分大的 $n$、每个 $H \in \mathcal H_n(q)$ 及任意满足 $i + j + t_0 \le n - 1$ 或 $|i - n/2|, |j - n/2| \le 0.001 n$ 的非负整数对 $(i, j) \in \mathbb Z_{\ge 0}^2$，有
+\begin{equation}
+\label{eq:gb-crt-corner}
+\E_{F \in \M_{n-1}}\!\bigl[J_H(F)\, M_i(F)\, M_j(H - F)\bigr]
+\;=\; [z^i v^j]\bigl((1 - z)(1 - v) A_H(z, v)\bigr) + O_q\!\left(q^{-0.00035 n}\right).
+\end{equation}
+为证~\eqref{eq:gb-crt-corner}，展开 $J_H(F) = \sum_{C \mid \operatorname{rad}(H)} \mu(C)\,\mathbf{1}_{C \mid F}$。与孪生素数情形中 $\deg h < n$ 不同，此处除子 $C \mid \operatorname{rad}(H)$ 可能取到 $\deg C = n > n - 1$；此时 $C$ 在 $\M_{n-1}$ 中无倍式，故 $\Pr_{F \in \M_{n-1}}[C \mid F] = 0 \le |C|^{-1}$，而当 $\deg C \le n - 1$ 时仍有 $\Pr_{F \in \M_{n-1}}[C \mid F] = |C|^{-1}$。因此截断在 $\deg C \le t_0$ 所舍去的尾项模长仍不超过 $q^{o_q(n)}\tau(\operatorname{rad}(H)) q^{-t_0} \ll_q q^{-0.00035 n}$。固定次数 $t \le t_0$ 的 $C \mid \operatorname{rad}(H)$ 以及满足 $\gcd(DE, H) = \gcd(D, E) = 1$ 的无平方因子多项式 $D \in \M_i$、$E \in \M_j$，令 $F = D C V$（$V \in \M_s$，$s := n - 1 - i - t$），则 $E \mid (H - F)$ 化为 $V \equiv (H/C) D^{-1} \pmod E$。当 $i + j + t \le n - 1$ 时 $s \ge j$，精确中国剩余定理计数给出 $q^{s-j}$ 个解，除以 $q^{n-1}$ 得 $|C|^{-1} q^{-i-j}$，恰好还原截断后的理想系数。在角区 $|i - n/2|, |j - n/2| \le 0.001 n$ 且 $i + j + t > n - 1$ 内，频率次数变为 $b := i + j + t - (n - 1) = j - s \in [1, \frac{3}{1250}n + 1]$，较命题~\ref{prop:crt-corner} 至多偏移 $O(1)$。具体而言，模 $E$ 加性特征正交性给出
+\[
+\#\bigl\{V \in \M_s : V \equiv (H/C) D^{-1} \pmod E\bigr\}
+\;=\; q^{-b} \sum_{\eta \in V_b} e_E(\eta T^s)\, e_E\!\left(-\frac{\eta(H/C)}{D}\right).
+\]
+同命题~\ref{prop:crt-corner} 一样应用 $2$ 阶 Heath-Brown 恒等式~\cite[第~13.4~节]{IwaniecKowalski2004} 与 Weil Kloosterman 界~\cite{Weil1948, Deligne1977}（参见~\cite[第~5~章]{LidlNiederreiter1997}），在 Type~I 范围 $v \ge \frac{3}{4}i$ 中净指数至多为 $-\frac{2403}{20000}n + \frac{3}{2} < -0.12 n$，在均衡范围 $u, v \in [\frac{1}{4}i, \frac{3}{4}i]$ 中（当 $n \ge 9$ 时）有 $\deg R - v \ge \frac{2417}{20000}n - 1 > 0$ 且净指数至多为 $-\frac{2263}{80000}n + 1 < -0.028 n$。两项非零频率误差均被 $O_q(q^{-0.00035 n})$ 吸收，这就证明了~\eqref{eq:gb-crt-corner}。
+
+第三，在 $k = n - 1$ 与 $k = n$ 处利用反射恒等式 $L_k = M_{\mathrm{lo}}^{\mathrm{sm}, k} - \Gamma_{\mathrm{lo}}^{\mathrm{sm}, k} + H_\delta^{\mathrm{sm}, k}$（引理~\ref{lem:gevrey-collar}）计算各外层通道。对于通道 $1$，对 $\Delta_{n-1} w_{\mathrm{lo}}^{\mathrm{sm}}(i)\,\Delta_n w_{\mathrm{lo}}^{\mathrm{sm}}(j)$ 作二维分部求和，结合~\eqref{eq:gb-crt-corner} 与命题~\ref{prop:uniform-euler}，得
+\[
+\E_{F \in \M_{n-1}}\!\bigl[J_H(F)\, M_{\mathrm{lo}}^{\mathrm{sm}, n-1}(F)\, M_{\mathrm{lo}}^{\mathrm{sm}, n}(H - F)\bigr]
+\;=\; \frac{\mathfrak S_q(H)}{n(n - 1)} + O_q\!\left(n^2 q^{-0.00035 n}\right).
+\]
+通道 $2$ 现分为两个不对称均值。先看第一个：设 $D \in \M_d$ 满足 $\gcd(D, H) = 1$ 且 $0 \le d < (\frac{1}{2} - \delta)(n - 1)$。代换 $G = H - F \in \mathcal I_1^-(H)$ 将 $D \mid F$ 映为 $G \equiv H \pmod D$，并将 $J_H(F)$ 映为 $J_H(G)$。去掉 $J_H(G)$ 对 $\sum \Lambda(G)$ 的改变量至多为 $\sum_{P \mid H} \deg P \le n$，除以 $n q^{n-1}$ 后为 $O_q(q^{-n})$。在深度 $1$ Hayes 射线类群 $\mathcal G_{D, 1} = (\Fq[T]/D)^\times \times \Fq$ 上展开 $\mathbf{1}_{G \in \mathcal I_1^-(H)}\,\mathbf{1}_{G \equiv H \pmod D}$，得
+\[
+\sum_{\substack{G \in \mathcal I_1^-(H) \\ G \equiv H \pmod D}} \Lambda(G)
+\;=\; \frac{1}{q\,\phi(D)} \sum_{\psi_0 \in \widehat{\Fq}} \sum_{\chi \bmod D}
+\overline{\psi_0(c_H)}\,\overline{\chi(H)} \sum_{G \in \M_n} (\chi \psi_\infty)(G)\,\Lambda(G).
+\]
+主特征对 $(\chi_0, 1)$ 贡献 $(q^n - O(d))/(q \phi(D) \cdot n q^{n-1}) = \frac{1}{n\phi(D)} + O_q(q^{-n})$。对 $(\chi_0, \psi_0)$（$\psi_0 \neq 1$），因 $L(u, \psi_\infty) \equiv 1$ 有 $L(u, \chi_0 \psi_\infty) = \prod_{P \mid D}(1 - \psi_\infty(P) u^{\deg P})$，内层和模长至多为 $\sum_{P \mid D} \deg P \le d$。对每个非主 Dirichlet 特征 $\chi \neq \chi_0 \bmod D$（由模 $D_1 \mid D$、$1 \le \deg D_1 \le d$ 的原特征 $\chi^*$ 诱导）及任意 $\psi_0 \in \widehat{\Fq}$，Hayes 特征的 Weil--Rhin 界~\cite{Weil1948Curves, Hayes1965, Rhin1972} 给出内层和至多为 $d q^{n/2} + 1$：事实上，$\psi_0 = 1$ 时即引理~\ref{lem:weil-ap}；$\psi_0 \neq 1$ 时整体 Artin 导子为 $D_1 \cdot \infty^2$（次数 $\deg D_1 + 2$），故 $L(u, \chi^* \psi_\infty)$ 是 $\deg D_1$ 次多项式，全部逆根均满足 $|\alpha| = q^{1/2}$（无穷远位无平凡根）。于是每对非主特征 $(\chi, \psi_0) \neq (\chi_0, 1)$ 对所有 $m \ge 1$ 均满足
+\begin{equation}
+\label{eq:gb-hayes-depth1}
+\left|\sum_{G \in \M_m} \chi(G)\,\psi_\infty(G)\,\Lambda(G)\right| \;\le\; (\deg D)\, q^{m/2} + 1.
+\end{equation}
+除以 $n q^{n-1}$ 得
+\[
+\E_{F \in \M_{n-1}}\!\bigl[J_H(F)\,\mathbf{1}_{D \mid F}\, L_n(H - F)\bigr]
+\;=\; \frac{1}{n\,\phi(D)} + O_q\!\left(\frac{d + 1}{n}\, q^{-n/2} + q^{-n}\right).
+\]
+乘以 $w_{\mathrm{lo}}^{\mathrm{sm}}(d/(n-1))\mu(D)$ 并对 $d < (\frac{1}{2}-\delta)(n-1)$ 求和，由分部求和与命题~\ref{prop:uniform-euler} 即得 $\frac{\mathfrak S_q(H)}{n(n-1)} + O_q(q^{-\delta n})$。对于对称的通道 $2$ 均值
+\[
+\E_{F \in \M_{n-1}}\!\bigl[J_H(F)\, L_{n-1}(F)\, M_{\mathrm{lo}}^{\mathrm{sm}, n}(H - F)\bigr],
+\]
+整除条件 $E \mid (H - F)$ 在 $\M_{n-1}$ 上等价于 $F \equiv H \pmod E$。仿照引理~\ref{lem:weil-ap} 在 $\M_{n-1}$ 上的 Dirichlet 特征论证（此时 $\deg H = n$ 对 $\gcd(E, H) = 1$ 仍给出模 $E$ 可逆元 $H \bmod E$，且去掉 $J_H$ 至多改变 von Mangoldt 和 $\sum_{P \mid H} \deg P \le n$），对每个 $e < (\frac{1}{2}-\delta)n$ 得出 $\frac{1}{(n-1)\phi(E)} + O_q(\frac{e+1}{n} q^{-(n-1)/2} + q^{-n})$，对 $e < (\frac{1}{2}-\delta)n$ 求和同样给出 $\frac{\mathfrak S_q(H)}{n(n-1)} + O_q(q^{-\delta n})$。
+
+接着仿照命题~\ref{prop:outer-shell} 拼接各领圈交叉项。取 $n \ge 5001$，则 $0.5001 n + 0.4993 n + t_0 \le 0.9998 n < n - 1$，故 $H_\delta^{\mathrm{sm}, n-1}(F)\, M_g^n(H - F)$ 与 $M_g^{n-1}(F)\, H_\delta^{\mathrm{sm}, n}(H - F)$ 均落在~\eqref{eq:gb-crt-corner} 的精确中国剩余定理范围 $i + j + t_0 \le n - 1$ 内。同时 $n \ge 5001$ 保证 $0.4991(n - 1) \ge 0.499 n$，于是 $H_\delta^{\mathrm{sm}, n-1} H_\delta^{\mathrm{sm}, n}$、$H_\delta^{\mathrm{sm}, n-1} M_{w-g}^n$、$H_\delta^{\mathrm{sm}, n-1} \Gamma_{w-g}^n$、$M_{w-g}^{n-1} H_\delta^{\mathrm{sm}, n}$ 及 $\Gamma_{w-g}^{n-1} H_\delta^{\mathrm{sm}, n}$ 的除子次数全落在角区 $[0.499 n, 0.501 n]^2$ 内。因此~\eqref{eq:gb-crt-corner} 将外层归约为
+\begin{align*}
+\E_{F \in \M_{n-1}}\!\bigl[J_H(F)\, L_{n-1}(F)\, L_n(H - F)\bigr]
+\;=\;& \frac{\mathfrak S_q(H)}{n(n - 1)} + K_H^{\mathrm{GB}}(w_{\mathrm{lo}}^{\mathrm{sm}}) \\
+&- \E_{F \in \M_{n-1}}\!\bigl[J_H(F)\, H_\delta^{\mathrm{sm}, n-1}(F)\,\Gamma_g^n(H - F)\bigr] \\
+&- \E_{G \in \mathcal I_1^-(H)}\!\bigl[J_H(G)\, H_\delta^{\mathrm{sm}, n}(G)\,\Gamma_g^{n-1}(H - G)\bigr] \\
+&+ O_{q, g, \psi}\!\left(q^{-\delta n}\right).
+\end{align*}
+
+最后估计两项不对称领圈绝对矩：
+\begin{align*}
+\mathcal C_A(n, H; \delta) &\;:=\; \E_{F \in \M_{n-1}}\!\Bigl[J_H(F)\,\bigl|H_\delta^{\mathrm{sm}, n-1}(F)\bigr|\,\bigl|\Gamma_g^n(H - F)\bigr|\Bigr], \\
+\mathcal C_B(n, H; \delta) &\;:=\; \E_{G \in \mathcal I_1^-(H)}\!\Bigl[J_H(G)\,\bigl|H_\delta^{\mathrm{sm}, n}(G)\bigr|\,\bigl|\Gamma_g^{n-1}(H - G)\bigr|\Bigr].
+\end{align*}
+由于 $\mathcal I_1^-(H) \subset \M_n$ 的密度为 $q^{-1}$，由非负性有 $\E_{G \in \mathcal I_1^-(H)}[\tau(G)^4] \le q\,\E_{G \in \M_n}[\tau(G)^4] \ll_q n^{15}$，且例外集 $\mathcal E_{\mathrm{exc}} \cap \mathcal I_1^-(H)$ 的密度至多是其在 $\M_n$ 中密度的 $q$ 倍，故两处例外集均贡献 $O_{q,\delta}(q^{-0.2 \delta n})$。
+
+对于 $\mathcal C_A$，变量 $F$ 遍历整个 $\M_{n-1}$。在情形 $2$（$\deg U_{\mathrm{sm}} > 0.40(n - 1)$）中，四重装箱与 Bonferroni 展开的两两互素模总次数至多为 $0.01(n - 1) + 0.01 n + 0.012 n + 0.012 n < 0.044 n < n - 1$，由 $\M_{n-1}$ 上的精确中国剩余定理仿照命题~\ref{prop:collar-case2} 得 $\mathcal C_{A, 2} \ll_{q,g,\psi} \frac{\mathfrak S_q(H)}{n(n-1)} e^{-0.03/\delta}$。在情形 $1$（$\deg U_{\mathrm{sm}} \le 0.40(n - 1)$）中，同命题~\ref{prop:case1-decouple} 作模 $M$（$\deg M \le 0.022 n$）Dirichlet 特征解耦，产生非主特征误差 $O_{q,g,\delta}(q^{-0.27 n})$ 与来自 $z_Y = \lfloor \frac{n}{1000(1+|t|)} \rfloor$ 的主特征筛因子 $\frac{1+|t|}{n}\mathfrak S_q(H)$，而尺度 $n - 1$ 上的分层 $L^2$ 估计（引理~\ref{lem:linear-factor}--\ref{lem:smooth-euler} 与定理~\ref{thm:smooth-collar-l2}）提供 $\frac{1}{n-1}\delta^{\frac{3}{2}-\sqrt{2}}\log(1/\delta)$。
+
+对于 $\mathcal C_B$，变量 $G = T^n + c_H T^{n-1} + W$（$W \in V_{n-1}$）遍历 $\mathcal I_1^-(H)$。对每个次数不超过 $n - 1$ 的首一模 $M$，模 $M$ 约化在 $V_{n-1}$ 上满射，故 $\Pr_{G \in \mathcal I_1^-(H)}[G \equiv R \pmod M] = |M|^{-1}$ 精确成立。在情形 $2$（$\deg U_{\mathrm{sm}} > 0.40 n$）中，四重 Bonferroni 模的总次数小于 $0.044 n \le n - 1$，精确中国剩余定理在 $\mathcal I_1^-(H)$ 上同样给出 $\mathcal C_{B, 2} \ll_{q,g,\psi} \frac{\mathfrak S_q(H)}{n(n-1)} e^{-0.03/\delta}$。在情形 $1$（$\deg U_{\mathrm{sm}} \le 0.40 n$，$N := n - \deg U_{\mathrm{sm}} \ge 0.60 n$）中，$r = 1$ 项如命题~\ref{prop:case1-decouple} 所示为零。对 $r \ge 2$ 及每个满足 $\gcd(M, U_{\mathrm{sm}} H) = 1$ 且 $\deg M \le 0.022 n$ 的筛模 $M = DE$，利用 $\mathcal G_{M, 1}$ 上的正交性同时展开 $\mathbf{1}_{G \in \mathcal I_1^-(H)} = q^{-1}\sum_{\psi_0 \in \widehat{\Fq}} \overline{\psi_0(c_H)}\,\psi_\infty(G)$ 与 $\mathbf{1}_{M \mid (H - G)}$，得
+\begin{align*}
+&\sum_{P_1 \in \mathcal P_{d_1}^{(H)}} \cdots \sum_{P_r \in \mathcal P_{d_r}^{(H)}}
+\mathbf{1}_{U_{\mathrm{sm}} P_1 \cdots P_r \in \mathcal I_1^-(H)}\,
+\mathbf{1}_{M \mid (H - U_{\mathrm{sm}} P_1 \cdots P_r)} \\
+&\qquad =\; \frac{1}{q\,\phi(M)} \sum_{\psi_0 \in \widehat{\Fq}} \sum_{\chi \bmod M}
+\overline{\psi_0(c_H)}\,\overline{\chi(H)}\,(\chi\psi_\infty)(U_{\mathrm{sm}})
+\prod_{i=1}^{r} \left(\sum_{P_i \in \mathcal P_{d_i}^{(H)}} (\chi\psi_\infty)(P_i)\right).
+\end{align*}
+对每对非主特征 $(\chi, \psi_0) \neq (\chi_0, 1)$，从~\eqref{eq:gb-hayes-depth1} 中减去真素数幂（至多 $2 q^{d_i/2}$）与整除 $M H$ 的素因子，当 $n$ 充分大时得
+\[
+\left|\sum_{P_i \in \mathcal P_{d_i}^{(H)}} (\chi\psi_\infty)(P_i)\right|
+\;\le\; \frac{\deg M + 2}{d_i}\, q^{d_i/2} + \frac{1 + \deg M + n}{d_i}
+\;\le\; \frac{2}{\delta}\, q^{d_i/2}.
+\]
+对 $i = 1, \dots, r$ 连乘，再对 $\deg M \le 0.022 n$、$\deg U_{\mathrm{sm}} = n - N \le 0.40 n$ 以及至多 $n^{1/\delta}$ 组 $\mathbf d$ 求和并除以 $|\mathcal I_1^-(H)| = q^{n-1}$，非主特征总贡献至多为 $O_{q,g,\delta}(q^{(0.022 - 0.30 + o_q(1))n}) = O_{q,g,\delta}(q^{-0.27 n})$。对于唯一的主特征对 $(\chi_0, 1)$，将前置因子 $(q\phi(M))^{-1}$ 除以 $|\mathcal I_1^-(H)| = q^{n-1}$ 恰好复原 $(q^n \phi(M))^{-1}$，故 $q^N / q^n = |U_{\mathrm{sm}}|^{-1}$ 不多出因子 $q$。尺度 $n - 1$ 上的 $M$ 筛和提供 $\frac{1+|t|}{n-1}\mathfrak S_q(H)$，而尺度 $n$ 上定理~\ref{thm:smooth-collar-l2} 的分层 $L^2$ 估计给出 $\frac{1}{n}\delta^{\frac{3}{2}-\sqrt{2}}\log(1/\delta)$。汇总~\eqref{eq:gb-prime-power}、外层分解以及 $\mathcal C_A, \mathcal C_B$ 的估计，即证得~\eqref{eq:gb-collar-reduction}。
+\end{proof}
+
+
+\subsection{双向长轴相消}
+\label{subsec:gb-long-axis}
+
+自本小节起，固定偶素数幂 $q = 2^a \ge 2$，并记 $u := \lceil \log_2 n \rceil$。特征 $2$ 下有 $H - F = F + H$ 以及 $\mathcal I_1^-(H) = \{G \in \M_n : \operatorname{tr}(G) = \operatorname{tr}(H) + 1\}$。将 $\Gamma_{\mathrm{lo}}^{\mathrm{sm}, n-1}(F)$ 与 $\Gamma_{\mathrm{lo}}^{\mathrm{sm}, n}(F + H)$ 按次数展开，便将 $K_H^{\mathrm{GB}}(w_{\mathrm{lo}}^{\mathrm{sm}})$ 归约至次数格点
+\begin{equation}
+\label{eq:gb-cells}
+\begin{gathered}
+\E_{F \in \M_{n-1}}\bigl[J_H(F)\,\Gamma_d(F)\,\Gamma_e(F + H)\bigr], \\
+0 \le d \le \left(\tfrac{1}{2} - \delta\right)(n - 1),\qquad 0 \le e \le \left(\tfrac{1}{2} - \delta\right)n.
+\end{gathered}
+\end{equation}
+因 $F \in \M_{n-1}$ 与 $F + H \in \mathcal I_1^-(H)$ 不对称，以下证明命题~\ref{prop:long-axis} 两个方向的长轴估计。
+
+\begin{proposition}[不等次长轴相消]
+\label{prop:gb-long-axis}
+固定偶素数幂 $q = 2^a \ge 2$、$\delta \in (0, 1/8]$、$\kappa \ge 0$ 及 $B > 0$。存在阈值 $C_1^{\mathrm{GB}}(q, \delta) > 0$，使得对任意 $n \ge C_1^{\mathrm{GB}}(q, \delta)$、任意 $H \in \M_n$、任意 $z_* \le \delta^2 n / (4 \cdot 10^5)$ 以及任意满足 $|\alpha(X)| \le \tau(X)^\kappa$、$|\beta(X)| \le \tau(X)^\kappa$、$|c(U, E)| \le \tau(U)^\kappa \tau(E)^\kappa$ 的权函数（配以短除子掩码 $K_*(U, Y) := \sum_{E \mid Y,\, \deg E \le z_*} \mu^2(E)\, c(U, E)$），下述两式关于 $H$ 一致成立：
+\begin{enumerate}
+\item[\textup{(a)}] \textup{（方向 $1$）} 对所有满足 $0 \le e \le d - 6 u^4$ 且 $d \le (\frac{1}{2} - \delta)(n - 1)$ 的整数，有
+\begin{equation}
+\label{eq:gb-long-axis-1}
+\begin{aligned}
+q^{-(n-1)} \sum_{\substack{D \in \M_d,\; A \in \M_{n-1-d},\; M \in \M_e \\ \gcd(DM, H) = 1,\; M \mid DA + H}}
+\beta(D)\,\alpha(A)\,\mu\!\left(\frac{DA + H}{M}\right) &K_*\!\left(M, \frac{DA + H}{M}\right) \\
+&\;\ll_{B,\kappa,\delta,q}\; n^{-B}.
+\end{aligned}
+\end{equation}
+\item[\textup{(b)}] \textup{（方向 $2$）} 对所有满足 $0 \le d \le e - 6 u^4$ 且 $e \le (\frac{1}{2} - \delta)n$ 的整数，有
+\begin{equation}
+\label{eq:gb-long-axis-2}
+\begin{aligned}
+q^{-(n-1)} \sum_{\substack{M \in \M_e,\; B \in \M_{n-e},\; D \in \M_d \\ MB \in \mathcal I_1^-(H),\; \gcd(DM, H) = 1,\; D \mid MB + H}}
+\beta(M)\,\alpha(B)\,\mu\!\left(\frac{MB + H}{D}\right) &K_*\!\left(D, \frac{MB + H}{D}\right) \\
+&\;\ll_{B,\kappa,\delta,q}\; n^{-B}.
+\end{aligned}
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+记 $n_0 := n - 1 - d - e$ 与 $H_{\mathrm{la}} := \lfloor \delta^2 n / 10^5 \rfloor$。因对每个固定整数 $j \ge 1$ 均有 $\E_{F \in \M_{n-1}}[\tau(F + H)^j] \le q\,\E_{G \in \M_n}[\tau(G)^j] \ll_{j,q} n^{O_j(1)}$，全层除数矩界~\eqref{eq:full-layer-moments} 对~\eqref{eq:gb-long-axis-1} 与~\eqref{eq:gb-long-axis-2} 中的两式均成立。于是如同第~\ref{subsec:conductor}~小节，将长变量的平方部预截断至次数不超过 $u^2$ 并截断 $|\alpha| \le n^{C_0}$（取适当大的 $C_0 = C_0(B, \kappa)$），在两个方向上产生的误差均为 $O_{B,\kappa,q}(n^{-B})$。此外，每当 $DA + H = MB$ 且 $\gcd(DM, H) = 1$ 时有 $\gcd(A, H) = \gcd(B, H)$，故 $J_H$ 总可并入 $\alpha$ 中。
+
+先证~(a)（方向 $1$）。分解 $D = s^2 Q$，其中 $s, Q$ 首一、$Q$ 无平方因子且 $\deg s \le u^2$。对每对满足 $\gcd(D, M) = \gcd(DM, H) = 1$ 的容许 $(D, M)$，记 $a_* \in V_e$ 为 $D a_* \equiv H \pmod M$ 的唯一解（$M = 1$ 时取 $a_* = 0$）。令 $A = a_* + M X_0$（$X_0 \in \M_{n_0}$），则 $B := (DA + H)/M = D X_0 + b_*$，其中 $b_* := (D a_* + H)/M$ 因 $\deg(D a_*) < n = \deg H$ 而是 $n - e$ 次首一多项式，且满足 $\gcd(b_*, D) = 1$。注意到 $\deg(\pi Q B) = r + (d - 2\deg s) + (n - e) \equiv r + n_0 + 1 \pmod 2$。为使 $\pi Q B$ 为奇数次，选取
+\[
+r \;:=\; \max(0, 3d - e - n) + \lfloor \delta n / 3 \rfloor + \epsilon_r
+\]
+（$\epsilon_r \in \{0, 1\}$ 使 $n_0 + r$ 为偶数），并令
+\[
+k \;:=\; \frac{n_0 + r}{2}, \qquad m \;:=\; \frac{n_0 - r}{2} \;=\; k - r.
+\]
+由 $d \le (\frac{1}{2} - \delta)(n - 1)$ 与 $e \le d - 6 u^4$，当 $n \ge C_1^{\mathrm{GB}}(q, \delta)$ 时仍有 $r < n_0$ 且 $m \ge \frac{5}{6}\delta n - O(1)$。对每个不整除 $D H$ 的 $\pi \in \mathcal P_r$，多项式 $\pi X_0$ 具有偶数次 $2k$，故 $U_\pi := \partial_1(\pi X_0)$ 在向量空间 $V_k$（而非 $\M_k$）上均匀分布，纤维 $X_0 = X_* + \pi x^2$ 由 $x \in V_m$ 参数化（$q^k q^m = q^{n_0}$）。令 $k_C := k + d - \deg s$，则 $\deg(\pi Q b_*) = 2 k_C + 1$ 为奇数，故 $v_\pi := \partial_1(\pi Q b_*)$ 是 $k_C$ 次首一多项式，而 $\deg(s Q U_\pi) \le k_C - 1$。于是导子 $C_\pi(U_\pi) := \partial_1(\pi Q B) = s Q U_\pi + v_\pi \in \M_{k_C}$ 是 $k_C$ 次首一多项式，满足 $M C_\pi^2 \equiv \pi Q' H \pmod Q$ 且与 $Q$ 互素。
+
+现以 $t := d + r + \lfloor \delta n / 100 \rfloor$ 与 $J_0 := \lceil 64/\delta \rceil$ 个和为 $t$ 的互异标记次数 $\rho_1 < \dots < \rho_{J_0}$ 构造~\eqref{eq:axis-weight} 中的轴权 $W(X_0; D, M)$。为如引理~\ref{lem:joint-bessel} 那样估计 $\E_{X_0 \in \M_{n_0}}|1 - W|^2$ 对容许 $M \in \M_e$ 的平均，任取不整除 $D M H$ 的互异素多项式 $\pi, \tau \in \mathcal P_r$，令 $\Delta := \partial_1(\pi\tau) \in V_r \setminus \{0\}$ 且 $j := \deg \Delta \le r - 1$。沿 $\tau$-纤维，$U_\pi$ 扫过 $V_k$ 中 $\Delta V_m$ 的一个陪集；由于 $k - m = r$，此时共有 $q^r$ 个匹配陪集（$q^r q^{2m} = q^{n_0}$）。记 $\sigma := r - j \ge 1$、$g_1 := \gcd(C_0, s\widehat\Delta)$ 与 $R := s Q \widehat\Delta / g_1$，则
+\[
+\deg R + \sigma + m \;=\; (d - \deg s + j - \deg g_1) + (r - j) + (k - r) \;=\; k_C - \deg g_1,
+\]
+故每个陪集恰好是一个射线类 $\gamma \in \mathcal G_{R, \sigma}$；保留完整的非首一多项式 $\Delta$ 后，由引理~\ref{lem:joint-bessel} 中同一比例映射论证知桶内重数至多为 $q^\nu$（其中 $\nu := (r + e - d + 2\deg s)_+$）。令 $w := k_C - \deg g_1 - t = m - \deg s - \lfloor \delta n / 100 \rfloor - \deg g_1$，在 $\mathcal G_{R, \sigma}$ 上应用 Parseval 恒等式得桶上界 $O_\delta(q^{\nu + t + w - 2m}) = O_\delta(q^{\nu + d - \deg s + r - \deg g_1 - m})$。除以陪集归一化分母 $|\mathcal P_r|^2 q^r q^e$ 时，$t + w - 2m$ 中的 $+1$ 与 $q^r$ 中多出的因子 $q$ 恰好相消，给出非主特征总指数
+\[
+\max\!\left(\frac{3d - e - n + 1 - r}{2} - \deg s,\; -m + \deg s\right) + o(n) \;\le\; -\frac{1}{6}\delta n + o(n),
+\]
+从而 $1 - W$ 余项不超过 $O_{B,\kappa,\delta,q}(n^{-B})$。对 $W$ 主项，按 $Q \bmod M$ 的剩余类分组（从而在类内固定 $a_*$ 及 $A = a_* + M X_0$），并同第~\ref{subsec:proof-long-axis}~小节应用 Cauchy--Schwarz 不等式。对非对角对 $Q_0 \neq Q_1$，共用的 $a_*$ 给出
+\[
+\frac{(Q_1 v_0 + Q_0 v_1)^2}{(Q_0 Q_1)^2} \;=\; \left(\frac{\pi H(Q_0 + Q_1)}{M Q_0 Q_1}\right)' \;\neq\; 0,
+\]
+因为只整除 $Q_0, Q_1$ 之一的任意不可约因子均为一阶极点。由于均匀变量 $U_\pi \in V_k$ 模任意次数不超过 $k$ 的模均均匀分布，满平方与碰撞例外排除（截断 $H_{\mathrm{la}}$）以及引理~\ref{lem:char2-local}(a)--(c) 均同第~\ref{subsec:proof-long-axis}~小节生效，证得~\eqref{eq:gb-long-axis-1}。
+
+下证~(b)（方向 $2$）。分解 $M = s_M^2 Q_M$，其中 $s_M, Q_M$ 首一、$Q_M$ 无平方因子且 $\deg s_M \le u^2$。特征 $2$ 下 $s_M^2$ 仅含 $T$ 的偶次幂，故 $\operatorname{tr}(s_M^2) = 0$，从而 $\operatorname{tr}(M) = \operatorname{tr}(Q_M)$。对满足 $\gcd(D, M) = \gcd(DM, H) = 1$ 的任意容许对 $(M, D)$，记 $\widetilde b_* \in V_d$ 为 $M \widetilde b_* \equiv H \pmod D$ 的唯一解（$D = 1$ 时取 $\widetilde b_* = 0$），并令
+\[
+t_* \;:=\; \operatorname{tr}(Q_M) + \operatorname{tr}(H) + \operatorname{tr}(D) + 1 \in \Fq, \qquad
+Y_{0,0} \;:=\; T^{n_0 + 1} + t_* T^{n_0}.
+\]
+任意满足 $D \mid (MB + H)$ 的 $B \in \M_{n-e}$ 均可唯一表为 $B = \widetilde b_* + D Y_0$（$Y_0 \in \M_{n_0 + 1}$）。因 $\deg \widetilde b_* < d \le n - e - 2$，$\widetilde b_*$ 不影响 $[T^{n-e-1}]B$，故 $\operatorname{tr}(MB) = \operatorname{tr}(Q_M) + \operatorname{tr}(D) + \operatorname{tr}(Y_0)$。于是 $MB \in \mathcal I_1^-(H)$ 当且仅当 $\operatorname{tr}(Y_0) = t_*$，即
+\[
+B \;=\; \widetilde b_* + D(Y_{0,0} + Z_0), \qquad Z_0 \in V_{n_0}.
+\]
+此时余因子 $A := (MB + H)/D$ 化为 $A = M Z_0 + A_0 \in \M_{n-1-d}$，其中 $\widetilde a_* := (M \widetilde b_* + H)/D \in \M_{n-d}$ 满足 $\gcd(\widetilde a_*, M) = 1$ 及 $\operatorname{tr}(\widetilde a_*) = \operatorname{tr}(H) + \operatorname{tr}(D)$（因 $\deg(M\widetilde b_*) < e + d \le n - 2 < n - 1$），从而 $A_0 := M Y_{0,0} + \widetilde a_*$ 是 $n - 1 - d$ 次首一多项式（特征 $2$ 下 $T^{n-d}$ 项相消，且 $[T^{n-1-d}] A_0 = \operatorname{tr}(Q_M) + t_* + \operatorname{tr}(H) + \operatorname{tr}(D) = 1$）。故~\eqref{eq:gb-long-axis-2} 中的测度化为 $(M, D, Z_0) \in \M_e \times \M_d \times V_{n_0}$ 上的归一化均值，带上容许示性函数 $\mathbf{1}_{\gcd(D,M) = \gcd(DM,H) = 1}$ 并将 $J_H(B)$ 并入 $\alpha(B)$。
+
+因 $\deg(\pi Q_M A) = r + (e - 2\deg s_M) + (n - 1 - d) \equiv r + n_0 \pmod 2$，取
+\[
+r \;:=\; \max(0, 3e - d - n) + \lfloor \delta n / 3 \rfloor + \epsilon_r
+\]
+（$\epsilon_r \in \{0, 1\}$ 使 $n_0 + r$ 为奇数），并令
+\[
+k \;:=\; \frac{n_0 + r - 1}{2}, \qquad m \;:=\; \frac{n_0 - r + 1}{2} \;=\; k - r + 1,
+\]
+则 $r < n_0$ 且 $m \ge \frac{5}{6}\delta n - O(1)$。对每个不整除 $M H$ 的 $\pi \in \mathcal P_r$，有 $\deg(\pi Z_0) \le 2k$（偶数），故 $\widetilde U_\pi := \partial_1(\pi Z_0)$ 在 $V_k$ 上均匀分布，纤维为 $Z_0 = Z_* + \pi x^2$（$x \in V_m$，$q^k q^m = q^{n_0}$）。令 $k_C := k + e - \deg s_M$，则 $\deg(\pi Q_M A_0) = 2 k_C + 1$ 为奇数，故 $v_\pi := \partial_1(\pi Q_M A_0)$ 与 $C_\pi := \partial_1(\pi Q_M A) = s_M Q_M \widetilde U_\pi + v_\pi$ 均为 $k_C$ 次首一多项式，且满足 $D C_\pi^2 \equiv \pi Q_M' H \pmod{Q_M}$ 与 $\gcd(C_\pi, Q_M) = 1$。
+
+在按类归组 $Q_M$ 之前先插入 $1 = W_2 + (1 - W_2)$，其中 $W_2(Z_0; M, D)$ 是 $C_\pi$ 上取 $t := e + r + \lfloor \delta n / 100 \rfloor$ 与 $J_0 := \lceil 64/\delta \rceil$ 个标记次数的权~\eqref{eq:axis-weight}。对每个固定的容许 $M = s_M^2 Q_M$（$\deg s_M \le u^2$），估计 $1 - W_2(Z_0; M, D)$ 在全体容许 $D \in \M_d$（$\gcd(D, M H) = 1$）与 $Z_0 \in V_{n_0}$ 上的均方，直接匹配~\eqref{eq:gb-long-axis-2} 的归一化测度。对不整除 $M D H$ 的互异 $\pi, \tau \in \mathcal P_r$，取非首一行列式 $\Delta = \partial_1(\pi\tau) \in V_r \setminus \{0\}$（$j = \deg \Delta \le r - 1$），空间 $V_k$ 划分为 $q^{k - m} = q^{r - 1}$ 个 $\Delta V_m$ 的匹配陪集，给出 Hayes 深度 $\sigma := r - 1 - j \ge 0$、$\deg R + \sigma + m = k_C - \deg g_1$ 以及桶重数上界 $q^\nu$（其中 $\nu := (r + d - e + 2\deg s_M)_+$）。全部指数与引理~\ref{lem:joint-bessel} 一致，将 $1 - W_2$ 余项界定为 $q^{-c_*(\delta)n/2 + o(n)} \ll_{B,\kappa,\delta,q} n^{-B}$。
+
+去掉 $1 - W_2$ 之后再为 Cauchy--Schwarz 不等式归组 $Q_M$。固定 $s_M$（$\deg s_M \le u^2$）、满足 $\gcd(D, s_M H) = 1$ 的 $D \in \M_d$、$Q_M \bmod D$ 的一个可逆剩余类以及迹值 $\operatorname{tr}(Q_M) \in \Fq$。因为 $\widetilde b_*$ 与 $t_*$（进而 $Y_{0,0}$）均仅依赖于 $(s_M, D, Q_M \bmod D, \operatorname{tr}(Q_M))$，多项式 $B = \widetilde b_* + D(Y_{0,0} + Z_0)$ 在类内与 $Q_M$ 无关。又因 $\deg Q_M = e - 2\deg s_M \ge d + 6 u^4 - 2 u^2 \ge d + 2$，约束 $Q_M \bmod D$ 与 $\operatorname{tr}(Q_M)$ 相互独立，故该类恰含
+\[
+N_{\mathrm{cls}} \;=\; q^{e - 2\deg s_M - d - 1} \;\ge\; q^{6 u^4 - 2 u^2 - 1}
+\]
+个首一多项式 $Q_M \in \M_{e - 2\deg s_M}$。对 $(s_M, D, Q_M \bmod D, \operatorname{tr}(Q_M), \pi, Z_0)$ 应用一次联合 Cauchy--Schwarz 不等式，赋予每类外层测度 $q^{-e - d} N_{\mathrm{cls}}$，其总测度至多为
+\[
+\sum_{\deg s_M \le u^2} q^{\deg s_M}\, q^d\, q^d\, q \cdot q^{-e - d}\, q^{e - 2\deg s_M - d - 1}
+\;=\; \sum_{\deg s_M \le u^2} q^{-\deg s_M} \;\le\; 2.
+\]
+将 $\alpha(B)$ 置入第一因子（上界为 $n^{C_0}$），对角项 $Q_{M,0} = Q_{M,1}$ 节省 $N_{\mathrm{cls}}^{-1} \le q^{-6 u^4 + 2 u^2 + 1}$ 并贡献 $O_{B,\kappa,\delta,q}(n^{-2B})$。对同类中的非对角对 $Q_{M,0} \neq Q_{M,1}$，因 $\widetilde b_*$ 与 $Y_{0,0}$ 均相同，特征 $2$ 下 $\pi s_M^2 Y_{0,0}$ 与 $\pi s_M^2 \widetilde b_* / D$ 双双相消，得
+\begin{align*}
+\frac{(Q_{M,1} v_0 + Q_{M,0} v_1)^2}{(Q_{M,0} Q_{M,1})^2}
+&\;=\; \left(\pi s_M^2 Y_{0,0} + \frac{\pi \widetilde a_{*,0}}{Q_{M,0}} + \pi s_M^2 Y_{0,0} + \frac{\pi \widetilde a_{*,1}}{Q_{M,1}}\right)' \\
+&\;=\; \left(\frac{\pi H(Q_{M,0} + Q_{M,1})}{D Q_{M,0} Q_{M,1}}\right)' \;\neq\; 0.
+\end{align*}
+因 $\widetilde U_\pi \in V_k$ 模任意次数不超过 $k$ 的模均均匀分布，排除稀少的满平方与碰撞事件（截断 $H_{\mathrm{la}}$）并在每条 $\widetilde U_\pi$-纤维上应用引理~\ref{lem:char2-local}(a)--(c)，即证得~\eqref{eq:gb-long-axis-2}。
+\end{proof}
+
+
+\subsection{偶次分解与异奇偶低对角区域}
+\label{subsec:gb-low-diag}
+
+在低对角方区 $0 \le d, e \le 0.11 n$ 上，余因子 $A = M X_0 + a_* \in \M_{n-1-d}$ 与 $B = D X_0 + b_* \in \M_{n-e}$ 对任意轴素多项式 $\pi \in \mathcal P_r$ 均满足 $\deg(\pi Q_0 A) \not\equiv \deg(\pi Q_1 B) \pmod 2$，即一行呈奇数次、另一行呈偶数次。下面先证导子取满次数的偶次多项式局部 Stickelberger--Berlekamp 分解，以及奇偶混合分箱消去不等式。
+
+\begin{lemma}[偶次奇导子分解与非首一分箱消去]
+\label{lem:even-deg-local}
+设 $q = 2^a \ge 2$ 为固定偶素数幂。
+\begin{enumerate}
+\item[\textup{(a)}] 设 $k_1 \ge 1$，$C \in \Fq[T]$ 为 $k_1 - 1$ 次多项式，首项系数 $c := \operatorname{lc}(C) \in \Fq^\times$（不必首一），$G \in \M_{k_1}$。当 $G$ 在模 $T^2 \operatorname{sfh}(C)^2$ 的固定剩余类中变动时，存在仅依赖于 $a$、$k_1$、$C$ 及 $G \bmod T^2 \operatorname{sfh}(C)^2$ 所在剩余类的常数 $\varepsilon_0 \in \{0, \pm 1\}$，使得
+\begin{equation}
+\label{eq:even-deg-local}
+\mu\bigl(G^2 + T C^2\bigr)
+\;=\; \varepsilon_0 \cdot (-1)^{k_1 \operatorname{Tr}_{\Fq/\mathbb F_2}\!\left([T^{k_1 - 1}]G / c^2\right)}
+\prod_{P \parallel C} \chi_P(G; C),
+\end{equation}
+其中对每个单首一不可约因子 $P \parallel C$，因子 $\chi_P(G; C)$ 按引理~\ref{lem:char2-local}\textup{(a)} 定义，且 $d_P = \overline{\partial_1 C} \in L_P^\times$ 由实际多项式 $C$（可能非首一）计算。
+
+\item[\textup{(b)}] 设 $m_0 \ge 1$，$C_0 \in \M_{k_0}$ 首一，$C_1 \in \Fq[T]$ 为 $k_1 - 1$ 次非零多项式（不必首一）。设 $G_i(y) = G_{i,0} + \lambda_i y$（$i \in \{0, 1\}$）是以 $y \in V_{m_0}$ 为指标的仿射族，满足 $\deg G_0(y) \le k_0$、$G_1(y) \in \M_{k_1}$ 且 $[T^{k_1 - 1}] G_1(y)$ 不依赖于 $y \in V_{m_0}$，以及 $T^2 \operatorname{sfh}(C_0)^2 \operatorname{sfh}(C_1)^2 \mid \lambda_i$。固定单素因子 $P \parallel C_0$ 满足 $P \nmid C_1 \lambda_0$，将 $\operatorname{lcm}(C_0, C_1)$ 中除 $P$ 以外的其余单素因子划分为 $K$ 个两两互素的首一乘积 $B_1, \dots, B_K$，各 $B_j$ 与 $P$ 互素且次数满足 $\deg B_j < m_0$。令 $S = 3 K$，让 $y_{j,\nu}$（$1 \le j \le K$，$1 \le \nu \le 3$）在 $V_{m_0 - \deg B_j}$ 上独立均匀取值，并记 $f_{j,\nu} = B_j y_{j,\nu}$。则
+\begin{equation}
+\label{eq:mixed-bin-cube}
+\begin{aligned}
+\Bigl|\E_{y \in V_{m_0}}\bigl[\mu(G_0(y)^2 + T C_0^2)\,\mu(G_1(y)^2 &+ T C_1^2)\bigr]\Bigr|^{2^S} \\
+&\;\le\; \E_{\mathbf y}\Bigl|\E_{y \in V_{m_0}} \prod_{\omega \in \{0,1\}^S}
+\chi_P\!\Bigl(G_0\bigl(y + \textstyle\sum_{j,\nu} \omega_{j,\nu} f_{j,\nu}\bigr); C_0\Bigr)\Bigr|.
+\end{aligned}
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+对于~(a)，令 $F := G^2 + T C^2 \in \M_{2 k_1}$。因 $F' = C^2$，有 $\gcd(F, F') = \gcd(G^2, C^2)$，故 $F$ 无平方因子当且仅当 $\gcd(G, C) = 1$：这与每个 $P \parallel C$ 处的 $\mathbf{1}_{P \nmid G}$ 一致，且对 $P \mid \operatorname{sfh}(C)$ 在模 $\operatorname{sfh}(C)^2$ 的剩余类上为常数。以下设 $F$ 无平方因子。记 $\mathcal W := W(\Fq)$ 为 $\Fq$ 上的非分歧 $2$-进 Witt 向量环（一致化子为 $2$，剩余域 $\mathcal W/2\mathcal W = \Fq$）。将 $G$ 与 $C$ 提升为 $\widetilde G, \widetilde C \in \mathcal W[T]$，使 $\widetilde G$ 为 $k_1$ 次首一多项式、$\widetilde C$ 为 $k_1 - 1$ 次多项式；记 $g_1 := [T^{k_1 - 1}] G$、$\widetilde g_1 := [T^{k_1 - 1}]\widetilde G$、$\widetilde c := \operatorname{lc}(\widetilde C) \in \mathcal W^\times$，并令 $\widetilde F := \widetilde G^2 + T \widetilde C^2 \in \mathcal W[T]$。由 Stickelberger--Swan--Berlekamp 定理~\cite{Stickelberger1897, Swan1962, Berlekamp1976}，判别式 $\Delta(\widetilde F) = (-1)^{k_1(2 k_1 - 1)} \operatorname{Res}(\widetilde F, \widetilde F') \in \mathcal W^\times$ 满足 $\Delta(\widetilde F) \equiv u_0^2(1 + 4\beta) \pmod{8\mathcal W}$（$u_0 \in \mathcal W^\times$，$\beta \in \mathcal W$），且 $\mu(F) = (-1)^{\operatorname{Tr}_{\Fq/\mathbb F_2}(\bar\beta)}$。
+
+借助互反变量 $U = 1/T$ 对 $\widetilde F'$ 作因子分解。定义
+\begin{align*}
+R_{\mathrm{rev}}(U) &\;:=\; U^{2 k_1}\widetilde F(1/U) \;=\; \widetilde G^{\mathrm{rev}}(U)^2 + U \widetilde C^{\mathrm{rev}}(U)^2, \\
+Q_{\mathrm{rev}}(U) &\;:=\; U^{2 k_1 - 1}\widetilde F'(1/U) \;=\; 2 k_1 R_{\mathrm{rev}}(U) - U R_{\mathrm{rev}}'(U),
+\end{align*}
+其中 $\widetilde G^{\mathrm{rev}}(U) := U^{k_1}\widetilde G(1/U)$ 与 $\widetilde C^{\mathrm{rev}}(U) := U^{k_1 - 1}\widetilde C(1/U)$ 满足 $\widetilde G^{\mathrm{rev}}(0) = 1$ 及 $\widetilde C^{\mathrm{rev}}(0) = \widetilde c \in \mathcal W^\times$。模 $2\mathcal W[U]$ 有 $Q_{\mathrm{rev}}(U) \equiv U \widetilde C^{\mathrm{rev}}(U)^2$。由于 $U$ 首一且模 $2$ 与 $\widetilde C^{\mathrm{rev}}(U)^2$ 互素，$\mathcal W[U]$ 中的 Hensel 引理给出唯一分解
+\[
+Q_{\mathrm{rev}}(U) \;=\; A_{\mathrm{rev}}(U)\,(U - \gamma),
+\]
+其中 $\gamma \in 2\mathcal W$，$\deg A_{\mathrm{rev}} \le 2 k_1 - 2$ 且 $A_{\mathrm{rev}}(U) \equiv \widetilde C^{\mathrm{rev}}(U)^2 \pmod{2\mathcal W[U]}$，故 $u_A := A_{\mathrm{rev}}(0) \in \mathcal W^\times$。通过 $A_{\mathrm{fin}}(T) := T^{2 k_1 - 2} A_{\mathrm{rev}}(1/T)$ 反转回 $T$，得 $\widetilde F'(T) = A_{\mathrm{fin}}(T)(1 - \gamma T)$（$\operatorname{lc}(A_{\mathrm{fin}}) = u_A$）以及
+\[
+\operatorname{Res}(\widetilde F, \widetilde F') \;=\; \operatorname{Res}(\widetilde F, A_{\mathrm{fin}})\,\operatorname{Res}(\widetilde F, 1 - \gamma T).
+\]
+
+对于有限因子，将 $A_{\mathrm{fin}}$ 首一化为 $\widehat A_{\mathrm{fin}} := u_A^{-1} A_{\mathrm{fin}}$（提升 $(c^{-1} C)^2 \pmod 2$ 的 $2 k_1 - 2$ 次首一多项式），结式仅改变一个平方单位因子 $(u_A^{k_1})^2 \in (\mathcal W^\times)^2$：
+\[
+\operatorname{Res}(\widetilde F, A_{\mathrm{fin}}) \;=\; \bigl(u_A^{k_1}\bigr)^2\,\operatorname{Res}(\widetilde F, \widehat A_{\mathrm{fin}}).
+\]
+Hensel 引理按首一不可约因子 $P \mid C$ 分裂 $\widehat A_{\mathrm{fin}} = \prod_{P \mid C} \widetilde M_P$，每个首一因子 $\widetilde M_P \equiv P^{2 v_P(C)} \pmod 2$ 由 $\widetilde F' = \widetilde C^2 + 2(\widetilde G \widetilde G' + T \widetilde C \widetilde C')$ 在 $P$ 处局部确定，与奇次情形完全一致。于是每个单因子 $P \parallel C$ 贡献局部三次相位 $\chi_P(G; C)$（其中 $d_P = \overline{\partial_1 C} \in L_P^\times$ 由实际多项式 $C$ 计算），而每个重因子 $P^v \parallel C$（$v \ge 2$）及 $T = 0$ 处在 $G \mapsto G + T^2 \operatorname{sfh}(C)^2 S_0$（任意 $S_0 \in \Fq[T]$）下模 $8\mathcal W$ 不变，仅贡献依赖于 $a$、$k_1$、$C$ 及 $G \bmod T^2 \operatorname{sfh}(C)^2$ 的常数。
+
+对于无穷远因子，对 $1 - \gamma T$ 的根 $\gamma^{-1}$ 反转得 $\mathcal W$ 中的精确等式 $\operatorname{Res}(\widetilde F, 1 - \gamma T) = R_{\mathrm{rev}}(\gamma)$。展开 $R_{\mathrm{rev}}(U) = 1 + (\widetilde c^2 + 2\widetilde g_1) U + (\widetilde g_1^2 + 2 r_2) U^2 + O(U^3)$，模 $8\mathcal W$ 求解
+\begin{align*}
+Q_{\mathrm{rev}}(\gamma)
+&\;=\; 2 k_1 + (2 k_1 - 1)(\widetilde c^2 + 2\widetilde g_1)\gamma \\
+&\qquad + (2 k_1 - 2)(\widetilde g_1^2 + 2 r_2)\gamma^2 + O(\gamma^3) \;=\; 0
+\end{align*}
+按 $k_1$ 的奇偶性分为两类。若 $k_1$ 为偶数，则 $\gamma \in 4\mathcal W$，故 $R_{\mathrm{rev}}(\gamma) \equiv 1 - 2 k_1 / (2 k_1 - 1) \pmod{8\mathcal W}$，与 $g_1$、$c$ 均无关。若 $k_1$ 为奇数，则 $2(k_1 - 1)\gamma^2 \in 16\mathcal W$ 模 $8\mathcal W$ 为零，得出 $(\widetilde c^2 + 2\widetilde g_1)\gamma \equiv -2 k_1 / (2 k_1 - 1) \pmod{8\mathcal W}$ 与 $\gamma^2 \equiv 4 / \widetilde c^4 \pmod{8\mathcal W}$，从而
+\[
+(-1)^{k_1} R_{\mathrm{rev}}(\gamma)
+\;\equiv\; \frac{1}{2 k_1 - 1}\left(1 + 4\frac{\widetilde g_1^2}{\widetilde c^4}\right) \pmod{8\mathcal W}.
+\]
+因 $(-1)^{k_1(2 k_1 - 1)} = (-1)^{k_1}$ 且 $\operatorname{Tr}_{\Fq/\mathbb F_2}((g_1 / c^2)^2) = \operatorname{Tr}_{\Fq/\mathbb F_2}(g_1 / c^2)$，无穷远因子贡献仅依赖于 $a$、$k_1$、$c$ 的符号乘以 $(-1)^{k_1 \operatorname{Tr}_{\Fq/\mathbb F_2}(g_1 / c^2)}$，证得~\eqref{eq:even-deg-local}。
+
+对于~(b)，因 $[T^{k_1 - 1}]G_1(y)$ 在 $V_{m_0}$ 上为常数，由~(a) 知 $\mu(G_1(y)^2 + T C_1^2)$ 等于常符号乘以 $\prod_{\widetilde P \parallel C_1} \chi_{\widetilde P}(G_1(y); C_1)$（其中 $d_{\widetilde P} = \overline{\partial_1 C_1} \in L_{\widetilde P}^\times$），而第 $0$ 行适用引理~\ref{lem:char2-local}(a)。对任意素因子 $\widetilde P \mid B_j$ 与任意移位 $h \in B_j V_{m_0 - \deg B_j}$，剩余类 $\overline{G_1(y + h)} = \overline{G_1(y)} \in L_{\widetilde P}$ 在陪集 $y_0 + B_j V_{m_0 - \deg B_j}$ 上为常数，且 $h \mapsto \overline{\partial_1 G_1(y_0 + h)}$ 是仿射 $\mathbb F_2$-线性的，故无论 $C_1$ 是否首一，$\chi_{\widetilde P}(G_1(y_0 + h); C_1)$ 中的三次相位均关于 $h$ 为 $\mathbb F_2$-二次函数。同引理~\ref{lem:char2-local}(b)，任何在一个导子中为满平方因子而在另一导子中为单素因子的素多项式 $\widetilde P$ 均满足 $\widetilde P^2 \mid \lambda_i$，故 $G_i(y)$ 与 $\partial_1 G_i(y)$ 在 $V_{m_0}$ 上模 $\widetilde P$ 均为常数，$\chi_{\widetilde P}(G_i(y); C_i)$ 可作为常数提出。对 $j = 1, \dots, K$ 迭代引理~\ref{lem:char2-local}(b) 的三步子群 Cauchy--Schwarz 消去，便删去 $\operatorname{lcm}(C_0, C_1)$ 中除 $P$ 以外的全部其余单素因子，证得~\eqref{eq:mixed-bin-cube}。
+\end{proof}
+
+\begin{remark}[一般偶次多项式的次数亏格现象]
+\label{rem:even-deg-defect}
+当 $C \in \Fq[T] \setminus \{0\}$ 具有正的次数亏格 $d_\infty(C) := (k_1 - 1) - \deg C \ge 1$ 时，$Q_{\mathrm{rev}}(U)$ 在 $U = 0$ 处的 Hensel 因子次数为 $2 d_\infty(C) + 1$ 而非 $1$，无穷远相位不再必为 $G$ 顶部系数的 $\mathbb F_2$-线性函数。例如在 $\mathbb F_2[T]$ 上取 $k_1 = 5$ 与 $C = 1$（此时 $d_\infty(C) = 4$），无穷远相位关于 $G(T) = T^5 + \sum_{j=0}^{4} g_j T^j$ 各系数的代数正规型含非零三次单项式 $g_4 g_3 g_2$，三步 Cauchy--Schwarz 无法将其消去。一般情形下仍可通过固定 $G$ 的顶部 $2 d_\infty(C) + 1$ 个非首项系数来冻结模 $8\mathcal W$ 的无穷远结式。在下述命题~\ref{prop:gb-low-diag} 中，对轴素多项式作迹过滤迫使 $d_\infty(C_1) = 0$，从而完全避免了正次数亏格。
+\end{remark}
+
+\begin{proposition}[异奇偶低对角相消]
+\label{prop:gb-low-diag}
+固定偶素数幂 $q = 2^a \ge 2$ 与 $B > 0$。存在阈值 $C_2^{\mathrm{GB}}(q) > 0$，使得对所有 $n \ge C_2^{\mathrm{GB}}(q)$、每个 $H \in \M_n$ 以及所有整数 $0 \le d, e \le 0.11 n$，有
+\begin{equation}
+\label{eq:gb-low-diag}
+\Bigl|\E_{F \in \M_{n-1}}\bigl[J_H(F)\,\Gamma_d(F)\,\Gamma_e(F + H)\bigr]\Bigr| \;\ll_{B,q}\; n^{-B}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+记 $F = DA \in \M_{n-1}$ 与 $F + H = MB \in \M_n$，其中 $D \in \M_d$、$M \in \M_e$ 且 $\gcd(D, M) = \gcd(DM, H) = 1$。记 $a_* \in V_e$ 为 $D a_* \equiv H \pmod M$ 的唯一解（$M = 1$ 时取 $a_* = 0$），令 $n_0 := n - 1 - d - e \ge 0.78 n - 1$，以 $X_0 \in \M_{n_0}$ 参数化：
+\[
+A \;=\; M X_0 + a_*, \qquad B \;=\; D X_0 + b_*, \qquad b_* \;:=\; \frac{D a_* + H}{M}.
+\]
+因 $\deg(D a_*) \le d + e - 1 < n = \deg H$，$b_*$ 恒为 $n - e$ 次首一多项式（特别地，即使 $D = 1$ 亦有 $b_* \neq 0$），且在所有边界情形（$d = 0$、$e = 0$ 或 $d = e = 0$）下均满足 $\gcd(a_*, M) = \gcd(b_*, D) = 1$。
+
+记 $M_0 := M = s_0^2 Q_0$ 与 $M_1 := D = s_1^2 Q_1$（$s_i, Q_i$ 首一，$Q_i$ 无平方因子）。由 $|\mu(A)\mu(B)| J_H \le 1$，舍去 $\max(\deg s_0, \deg s_1) > u^2$ 的代价为 $O_q(q^{-u^2}) \ll_{B,q} n^{-B}$。固定满足 $\deg s_0, \deg s_1 \le u^2$ 的容许对 $(D, M)$，取 $r := u^2 + \epsilon_r$（$\epsilon_r \in \{0, 1\}$）使 $n_0 + r$ 为奇数，并令
+\[
+k \;:=\; \frac{n_0 + r - 1}{2}, \qquad m \;:=\; \frac{n_0 - r + 1}{2} \;\ge\; 0.39 n - o(n).
+\]
+对每个不整除 $DMH$ 的不可约多项式 $\pi \in \mathcal P_r$，令 $U_\pi := \partial_1(\pi X_0) \in \M_k$（在 $\M_k$ 上均匀分布，纤维为 $X_0 = X_* + \pi x^2$，$x \in V_m$），并构造两个导子
+\[
+C_0 \;:=\; \partial_1(\pi Q_0 A) \;=\; s_0 Q_0 U_\pi + v_0, \qquad
+C_1 \;:=\; \partial_1(\pi Q_1 B) \;=\; s_1 Q_1 U_\pi + v_1,
+\]
+其中 $v_0 := \partial_1(\pi Q_0 a_*)$，$v_1 := \partial_1(\pi Q_1 b_*)$。第 $0$ 行（$\pi Q_0 A$）为 $2 k_0 + 1$ 次奇次多项式（$k_0 := k + e - \deg s_0$）；因 $\deg(\pi Q_0 a_*) < 2 k_0$，导子 $C_0$ 是 $k_0$ 次首一多项式且 $\gcd(C_0, Q_0) = 1$。第 $1$ 行（$\pi Q_1 B$）为 $2 k_1$ 次偶次多项式（$k_1 := k + d - \deg s_1 + 1$）。因为 $s_1 Q_1 U_\pi$ 是 $k_1 - 1$ 次首一多项式，而 $\pi Q_1 b_*$ 是 $2 k_1$ 次偶次首一多项式，形式求导消去 $T^{2 k_1}$ 项并给出
+\[
+[T^{k_1 - 1}] C_1 \;=\; 1 + \bigl(\operatorname{tr}(\pi) + \operatorname{tr}(Q_1) + \operatorname{tr}(b_*)\bigr)^{q/2},
+\]
+与 $U_\pi \in \M_k$ 无关。由于 $x \mapsto x^{q/2}$ 是固定 $0$ 与 $1$ 的 $\Fq$ 自同构，首项系数 $c_1 := [T^{k_1 - 1}] C_1$ 非零当且仅当 $\operatorname{tr}(\pi) \neq \operatorname{tr}(Q_1) + \operatorname{tr}(b_*) + 1$。为此将轴素多项式限制到迹过滤集合
+\[
+\mathcal P_r^*(Q_1, b_*) \;:=\; \bigl\{\pi \in \mathcal P_r : \operatorname{tr}(\pi) \neq \operatorname{tr}(Q_1) + \operatorname{tr}(b_*) + 1\bigr\}.
+\]
+在次数 $r$ 处应用~\eqref{eq:gb-mangoldt-interval} 并剔除真素数幂，对所有 $r \ge r_0(q)$（因 $r \ge u^2$，当 $n \ge C_2^{\mathrm{GB}}(q)$ 时自动满足）有
+\[
+\bigl|\mathcal P_r^*(Q_1, b_*)\bigr|
+\;=\; \left(1 - \frac{1}{q}\right)\frac{q^r}{r} + O_q\!\left(\frac{q^{r/2}}{r}\right)
+\;\ge\; \frac{q^r}{3 r}.
+\]
+对每个 $\pi \in \mathcal P_r^*(Q_1, b_*)$ 与每个 $U_\pi \in \M_k$，均有 $c_1 \neq 0$，从而 $\deg C_1 = k_1 - 1$（零次数亏格）、在全部 $\M_k$ 上 $C_1 \neq 0$ 且 $\gcd(C_1, Q_1) = 1$。
+
+选取互异次数 $\rho_0 \neq \rho_1$ 满足 $\rho_i = \deg M_i + \lfloor 0.02 n \rfloor + \epsilon_i$（$\epsilon_i \in \{0, 1\}$），使 $0.02 n \le \rho_i \le 0.13 n + 1$、$r < \rho_i$ 且 $\rho_0 + \rho_1 \le 0.26 n + 2 < m$。记 $\mathcal N_i(C_i)$ 为满足 $P \nmid DM$ 的 $C_i$ 的 $\rho_i$ 次首一不可约因子个数，令 $p_i := q^{-\rho_i}\#\{P \in \mathcal P_{\rho_i} : P \nmid DM\} \asymp_q n^{-1}$，并定义
+\[
+W_{\mathrm{low}}(X_0; D, M) \;:=\; (p_0 p_1)^{-1} \E_{\pi \in \mathcal P_r^*(Q_1, b_*)}
+\bigl[\mathbf{1}_{\pi \nmid DMHAB}\,\mathcal N_0(C_0)\,\mathcal N_1(C_1)\bigr].
+\]
+因对每个 $\pi \in \mathcal P_r^*(Q_1, b_*)$ 与 $U_\pi \in \M_k$ 均有 $C_1 \neq 0$，处处成立 $\mathcal N_0(C_0), \mathcal N_1(C_1) = O(1)$（去掉 $\mathbf{1}_{\pi \nmid AB}$ 时不会出现 $C_1 = 0$ 尖峰）；此外集合 $\mathcal P_r^*(Q_1, b_*)$ 仅依赖于 $(D, M, H)$ 而与 $X_0$ 无关。对任意不整除 $DMH$ 的互异 $\pi, \tau \in \mathcal P_r^*(Q_1, b_*)$，以 $\Delta V_m$（$\Delta = \partial_1(\pi\tau)$，$\deg \Delta < r < \rho_i$）的匹配陪集 $g$ 为条件，由 $x \in V_m$ 上的中国剩余定理得 $\E[\mathcal N_0(C_0)\mathcal N_1(C_1) \mid g] = p_0 p_1$。于是非对角协方差恒为零，由 $|\mathcal P_r^*(Q_1, b_*)| \ge q^r/(3r)$ 得
+\[
+\E_{X_0 \in \M_{n_0}}\bigl|1 - W_{\mathrm{low}}(X_0; D, M)\bigr|^2 \;\ll_q\; n^4 r q^{-r} \;\ll_{B,q}\; n^{-2B},
+\]
+从而 $1 - W_{\mathrm{low}}$ 余项不超过 $O_{B,q}(n^{-B})$。
+
+对于 $W_{\mathrm{low}}$ 主项，展开 $J_H(F) = \sum_{R \mid \operatorname{rad}(H)} \mu(R)\,\mathbf{1}_{R \mid A}$ 并截断于 $H_{\mathrm{low}} := \lfloor 0.001 n \rfloor$；因 $\sup |W_{\mathrm{low}}| \ll_q n^2$，尾项误差为 $O_q(n^2 \tau(H) q^{-H_{\mathrm{low}}}) = q^{-H_{\mathrm{low}} + o(n)}$。固定短除子 $R \mid \operatorname{rad}(H)$（$\deg R \le H_{\mathrm{low}}$）与 $\pi \in \mathcal P_r^*(Q_1, b_*)$（$\pi \nmid DMH$），转入 $U_\pi$-纤维 $X_0 = X_* + \pi x^2$（$x \in V_m$）。在不以 $\mathcal N_i(C_i)$ 为条件的均匀变量 $U_\pi \in \M_k$ 上，排除两项稀少事件。首先考虑 $\deg \operatorname{sfh}(C_i) > H_{\mathrm{low}}$（$i \in \{0, 1\}$）。因 $\deg C_0 = k_0 \le k + 0.11 n$ 与 $\deg C_1 = k_1 - 1 \le k + 0.11 n$，当 $n$ 充分大时（由 $k \ge 0.39 n - o(n)$）每个满足 $P^2 \mid C_i$ 的不可约因子 $P$ 均满足
+\[
+\deg P \;\le\; \frac{k + 0.11 n}{2} \;\le\; k - 0.14 n.
+\]
+又因 $\gcd(C_i, Q_i) = 1$，任意与 $Q_i$ 互素的首一多项式 $B_0$ 在均匀 $U_\pi \in \M_k$ 下整除 $C_i$ 的概率至多为 $q^{-\min(k, \deg B_0 - \deg s_i)}$。对满足 $H_{\mathrm{low}}/4 < \deg P \le k - 0.14 n$ 的素因子与贪心满平方除子 $H_{\mathrm{low}} \le \deg B_0 \le 2 H_{\mathrm{low}}$ 求和，无条件地得 $\Pr_{U_\pi}[\deg \operatorname{sfh}(C_i) > H_{\mathrm{low}}] \ll q^{-H_{\mathrm{low}}/4} + q^{-0.14 n} + n^2 q^{u^2 - H_{\mathrm{low}}/2}$。其次，若整除 $C_0$ 的标记素因子 $P \in \mathcal P_{\rho_0}$ 同时整除 $C_1$，则 $P \mid (s_1 Q_1 v_0 + s_0 Q_0 v_1)$，而特征 $2$ 下有恒等式
+\[
+(s_1 Q_1 v_0 + s_0 Q_0 v_1)^2 \;=\; \bigl(\pi Q_0 Q_1 (D a_* + M b_*)\bigr)' \;=\; (\pi Q_0 Q_1 H)' \;\neq\; 0,
+\]
+因为 $\pi \nmid DMH$ 给出奇 $\pi$-进赋值 $1$，在所有边界情形 $d = 0$、$e = 0$ 与 $d = e = 0$ 下均有效；其至多 $O(n)$ 个不可约因子给出碰撞概率 $O(n q^{-\rho_0})$。
+
+在每条存活纤维上，$\deg \operatorname{sfh}(C_0) \le H_{\mathrm{low}} < 2\rho_0$ 推出 $P \parallel C_0$ 且 $P \nmid C_1 \pi s_0 Q_0$，同时 $R \mid A$ 唯一确定 $x \bmod R$。令 $x = x_0 + Z_0 y$，将 $x$ 冻结在模
+\[
+Z_0 \;:=\; \operatorname{lcm}\!\left(R,\; T^2 \operatorname{sfh}(C_0)^2 \operatorname{sfh}(C_1)^2\right), \qquad \deg Z_0 \;\le\; 5 H_{\mathrm{low}} + 2 \;<\; \rho_0
+\]
+之下，记 $m_0 := m - \deg Z_0$，此时 $P \nmid Z_0$。进一步冻结 $y$ 的单个最高次系数，记 $y = y_{\mathrm{top}} T^{m_0 - 1} + \widetilde y$（$y_{\mathrm{top}} \in \Fq$，$\widetilde y \in V_{\widetilde m_0}$，$\widetilde m_0 := m_0 - 1$）。则对任意 $\widetilde y \in V_{\widetilde m_0}$，有
+\[
+\deg\bigl(\pi s_1 Q_1 Z_0 \widetilde y\bigr)
+\;\le\; r + (d - \deg s_1) + \deg Z_0 + (\widetilde m_0 - 1)
+\;=\; k_1 - 2,
+\]
+从而 $[T^{k_1 - 1}] G_1$ 在每条子纤维 $V_{\widetilde m_0}$ 上保持常数。将 $C_0 / P$ 的其余单素因子、$C_1$ 的选定标记素因子以及 $C_1$ 的其余单素因子（对整除 $\gcd(C_0, C_1)$ 的公共素因子去重）置入三个与 $P$ 互素且两两互素的箱 $B_1, B_2, B_3$，各箱次数均不超过 $\max(k - \lfloor 0.02 n \rfloor, \rho_1) \le \widetilde m_0 - 3 H_{\mathrm{low}}$。在 $V_{\widetilde m_0}$ 上以 $S \le 9$ 个移位应用引理~\ref{lem:even-deg-local}(b)，仅余奇次行（第 $0$ 行）上的目标标记素因子 $P \parallel C_0$。因 $\widetilde m_0 - \rho_0 \ge 0.39 n - 0.005 n - 0.13 n - o(n) > \rho_0$，引理~\ref{lem:char2-local}(c) 给出纤维界 $((2^9 - 1) q^{-H_{\mathrm{low}}} + 2 q^{-\rho_0/2})^{2^{-9}} \le q^{-c_3 n}$（$c_3 > 0$ 为绝对常数）。按三角不等式对 $(x_0, y_{\mathrm{top}})$ 取平均，对至多 $\tau(H) = q^{o(n)}$ 个短除子 $R$ 求和并乘以 $(p_0 p_1)^{-1} \ll_q n^2$，即得 $q^{-c_3 n / 2} \ll_{B,q} n^{-B}$，证得~\eqref{eq:gb-low-diag}。
+\end{proof}
+
+
+\subsection{细缝与定理~\ref{thm:strong-gb} 的证明}
+\label{subsec:gb-proof-main}
+
+为完成紧箱估计，余下仅需处理 $d, e$ 均不小于 $0.1 n$ 且满足 $|d - e| \le 6 u^4$ 的细对角缝。
+
+\begin{proposition}[不等次细缝界]
+\label{prop:gb-thin-seam}
+固定偶素数幂 $q = 2^a \ge 2$ 与 $\delta \in (0, 5 \cdot 10^{-5})$。存在阈值 $C_3^{\mathrm{GB}}(q, \delta) > 0$，使得对所有 $n \ge C_3^{\mathrm{GB}}(q, \delta)$、每个 $H \in \M_n$ 以及所有满足 $0.1 n \le d \le (\frac{1}{2} - \delta)(n - 1)$、$0.1 n \le e \le (\frac{1}{2} - \delta)n$ 且 $|d - e| \le 6 u^4$ 的整数，有
+\begin{equation}
+\label{eq:gb-thin-seam}
+\Bigl|\E_{F \in \M_{n-1}}\bigl[J_H(F)\,\Gamma_d(F)\,\Gamma_e(F + H)\bigr]\Bigr|
+\;\ll_{q,\delta}\; \frac{u^{28}}{n^4}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+完全沿用命题~\ref{prop:thin-seam} 中的筛参数 $y_0 = 30 u^4$、$z_0 = \lfloor n / u^3 \rfloor$、$R_0 = 2 \lceil 12 u \rceil$、$z_* = R_0 z_0 = O(n / u^2)$，以及素多项式带 $\mathcal I = \bigcup_{y_0 \le j \le z_0} \mathcal P_j$ 与偶阶 Bonferroni 权 $\Theta(V)$。记 $\mathcal B_{\mathrm{rep}}$ 为存在 $P \in \mathcal I$ 使 $P^2 \mid F$ 或 $P^2 \mid (F + H)$ 的事件。因 $2 \deg P \le 2 z_0 < n - 1$，当 $F \in \M_{n-1}$ 均匀取值时 $F$ 与 $F + H$ 模 $P^2$ 均均匀分布，故 $\Pr_{F \in \M_{n-1}}[\mathcal B_{\mathrm{rep}}] \ll_q q^{-y_0}$，剔除并在重标号后补回 $\mathcal B_{\mathrm{rep}}$ 仅带来误差 $O_q(n^{-5})$。
+
+在 $\mathcal B_{\mathrm{rep}}$ 之外，对 $F = DA \in \M_{n-1}$ 与 $F + H = MB \in \mathcal I_1^-(H)$ 插入命题~\ref{prop:thin-seam} 的四路裂项恒等式，并将前四个分支各自按 $g = \deg E \in [y_0, z_*]$ 拆分。在第一分支 $(1 - \Theta(D))$（重标号 $D = D_0 E$、$\widetilde A = E A$）与第四分支 $\Theta(D)\Theta(M)\Theta(A)(1 - \Theta(B))$（重标号 $B = E B_0$、$\widetilde M = M E$）中，新次数对满足 $e_{\mathrm{new}} - d_{\mathrm{new}} \ge g - |d - e| \ge 24 u^4 \ge 6 u^4$ 与 $e_{\mathrm{new}} \le (\frac{1}{2} - \delta)n + z_* \le (\frac{1}{2} - \frac{\delta}{2})n$，两分支均以 $B = 5$、$\kappa = 2$ 与余量 $\delta/2$ 调用方向 $2$（命题~\ref{prop:gb-long-axis}(b)）。在第二分支 $\Theta(D)(1 - \Theta(M))$（重标号 $M = M_0 E$、$\widetilde B = E B$）与第三分支 $\Theta(D)\Theta(M)(1 - \Theta(A))$（重标号 $A = E A_0$、$\widetilde D = D E$）中，新次数对满足 $d_{\mathrm{new}} - e_{\mathrm{new}} \ge 24 u^4 \ge 6 u^4$ 与 $d_{\mathrm{new}} \le (\frac{1}{2} - \frac{\delta}{2})(n - 1)$，两分支均以 $B = 5$、$\kappa = 2$ 与余量 $\delta/2$ 调用方向 $1$（命题~\ref{prop:gb-long-axis}(a)）。对 $g \in [y_0, z_*]$ 求和，前四个分支的总和不超过 $O_{q,\delta}(n \cdot n^{-5}) = O_{q,\delta}(n^{-4})$。
+
+对于第五分支 $\Theta(D)\Theta(M)\Theta(A)\Theta(B)$，舍去 M\"obius 符号及 $A, B$ 上的 $J_H$，得上界
+\[
+\sum_{\substack{D \in \M_d,\; M \in \M_e \\ \gcd(D, M) = \gcd(DM, H) = 1}} \Theta(D)\,\Theta(M)\,
+\E_{F \in \M_{n-1}}\bigl[\mathbf{1}_{D \mid F,\; M \mid F + H}\,\Theta(F/D)\,\Theta((F + H)/M)\bigr].
+\]
+当 $n \ge C_3^{\mathrm{GB}}(q, \delta)$ 时，有 $d + e + 2 z_* \le (\frac{1}{2} - \delta)(n - 1) + (\frac{1}{2} - \delta)n + O(n / u^2) < n - 1$，故中国剩余定理对 $\Theta(F/D)\Theta((F + H)/M)$ 展开中的每对 $(E_1, E_2)$ 均精确计算 $\Pr_{F \in \M_{n-1}}[D E_1 \mid F,\; M E_2 \mid (F + H)]$。随后四种局部素因子情形（$P \nmid DMH$、$P \mid D$、$P \mid M$ 与 $P \mid H$）、Euler 乘积 $O_q((y_0/z_0)^2)$、Stirling 截断尾项 $O_q(n^{-60})$（对数指数 $-63.1048\dots < -60$）以及关于 $D \in \M_d$ 与 $M \in \M_e$ 的两个一维筛均值均同命题~\ref{prop:thin-seam} 进行，得出 $O_{q,\delta}(y_0^4 / z_0^4) \ll_{q,\delta} u^{28}/n^4$。与前四分支的 $O_{q,\delta}(n^{-4})$ 合并即证得~\eqref{eq:gb-thin-seam}。
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:strong-gb} 的证明]
+固定偶素数幂 $q = 2^a \ge 2$ 与 $\delta \in (0, 5 \cdot 10^{-5})$。选取不依赖于 $H$ 的充分大阈值 $C^{\mathrm{GB}}(q, \delta) \ge \max(C_1^{\mathrm{GB}}(q, \delta), C_1^{\mathrm{GB}}(q, \delta/2), C_2^{\mathrm{GB}}(q), C_3^{\mathrm{GB}}(q, \delta))$，使对所有 $n \ge C^{\mathrm{GB}}(q, \delta)$ 均有 $6 u^4 \le 0.01 n$、$z_* \le \delta^2 n / (16 \cdot 10^5)$ 以及 $(1 - 2\delta)n + 2 z_* < n - 1$。因支集在 $[0, \frac{1}{2} - \delta]$ 上的权满足 $0 \le w_{\mathrm{lo}}^{\mathrm{sm}}(t) \le \frac{1}{2}$，按次数展开得对每个 $H \in \mathcal H_n(q)$ 有
+\[
+\bigl|K_H^{\mathrm{GB}}(w_{\mathrm{lo}}^{\mathrm{sm}})\bigr|
+\;\le\; \frac{1}{4} \sum_{0 \le d \le (\frac{1}{2}-\delta)(n-1)}\; \sum_{0 \le e \le (\frac{1}{2}-\delta)n}
+\Bigl|\E_{F \in \M_{n-1}}\bigl[J_H(F)\,\Gamma_d(F)\,\Gamma_e(F + H)\bigr]\Bigr|.
+\]
+
+用四个区域覆盖该指标矩形。当 $d - e > 6 u^4$ 时，以 $\beta \equiv 1$、$\alpha(A) = \mu(A)\mathbf{1}_{\gcd(A, H) = 1}$、$K_* \equiv 1$ 及 $B = 5$ 应用命题~\ref{prop:gb-long-axis}(a)，每格点不超过 $O_{q,\delta}(n^{-5})$，总和为 $O_{q,\delta}(n^{-3})$。当 $e - d > 6 u^4$ 时，以 $\beta \equiv 1$、$\alpha(B) = \mu(B)\mathbf{1}_{\gcd(B, H) = 1}$、$K_* \equiv 1$ 及 $B = 5$ 应用命题~\ref{prop:gb-long-axis}(b)，总和同样为 $O_{q,\delta}(n^{-3})$。当 $0 \le d, e \le 0.11 n$ 时，取 $B = 5$ 应用命题~\ref{prop:gb-low-diag} 得总和 $O_q(n^{-3})$。最后，当 $0.1 n \le d \le (\frac{1}{2} - \delta)(n - 1)$、$0.1 n \le e \le (\frac{1}{2} - \delta)n$ 且 $|d - e| \le 6 u^4$ 时，命题~\ref{prop:gb-thin-seam} 将 $O(n u^4)$ 个格点逐一界定为 $O_{q,\delta}(u^{28}/n^4)$，总和为 $O_{q,\delta}(u^{32}/n^3)$。因为 $6 u^4 \le 0.01 n$，凡满足 $|d - e| \le 6 u^4$ 且 $\min(d, e) < 0.1 n$ 的整点对必满足 $\max(d, e) < 0.11 n$，故这四个区域完全覆盖整个矩形。于是
+\[
+\sup_{H \in \mathcal H_n(q)} \bigl|K_H^{\mathrm{GB}}(w_{\mathrm{lo}}^{\mathrm{sm}})\bigr|
+\;\ll_{q,\delta}\; \frac{(\log n)^{32}}{n^3} \;=\; o_{q,\delta}(n^{-2}).
+\]
+由命题~\ref{prop:uniform-euler} 知 $\inf_{H \in \mathcal H_n(q)} \mathfrak S_q(H) \ge c_q > 0$，故~\eqref{eq:gb-collar-reduction} 右端的第二个上极限对每个固定的 $\delta \in (0, 5 \cdot 10^{-5})$ 均为 $0$。应用命题~\ref{prop:gb-collar} 并令 $\delta \downarrow 0$，即得
+\[
+\lim_{n \to \infty}\; \sup_{H \in \mathcal H_n(q)}
+\left|\frac{n(n - 1)\,G_n(q; H)}{q^{n-1}\,\mathfrak S_q(H)} - 1\right| \;=\; 0,
+\]
+定理~\ref{thm:strong-gb} 证毕。特别地，取误差容限 $\varepsilon = 1/2$ 即得不依赖于 $H$ 的阈值 $n_*(q)$，使对所有 $n \ge n_*(q)$ 及每个 $H \in \mathcal H_n(q)$ 均有 $G_n(q; H) \ge \frac{1}{2}\mathfrak S_q(H)\, q^{n-1}/(n(n-1)) > 0$。
+\end{proof}
+
+% audit:fv-start
+\section{形式化验证、计算证据与方法披露}\label{sec:fv-disclosure}
+
+本节记录 \texttt{SuperPolyChar2} 主分支 \texttt{main} 上全部主定理的端到端 Lean~4.36 形式化验证结果，概述配套的有限计算检验，并说明 AI 工具的使用情况。全文所有 Lean 模块名与仓库标识符均限于本节出现。
+
+\subsection{孪生素数的 Lean~4.36 验证（\texttt{Part63}）}\label{subsec:fv-tier1}
+
+{\sloppy
+全部特征 $2$ 前置结果以及定理~\ref{thm:main}（连同定理~\ref{thm:smooth-collar}、定理~\ref{thm:char2-box} 与推论~\ref{cor:moving-goldbach} 的孪生素数结论）的完整无条件证明，已在两个仓库中通过 Lean~\texttt{4.36.0}（Mathlib4 提交 \nolinkurl{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}）完成形式化验证：
+\begin{itemize}
+\item 第一部库 \texttt{Char2Chowla}（\nolinkurl{CappuChira/fq-char2-full-chowla-collapse}，固定提交 \nolinkurl{14025b636c5397ba9719350473e1b0e2361b17de}）~\cite{CappuChiraPartI}，形式化了特征 $2$ 下的 Stickelberger--Pellet--Berlekamp 奇偶恒等式~\cite{Pellet1878,Stickelberger1897,Swan1962,Berlekamp1976} 以及 Frobenius 分裂奇行公式（\texttt{Part27a1}--\texttt{Part27a3A}）；
+\item 第三部库 \texttt{SuperPolyChar2}（\nolinkurl{429349613/fq-char2-superpoly-chowla}，发行版 \texttt{v1.0.0}，Zenodo 概念 DOI \nolinkurl{10.5281/zenodo.25012626}）~\cite{DuPartIII}，其 \texttt{main} 分支（Lean 验证提交 \texttt{a304790}）形式化了局部立方消去（\texttt{Part41aInvariant}）、三次叶界（\texttt{Part41cTargetCubic}）、冻结行（\texttt{Part41eFrozenRows}）、零 Weil 单素数移位相消（\texttt{Part48}--\texttt{Part49}）、原生特征 $2$ 素模 Kloosterman 界（\texttt{Part56NativeHasseSharp}）以及完整的无条件 \texttt{Part63} 可变目标孪生素数开发（顶层入口为 \texttt{Part63S94Closed.lean} 中的 \texttt{Part63.\allowbreak S94Endpoint.\allowbreak even\_\allowbreak moving\_\allowbreak pairs\_\allowbreak and\_\allowbreak density}）。
+\end{itemize}
+}
+
+% [SYNC-POINT: BEGIN PART64 SNAPSHOT]
+\subsection{强二元 Goldbach 猜想的 Lean~4.36 验证（\texttt{Part64}）}\label{subsec:fv-tier2}
+
+{\sloppy
+定理~\ref{thm:strong-gb} 以及推论~\ref{cor:moving-goldbach} 中的强二元 Goldbach 结论同样已在 \texttt{SuperPolyChar2} 的 \texttt{main} 分支（发行版 \texttt{v1.0.0}，Lean 验证提交 \texttt{a304790}）上通过 118 个 \texttt{Part64} 模块完成端到端 Lean~\texttt{4.36.0} 形式化验证（入口文件为 \texttt{lean/\allowbreak SuperPolyChar2/\allowbreak Part64StrongGoldbach.lean}）。已验证的顶层入口为 \texttt{Part64.\allowbreak even\_\allowbreak strong\_\allowbreak goldbach\_\allowbreak asymptotic}（任意固定特征 $2$ 有限域 $K$ 上的定理~\ref{thm:strong-gb}）、\texttt{Part64.\allowbreak eventually\_\allowbreak witnesses\_\allowbreak of\_\allowbreak uniformLimit}（推论~\ref{cor:moving-goldbach}(2)）以及 \texttt{strong\_\allowbreak goldbach\_\allowbreak f2t}（$q = 2$ 下的精确强二元 Goldbach 存在性命题）。
+}
+
+在提交 \texttt{a304790} 处，完整仓库在 \texttt{lake -{}-wfail build SuperPolyChar2 AxiomsCheck} 下通过全部 20,952 项构建任务（共 1,237 个 Lean 文件），零警告、零 \texttt{sorry}、零 \texttt{admit}。运行 \texttt{lake env lean SuperPolyChar2/AxiomsCheck.lean} 审计 1,423 条声明（全库构建共涵盖 3,372 条独立审计声明），包括无任何额外解析假设的全部 \texttt{Part63} 与 \texttt{Part64} 顶层入口，且仅报告三条标准 Lean 公理 \texttt{\{propext, Classical.choice, Quot.sound\}}。表~\ref{tab:fv-correspondence} 按证明部件列出验证对应关系。
+
+\begin{table}[ht]
+\centering
+\caption{\texttt{SuperPolyChar2} \texttt{main}（\texttt{v1.0.0}，提交 \texttt{a304790}）下各证明部件的验证对应表。}
+\label{tab:fv-correspondence}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.32\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.32\linewidth}}
+\toprule
+论文部件 & Lean 模块套件 & 形式化验证范围 \\
+\midrule
+特征 $2$ Stickelberger/Pellet、冻结行、立方消去、三次叶、Kloosterman 和 & \texttt{Char2Chowla}、\texttt{Part41a/c/e}、\texttt{Part56} & 已在 \texttt{main} 提交 \texttt{a304790} 机器验证（三条标准公理） \\
+一致 Euler 级数、中国剩余定理 / 角区、光滑领圈归约、Hayes/Weil 界 & \texttt{Part63}（182 模块） & 已在 \texttt{main} 提交 \texttt{a304790} 端到端机器验证（三条标准公理） \\
+特征 $2$ 孪生素数，定理~\ref{thm:main}、\ref{thm:smooth-collar}、\ref{thm:char2-box}，推论~\ref{cor:moving-goldbach}(1) & \texttt{Part63S94Closed.lean} & 无条件端到端构建（三条标准公理、无额外假设） \\
+强二元 Goldbach，第~\ref{sec:strong-goldbach}~节，定理~\ref{thm:strong-gb}，推论~\ref{cor:moving-goldbach}(2) & \texttt{Part64}（118 模块，\texttt{Part64Strong\allowbreak Goldbach.lean}） & 无条件端到端构建（全库 20,952 项任务、1,423 条 \texttt{AxiomsCheck} 声明、三条公理） \\
+\bottomrule
+\end{tabular}
+\end{table}
+% [SYNC-POINT: END PART64 SNAPSHOT]
+
+\subsection{独立计算检验}\label{subsec:fv-tier3}
+
+论文中的主要代数恒等式、离散权估计、小次数计数与有理参数余量均在小有限域上经仅使用标准库的独立 Python~3.14 检验脚本交叉复核（全部套件零失败）：
+\begin{itemize}
+\item 孪生素数（100,573 条断言）：$w_{\mathrm{lo}}^{\mathrm{sm}}$ 与 $h_\delta$~\cite{Rodino1993} 的逐点与离散性质（含 $0 \le n\,\Delta w_{\mathrm{lo}}^{\mathrm{sm}}(i) < 4$），$\mathbb{F}_2[T]$ 与 $\mathbb{F}_4[T]$ 上对 2,112 个首一多项式直至 $\deg h = n - 1$ 的穷举小次数检验，以及 $q \in \{2, 4, 8, 16\}$ 上全部角区、光滑领圈与四路 Brun 余量的精确有理算术（\texttt{fractions.Fraction}）复核；
+\item 强二元 Goldbach（四套独立套件共 224,000+ 条断言）：$\mathbb{F}_2[T]$（$3 \le n \le 13$）、$\mathbb{F}_4[T]$（$3 \le n \le 7$）、$\mathbb{F}_3[T]$（$3 \le n \le 8$）与 $\mathbb{F}_5[T]$（$3 \le n \le 5$）上全部容许目标的 $G_n(q; H)$ 精确计数与 $\mathfrak S_q(H)\,q^{n-1}/(n(n-1))$ 对比；跨 11,406 对的深度 $1$ 迹特征完全乘性检验；$\mathbb{F}_2, \mathbb{F}_4, \mathbb{F}_8, \mathbb{F}_{16}$ 上超过 18,000 对的偶次 Berlekamp 公式（引理~\ref{lem:even-deg-local}）穷举核验与模 $8$ 的 $2$-进结式检验；以及双向长轴、迹过滤低对角纤维与精确有理参数余量的穷举核查。
+\end{itemize}
+有限计算仅检验小有限域上的具体次数、精确有理不等式与代数恒等式，提供诊断性一致性核查，不能替代 $n \to \infty$ 渐近范围或任意素数幂 $q$ 上的数学证明。
+
+\subsection{工具与计算资源披露}\label{subsec:ai-disclosure}
+
+本研究在交互式 AI 系统（大语言模型）以及 Lean~4.36 证明助手与 Python 验证脚本的实质性辅助下完成。在研究思路方面，AI 系统协助进行了证明路径探索、将硬领圈改写为光滑 Gevrey-$G^2$ 分层 $L^2$ 分解、发展不等次强二元 Goldbach 推广，并对中间论证、边界情形与参数预算开展了对抗性核查。在数值与符号计算方面，用于核验小次数多项式实例与精确有理参数余量的独立 Python 脚本均在 AI 辅助下编写并执行。在形式化证明方面，\texttt{SuperPolyChar2}（\texttt{main} 发行版 \texttt{v1.0.0}，提交 \texttt{a304790}，涵盖 \texttt{Part63} 与 \texttt{Part64}）中的 Lean~4.36 形式化在 AI 实质性辅助下构建，并由 Lean 内核针对三条标准公理完成机器检查；论文层面的解析证明均已由作者核查。在文稿撰写方面，手稿初稿与参考文献核查均在 AI 辅助下准备，并由作者编辑定稿。作者对本文的数学内容、准确性与表述负全部责任。
+
+{\raggedright
+\bibliographystyle{amsplain}
+\bibliography{refs}
+}
+
+\end{document}
