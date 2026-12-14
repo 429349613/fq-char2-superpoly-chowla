@@ -2300,7 +2300,7 @@ Z_0 \;:=\; \operatorname{lcm}\!\left(R,\; T^2 \operatorname{sfh}(C_0)^2 \operato
 全部特征 $2$ 前置结果以及定理~\ref{thm:main}（连同定理~\ref{thm:smooth-collar}、定理~\ref{thm:char2-box} 与推论~\ref{cor:moving-goldbach} 的孪生素数结论）的完整无条件证明，已在两个仓库中通过 Lean~\texttt{4.36.0}（Mathlib4 提交 \nolinkurl{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}）完成形式化验证：
 \begin{itemize}
 \item 第一部库 \texttt{Char2Chowla}（\nolinkurl{CappuChira/fq-char2-full-chowla-collapse}，固定提交 \nolinkurl{14025b636c5397ba9719350473e1b0e2361b17de}）~\cite{CappuChiraPartI}，形式化了特征 $2$ 下的 Stickelberger--Pellet--Berlekamp 奇偶恒等式~\cite{Pellet1878,Stickelberger1897,Swan1962,Berlekamp1976} 以及 Frobenius 分裂奇行公式（\texttt{Part27a1}--\texttt{Part27a3A}）；
-\item 第三部库 \texttt{SuperPolyChar2}（\nolinkurl{429349613/fq-char2-superpoly-chowla}，发行版 \texttt{v1.0.0}，Zenodo 概念 DOI \nolinkurl{10.5281/zenodo.25012626}）~\cite{DuPartIII}，其 \texttt{main} 分支（Lean 验证提交 \texttt{a304790}）形式化了局部立方消去（\texttt{Part41aInvariant}）、三次叶界（\texttt{Part41cTargetCubic}）、冻结行（\texttt{Part41eFrozenRows}）、零 Weil 单素数移位相消（\texttt{Part48}--\texttt{Part49}）、原生特征 $2$ 素模 Kloosterman 界（\texttt{Part56NativeHasseSharp}）以及完整的无条件 \texttt{Part63} 可变目标孪生素数开发（顶层入口为 \texttt{Part63S94Closed.lean} 中的 \texttt{Part63.\allowbreak S94Endpoint.\allowbreak even\_\allowbreak moving\_\allowbreak pairs\_\allowbreak and\_\allowbreak density}）。
+\item 第三部库 \texttt{SuperPolyChar2}（\url{https://github.com/429349613/fq-char2-superpoly-chowla}，发行版 \texttt{v1.0.0}，Zenodo 概念 DOI \nolinkurl{10.5281/zenodo.25012626}）~\cite{DuPartIII}，其 \texttt{main} 分支（Lean 验证提交 \texttt{a304790}）形式化了局部立方消去（\texttt{Part41aInvariant}）、三次叶界（\texttt{Part41cTargetCubic}）、冻结行（\texttt{Part41eFrozenRows}）、零 Weil 单素数移位相消（\texttt{Part48}--\texttt{Part49}）、原生特征 $2$ 素模 Kloosterman 界（\texttt{Part56NativeHasseSharp}）以及完整的无条件 \texttt{Part63} 可变目标孪生素数开发（顶层入口为 \texttt{Part63S94Closed.lean} 中的 \texttt{Part63.\allowbreak S94Endpoint.\allowbreak even\_\allowbreak moving\_\allowbreak pairs\_\allowbreak and\_\allowbreak density}）。
 \end{itemize}
 }
 
@@ -2308,7 +2308,7 @@ Z_0 \;:=\; \operatorname{lcm}\!\left(R,\; T^2 \operatorname{sfh}(C_0)^2 \operato
 \subsection{强二元 Goldbach 猜想的 Lean~4.36 验证（\texttt{Part64}）}\label{subsec:fv-tier2}
 
 {\sloppy
-定理~\ref{thm:strong-gb} 以及推论~\ref{cor:moving-goldbach} 中的强二元 Goldbach 结论同样已在 \texttt{SuperPolyChar2} 的 \texttt{main} 分支（发行版 \texttt{v1.0.0}，Lean 验证提交 \texttt{a304790}）上通过 118 个 \texttt{Part64} 模块完成端到端 Lean~\texttt{4.36.0} 形式化验证（入口文件为 \texttt{lean/\allowbreak SuperPolyChar2/\allowbreak Part64StrongGoldbach.lean}）。已验证的顶层入口为 \texttt{Part64.\allowbreak even\_\allowbreak strong\_\allowbreak goldbach\_\allowbreak asymptotic}（任意固定特征 $2$ 有限域 $K$ 上的定理~\ref{thm:strong-gb}）、\texttt{Part64.\allowbreak eventually\_\allowbreak witnesses\_\allowbreak of\_\allowbreak uniformLimit}（推论~\ref{cor:moving-goldbach}(2)）以及 \texttt{strong\_\allowbreak goldbach\_\allowbreak f2t}（$q = 2$ 下的精确强二元 Goldbach 存在性命题）。
+定理~\ref{thm:strong-gb} 以及推论~\ref{cor:moving-goldbach} 中的强二元 Goldbach 结论同样已在 \texttt{SuperPolyChar2} 的 \texttt{main} 分支（发行版 \texttt{v1.0.0}，Lean 验证提交 \texttt{a304790}）上通过 118 个 \texttt{Part64} 模块完成端到端 Lean~\texttt{4.36.0} 形式化验证（入口文件为 \texttt{lean/\allowbreak SuperPolyChar2/\allowbreak Part64StrongGoldbach.lean}）。已验证的顶层入口为 \texttt{Part64.\allowbreak even\_\allowbreak strong\_\allowbreak goldbach\_\allowbreak asymptotic}（任意固定特征 $2$ 有限域 $K$ 上的定理~\ref{thm:strong-gb}）、\texttt{Part64.\allowbreak eventually\_\allowbreak witnesses\_\allowbreak of\_\allowbreak uniformLimit}（推论~\ref{cor:moving-goldbach}(2)）以及 \texttt{strong\_\allowbreak goldbach\_\allowbreak f2t}（$q = 2$ 下的精确强二元 Goldbach 存在性命题）。仅包含 \texttt{Part63} 与 \texttt{Part64} 最小传递依赖闭包的独立 Lean~4.36 抽取仓另归档于 \url{https://github.com/OurGoldbachProofs/char2-twin-primes-goldbach}。
 }
 
 在提交 \texttt{a304790} 处，完整仓库在 \texttt{lake -{}-wfail build SuperPolyChar2 AxiomsCheck} 下通过全部 20,952 项构建任务（共 1,237 个 Lean 文件），零警告、零 \texttt{sorry}、零 \texttt{admit}。运行 \texttt{lake env lean SuperPolyChar2/AxiomsCheck.lean} 审计 1,423 条声明（全库构建共涵盖 3,372 条独立审计声明），包括无任何额外解析假设的全部 \texttt{Part63} 与 \texttt{Part64} 顶层入口，且仅报告三条标准 Lean 公理 \texttt{\{propext, Classical.choice, Quot.sound\}}。表~\ref{tab:fv-correspondence} 按证明部件列出验证对应关系。
@@ -2343,6 +2343,12 @@ Z_0 \;:=\; \operatorname{lcm}\!\left(R,\; T^2 \operatorname{sfh}(C_0)^2 \operato
 \subsection{工具与计算资源披露}\label{subsec:ai-disclosure}
 
 本研究在交互式 AI 系统（大语言模型）以及 Lean~4.36 证明助手与 Python 验证脚本的实质性辅助下完成。在研究思路方面，AI 系统协助进行了证明路径探索、将硬领圈改写为光滑 Gevrey-$G^2$ 分层 $L^2$ 分解、发展不等次强二元 Goldbach 推广，并对中间论证、边界情形与参数预算开展了对抗性核查。在数值与符号计算方面，用于核验小次数多项式实例与精确有理参数余量的独立 Python 脚本均在 AI 辅助下编写并执行。在形式化证明方面，\texttt{SuperPolyChar2}（\texttt{main} 发行版 \texttt{v1.0.0}，提交 \texttt{a304790}，涵盖 \texttt{Part63} 与 \texttt{Part64}）中的 Lean~4.36 形式化在 AI 实质性辅助下构建，并由 Lean 内核针对三条标准公理完成机器检查；论文层面的解析证明均已由作者核查。在文稿撰写方面，手稿初稿与参考文献核查均在 AI 辅助下准备，并由作者编辑定稿。作者对本文的数学内容、准确性与表述负全部责任。
+
+\section*{致谢}
+
+{\sloppy
+作者感谢 \texttt{OurGoldbachProofs} 团队（\url{https://github.com/OurGoldbachProofs}）以及 Goldbach 研究平台（\url{https://www.goldbach.tech}）在社区基础设施、开放问题整理与形式化验证方面的支持。
+}
 
 {\raggedright
 \bibliographystyle{amsplain}
