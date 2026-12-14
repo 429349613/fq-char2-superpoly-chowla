@@ -1511,3 +1511,8 @@ and `FrobRankNullityObstruction`. The expected axioms are `propext`,
 -- Part 63: unconditional moving shifts over every fixed characteristic-two finite field.
 #print axioms SuperPolyChar2.Part63.S94Splice.signedBox_actual
 #print axioms SuperPolyChar2.Part63.S94Endpoint.even_moving_pairs_and_density
+
+-- Part 64: unconditional unequal-degree strong binary Goldbach over every fixed characteristic-two finite field.
+#print axioms SuperPolyChar2.Part64.even_strong_goldbach_asymptotic
+#print axioms SuperPolyChar2.Part64.eventually_witnesses_of_uniformLimit
+#print axioms strong_goldbach_f2t
