@@ -16,7 +16,7 @@ The [Lean endpoint](lean/SuperPolyChar2/Part63S94Closed.lean) is `SuperPolyChar2
 
 ### Part64: unconditional unequal-degree strong binary Goldbach
 
-For every fixed finite field $K$ of characteristic two and every admissible monic target $H \in K[T]$ of degree $n$ (requiring $T(T + 1) \mid H$ when $|K| = 2$, and unrestricted for $|K| \ge 4$), the ordered count of monic irreducible pairs $(P, Q)$ with $\deg P = n$, $\deg Q = n - 1$, and $P + Q = H$ is asymptotic to $\mathfrak S_K(H) |K|^{n-1} / (n(n - 1))$, uniformly over all admissible targets $H$ of degree $n$. In particular, for each fixed $K$ there is an $H$-independent threshold $n_*(K)$ beyond which every admissible $H$ of degree $n \ge n_*(K)$ is a sum of a monic irreducible of degree $n$ and a monic irreducible of degree $n - 1$.
+For every fixed finite field $K$ of characteristic two and every admissible monic target $H \in K[T]$ of degree $n$ (requiring $T(T + 1) \mid H$ when $|K| = 2$, and unrestricted for $|K| \ge 4$), the ordered count of monic irreducible pairs $(P, Q)$ with $\deg P = n$, $\deg Q = n - 1$, and $P + Q = H$ is asymptotic to $\mathfrak S_K(H) |K|^{n-1} / (n(n - 1))$, uniformly over all admissible targets $H$ of degree $n$. In particular, for each fixed $K$ there is an $H$-independent threshold $n_{\ast}(K)$ beyond which every admissible $H$ of degree $n \ge n_{\ast}(K)$ is a sum of a monic irreducible of degree $n$ and a monic irreducible of degree $n - 1$.
 
 The [Lean entry point](lean/SuperPolyChar2/Part64StrongGoldbach.lean) provides three unconditional endpoints:
 - `SuperPolyChar2.Part64.even_strong_goldbach_asymptotic`: uniform strong binary Goldbach asymptotic over every fixed finite field $K$ of characteristic two;
@@ -25,7 +25,7 @@ The [Lean entry point](lean/SuperPolyChar2/Part64StrongGoldbach.lean) provides t
 
 All three endpoints take no extra analytic hypotheses and depend only on `propext`, `Classical.choice`, and `Quot.sound`.
 
-**Scope and limitations.** The smooth-collar reduction applies to every fixed prime power $q \ge 2$ (even or odd), whereas the compact-box closure in `Part63` and `Part64` is restricted to characteristic two; fixed odd prime powers remain open. The asymptotic limits are qualitative in $n$, and the existence threshold $n_*(K)$ is not effective as stated because the proof lets the collar parameter $\delta \downarrow 0$. Neither `Part63` nor `Part64` claims uniformity as $|K|$ varies with $n$.
+**Scope and limitations.** The smooth-collar reduction applies to every fixed prime power $q \ge 2$ (even or odd), whereas the compact-box closure in `Part63` and `Part64` is restricted to characteristic two; fixed odd prime powers remain open. The asymptotic limits are qualitative in $n$, and the existence threshold $n_{\ast}(K)$ is not effective as stated because the proof lets the collar parameter $\delta \downarrow 0$. Neither `Part63` nor `Part64` claims uniformity as $|K|$ varies with $n$.
 
 **Manuscript and release notes.** [English paper (PDF)](paper/char2-twin-primes-and-goldbach/main.pdf) · [Chinese paper (PDF)](paper/char2-twin-primes-and-goldbach/main_zh.pdf) · [Claim ledger](paper/char2-twin-primes-and-goldbach/claim_ledger.md) · [v1.0.0 release notes](RELEASE_NOTES_v1.0.0.md)
 

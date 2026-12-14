@@ -9,26 +9,36 @@ This release adds two unconditional Lean 4.36 formalizations over every fixed fi
 Entry point: [`lean/SuperPolyChar2/Part63S94Closed.lean`](lean/SuperPolyChar2/Part63S94Closed.lean), declaration `SuperPolyChar2.Part63.S94Endpoint.even_moving_pairs_and_density`.
 
 For every fixed finite field $K$ of characteristic two:
-- Let $\mathcal J_n(K)$ be the set of nonzero polynomials $h \in K[T]$ of degree less than $n$ (requiring $T(T + 1) \mid h$ when $|K| = 2$, and unrestricted when $|K| \ge 4$).
-- The ordered count $N_n(K; h) = \#\{P \in \mathcal P_n : P + h \in \mathcal P_n\}$ satisfies
-  $$\lim_{n \to \infty} \sup_{h \in \mathcal J_n(K)} \left|\frac{n^2 N_n(K; h)}{|K|^n \mathfrak S_K(h)} - 1\right| = 0.$$
-- In particular, there exists an $h$-independent threshold $n_*(K)$ such that every $n \ge n_*(K)$ and every $h \in \mathcal J_n(K)$ admits monic irreducibles $P, Q \in \mathcal P_n$ with $P + Q = h$.
+
+- Let $\mathcal{J}_n(K)$ be the set of nonzero polynomials $h \in K[T]$ of degree less than $n$ (requiring $T(T + 1) \mid h$ when $|K| = 2$, and unrestricted when $|K| \ge 4$).
+- Let $N_n(K; h) = |\{P \in \mathcal{P}_n : P + h \in \mathcal{P}_n\}|$. Then
+
+```math
+\lim_{n \to \infty} \sup_{h \in \mathcal{J}_n(K)} \left|\frac{n^2 N_n(K; h)}{|K|^n \mathfrak{S}_K(h)} - 1\right| = 0.
+```
+
+- In particular, there exists an $h$-independent threshold $n_{\ast}(K)$ such that every $n \ge n_{\ast}(K)$ and every $h \in \mathcal{J}_n(K)$ admits monic irreducibles $P, Q \in \mathcal{P}_n$ with $P + Q = h$.
 
 ### Part64: uniform unequal-degree strong binary Goldbach
 
 Entry point: [`lean/SuperPolyChar2/Part64StrongGoldbach.lean`](lean/SuperPolyChar2/Part64StrongGoldbach.lean) (118 modules).
 
 For every fixed finite field $K$ of characteristic two:
-- Let $\mathcal H_n(K)$ be the set of monic polynomials $H \in K[T]$ of degree $n$ (requiring $T(T + 1) \mid H$ when $|K| = 2$, and unrestricted when $|K| \ge 4$).
-- `SuperPolyChar2.Part64.even_strong_goldbach_asymptotic`: the ordered count $G_n(K; H) = \#\{(P, Q) \in \mathcal P_n \times \mathcal P_{n-1} : P + Q = H\}$ satisfies
-  $$\lim_{n \to \infty} \sup_{H \in \mathcal H_n(K)} \left|\frac{n(n - 1) G_n(K; H)}{|K|^{n-1} \mathfrak S_K(H)} - 1\right| = 0.$$
-- `SuperPolyChar2.Part64.eventually_witnesses_of_uniformLimit`: existence of an $H$-independent threshold $n_*(K)$ above which every $H \in \mathcal H_n(K)$ is a sum $P + Q$ with $(P, Q) \in \mathcal P_n \times \mathcal P_{n-1}$.
-- `strong_goldbach_f2t`: exact binary signature over $\mathbb F_2[T]$ ($\exists N_0, \forall F, N_0 \le \deg F \to (X^2 + X) \mid F \to \exists P, Q$ irreducible with $\deg P = \deg F$, $\deg Q < \deg F$, $F = P + Q$).
+
+- Let $\mathcal{H}_n(K)$ be the set of monic polynomials $H \in K[T]$ of degree $n$ (requiring $T(T + 1) \mid H$ when $|K| = 2$, and unrestricted when $|K| \ge 4$).
+- `SuperPolyChar2.Part64.even_strong_goldbach_asymptotic`: let $G_n(K; H) = |\{(P, Q) \in \mathcal{P}_n \times \mathcal{P}_{n-1} : P + Q = H\}|$. Then
+
+```math
+\lim_{n \to \infty} \sup_{H \in \mathcal{H}_n(K)} \left|\frac{n(n - 1) G_n(K; H)}{|K|^{n-1} \mathfrak{S}_K(H)} - 1\right| = 0.
+```
+
+- `SuperPolyChar2.Part64.eventually_witnesses_of_uniformLimit`: existence of an $H$-independent threshold $n_{\ast}(K)$ above which every $H \in \mathcal{H}_n(K)$ is a sum $P + Q$ with $(P, Q) \in \mathcal{P}_n \times \mathcal{P}_{n-1}$.
+- `strong_goldbach_f2t`: exact binary signature over $\mathbb{F}_2[T]$ ($\exists N_0, \forall F, N_0 \le \deg F \to (X^2 + X) \mid F \to \exists P, Q$ irreducible with $\deg P = \deg F$, $\deg Q < \deg F$, $F = P + Q$).
 
 ## Scope and limitations
 
 - The smooth-collar reduction applies to every fixed prime power $q \ge 2$ (even or odd), whereas the compact-box closure is limited to characteristic two. Fixed odd prime powers remain open.
-- Both asymptotic theorems are qualitative in $n$, and the existence threshold $n_*(K)$ is not effective as stated because the proof passes to the limit $\delta \downarrow 0$.
+- Both asymptotic theorems are qualitative in $n$, and the existence threshold $n_{\ast}(K)$ is not effective as stated because the proof passes to the limit $\delta \downarrow 0$.
 - The proofs are uniform over admissible targets for each fixed $K$, not uniform as $|K|$ grows with $n$.
 - `Part63` and `Part64` use an in-library formalization of the character square-root input; they do not close `Part58`'s separate zero-Weil single-wall route.
 
